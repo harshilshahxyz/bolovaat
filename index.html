@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bolovaat: say it your way</title>
+<meta name="description" content="bolovaat-1 is a small speech model in development, built to understand Indian-rooted North American English on the device itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#B4230D}
+a{color:#FFF1E3}a:hover{color:#FFD0A8}
+@keyframes bv-bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes bv-ring{0%{opacity:.95;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
+.bv-bar{animation:bv-bar 1.1s ease-in-out infinite}
+.bv-ring{animation:bv-ring 2.4s ease-out infinite;transform-origin:left center}
+@media (prefers-reduced-motion:reduce){.bv-bar,.bv-ring{animation:none}}
+</style>
+<style>
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="top" style="background: #B4230D; color: #FFF1E3; font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow: hidden">
+
+<header style="max-width: 1120px; margin: 0 auto; padding: 24px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; text-decoration: none">bolovaat</a>
+<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
+<a href="#model" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">The model</a>
+<a href="#how" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">How it works</a>
+<a href="#early" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 22px; border: 2px solid #FFF1E3; text-decoration: none">Early access</a>
+</nav>
+</header>
+
+<main>
+<section style="max-width: 1120px; margin: 0 auto; padding: 40px 32px 104px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<div style="padding: 8px 14px; border-radius: 16px; background: #8F1A08; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">In development</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: clamp(52px, 7.4vw, 96px); line-height: 0.96; letter-spacing: -0.035em">Say it<br>your way.</h1>
+<p style="margin: 0; max-width: 540px; font-size: 20px; line-height: 1.5; color: #FFE2CC">bolovaat-1 is a small speech model, being built to understand English the way we actually speak it: Indian roots, North American years, and an accent most voice tech still trips over.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="#early" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 26px; background: #FF8A1F; color: #2A0B06; font-weight: 600; font-size: 17px; text-decoration: none">Get early access</a>
+<a href="#model" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 17px">Read the short pitch</a>
+</div>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #FFE2CC"><strong style="color: #FFF1E3">bolo</strong> means speak. <strong style="color: #FFF1E3">vaat</strong> means talk.</p>
+</div>
+
+<div aria-hidden="true" style="flex: 0 1 400px; min-width: 280px; height: 600px; margin: 0 auto; position: relative">
+<div class="bv-ring" style="position: absolute; left: calc(50% + 96px); top: 214px; width: 70px; height: 140px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FFC078; border-radius: 50%"></div>
+<div class="bv-ring" style="position: absolute; left: calc(50% + 100px); top: 164px; width: 120px; height: 240px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FF8A1F; border-radius: 50%; animation-delay: 0.5s"></div>
+<div class="bv-ring" style="position: absolute; left: calc(50% + 104px); top: 114px; width: 170px; height: 340px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FFC078; border-radius: 50%; animation-delay: 1s"></div>
+<div style="position: absolute; left: calc(50% - 132px); top: 24px; width: 264px; height: 528px; box-sizing: border-box; padding: 14px; background: #FF8A1F; border-radius: 48px; box-shadow: 0 22px 0 #8F1A08; transform: rotate(-6deg)">
+<div style="width: 100%; height: 100%; box-sizing: border-box; padding: 26px 22px 30px; background: #2A0B06; border-radius: 36px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="width: 64px; height: 8px; margin: 0 auto; border-radius: 4px; background: #FF8A1F"></div>
+<div style="height: 150px; display: flex; align-items: center; justify-content: center; gap: 7px">
+<div class="bv-bar" style="width: 10px; height: 40px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.9s"></div>
+<div class="bv-bar" style="width: 10px; height: 84px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.3s"></div>
+<div class="bv-bar" style="width: 10px; height: 124px; border-radius: 5px; background: #FFC078; animation-delay: -0.7s"></div>
+<div class="bv-bar" style="width: 10px; height: 64px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.1s"></div>
+<div class="bv-bar" style="width: 10px; height: 144px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.5s"></div>
+<div class="bv-bar" style="width: 10px; height: 96px; border-radius: 5px; background: #FFC078; animation-delay: -0.8s"></div>
+<div class="bv-bar" style="width: 10px; height: 132px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.2s"></div>
+<div class="bv-bar" style="width: 10px; height: 56px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.6s"></div>
+<div class="bv-bar" style="width: 10px; height: 88px; border-radius: 5px; background: #FFC078; animation-delay: -0.4s"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FFC078">Listening</div>
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.25; color: #FFF1E3">Remind me to call Nani at half past seven.</div>
+</div>
+</div>
+</div>
+<div style="position: absolute; left: calc(50% - 190px); top: 60px; padding: 12px 20px; background: #FFF1E3; color: #2A0B06; border-radius: 24px 24px 24px 6px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; transform: rotate(-8deg)">bolo.</div>
+<div style="position: absolute; left: calc(50% + 40px); top: 486px; padding: 12px 20px; background: #FFC078; color: #2A0B06; border-radius: 24px 24px 6px 24px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; transform: rotate(5deg)">vaat.</div>
+</div>
+</section>
+
+<section id="model" style="background: #8F1A08">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 52px">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 900px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FFC078">The short pitch</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -0.02em">Voice tech learned to listen to someone else. bolovaat-1 is learning to listen to us.</h2>
+<p style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.6; color: #FFE2CC">Most speech recognition is trained on a narrow slice of English. If you grew up between Gujarat and Toronto, or Hyderabad and New Jersey, you know how that goes: you repeat yourself. bolovaat-1 is our answer. A tiny model, tuned for this accent, that runs on the device in your hand.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 40px; color: #FFC078">01</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 24px">Hear the accent</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">Tuned on recordings from people who speak Indian-rooted North American English, gathered with their consent.</p>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 40px; color: #FFC078">02</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 24px">Fit in a pen</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">Small enough to run on the device itself. No signal, no server, no waiting.</p>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 40px; color: #FFC078">03</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 24px">Keep it yours</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">Speech is understood where it is spoken. What you say is not sent away to be transcribed.</p>
+</div>
+</div>
+<p style="margin: 0; padding: 20px 24px; border-radius: 16px; background: #B4230D; max-width: 720px; font-size: 16px; line-height: 1.6; color: #FFF1E3"><strong>Where we are:</strong> these are goals, not results. bolovaat-1 is in development and there are no benchmarks to show yet. When there are, they go here, with the test set and the method.</p>
+</div>
+</section>
+
+<section id="how" style="max-width: 1120px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 44px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FFE2CC">How it works</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -0.02em">Speak. It writes.</h2>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 40px">
+<li style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: none; stroke: #FFC078; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">You speak</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">The way you would to a cousin. No slowing down, no flattening your vowels.</p>
+</li>
+<li style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: none; stroke: #FFC078; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">bolovaat-1 listens</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">On the device, with a model built around this accent from the start.</p>
+</li>
+<li style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: none; stroke: #FFC078; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">Your words, written</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">Saved as text you can keep, search and send, the way you said them.</p>
+</li>
+</ol>
+</section>
+
+<section id="early" style="background: #FF8A1F; color: #2A0B06">
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -0.02em">Want it first?</h2>
+<p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6">bolovaat-1 is not out yet. Planned launch: April 2027. Send a note and we will tell you when it lands.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 8px">
+<a href="mailto:harshilshah.nc@gmail.com?subject=bolovaat-1%20early%20access" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 26px; background: #2A0B06; color: #FFF1E3; font-weight: 600; font-size: 17px; text-decoration: none">Email for early access</a>
+<a href="mailto:harshilshah.nc@gmail.com" style="display: inline-flex; align-items: center; min-height: 44px; color: #2A0B06; font-weight: 500; font-size: 17px">harshilshah.nc@gmail.com</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="max-width: 1120px; margin: 0 auto; padding: 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #FFE2CC">
+<div>© 2026 bolovaat</div>
+<div>bolovaat-1 is in development. Planned launch: April 2027.</div>
+</footer>
+</div>
+</body>
+</html>
