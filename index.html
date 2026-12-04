@@ -29,7 +29,18 @@ a{color:#FFF1E3}a:hover{color:#FFD0A8}
 @keyframes bv-ring{0%{opacity:.95;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
 .bv-bar{animation:bv-bar 1.1s ease-in-out infinite}
 .bv-ring{animation:bv-ring 2.4s ease-out infinite;transform-origin:left center}
-@media (prefers-reduced-motion:reduce){.bv-bar,.bv-ring{animation:none}}
+@keyframes bv-shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
+@keyframes bv-press{0%,100%{transform:translateX(0)}40%{transform:translateX(-12px)}}
+@keyframes bv-glow{0%,100%{box-shadow:0 0 0 0 #FFF1E3}50%{box-shadow:0 0 26px 10px #FFF1E3}}
+@keyframes bv-pulse{0%{box-shadow:0 0 0 0 #FFC078}100%{box-shadow:0 0 0 22px rgba(255,192,120,0)}}
+@keyframes bv-fill{0%{width:0}100%{width:100%}}
+@keyframes bv-pop{0%,100%{scale:1}40%{scale:1.2}}
+.bv-shake{animation:bv-shake .2s linear}.bv-press{animation:bv-press .28s ease-out}.bv-pop{animation:bv-pop .32s ease-out}
+.bv-glow{animation:bv-glow .5s ease-in-out 2}.bv-pulse{animation:bv-pulse .8s ease-out 2}.bv-fill{animation:bv-fill 1.1s ease-out forwards}
+.bv-talk>div{animation:bv-bar .45s ease-in-out infinite}.bv-talk>div:nth-child(2){animation-delay:-.15s}.bv-talk>div:nth-child(3){animation-delay:-.3s}
+#bv-status span{display:none}#bv-status.bv-s0 .s0,#bv-status.bv-s1 .s1,#bv-status.bv-s2 .s2,#bv-status.bv-s3 .s3{display:inline}
+button:focus-visible{outline:3px solid #FFF1E3;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bv-bar,.bv-ring,.bv-shake,.bv-press,.bv-pop,.bv-glow,.bv-pulse,.bv-talk>div{animation:none}}
 </style>
 <style>
 html{scroll-behavior:smooth}
@@ -62,11 +73,11 @@ html{scroll-behavior:smooth}
 <p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #FFE2CC"><strong style="color: #FFF1E3">bolo</strong> means speak. <strong style="color: #FFF1E3">vaat</strong> means talk.</p>
 </div>
 
-<div aria-hidden="true" style="flex: 0 1 400px; min-width: 280px; height: 600px; margin: 0 auto; position: relative">
-<div class="bv-ring" style="position: absolute; left: calc(50% + 96px); top: 214px; width: 70px; height: 140px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FFC078; border-radius: 50%"></div>
-<div class="bv-ring" style="position: absolute; left: calc(50% + 100px); top: 164px; width: 120px; height: 240px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FF8A1F; border-radius: 50%; animation-delay: 0.5s"></div>
-<div class="bv-ring" style="position: absolute; left: calc(50% + 104px); top: 114px; width: 170px; height: 340px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FFC078; border-radius: 50%; animation-delay: 1s"></div>
-<div style="position: absolute; left: calc(50% - 132px); top: 24px; width: 264px; height: 528px; box-sizing: border-box; padding: 14px; background: #FF8A1F; border-radius: 48px; box-shadow: 0 22px 0 #8F1A08; transform: rotate(-6deg)">
+<div style="flex: 0 1 400px; min-width: 280px; height: 600px; margin: 0 auto; position: relative">
+<div aria-hidden="true" class="bv-ring" style="position: absolute; left: calc(50% + 96px); top: 214px; width: 70px; height: 140px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FFC078; border-radius: 50%"></div>
+<div aria-hidden="true" class="bv-ring" style="position: absolute; left: calc(50% + 100px); top: 164px; width: 120px; height: 240px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FF8A1F; border-radius: 50%; animation-delay: 0.5s"></div>
+<div aria-hidden="true" class="bv-ring" style="position: absolute; left: calc(50% + 104px); top: 114px; width: 170px; height: 340px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FFC078; border-radius: 50%; animation-delay: 1s"></div>
+<div aria-hidden="true" style="position: absolute; left: calc(50% - 132px); top: 24px; width: 264px; height: 528px; box-sizing: border-box; padding: 14px; background: #FF8A1F; border-radius: 48px; box-shadow: 0 22px 0 #8F1A08; transform: rotate(-6deg)">
 <div style="width: 100%; height: 100%; box-sizing: border-box; padding: 26px 22px 30px; background: #2A0B06; border-radius: 36px; display: flex; flex-direction: column; justify-content: space-between">
 <div style="width: 64px; height: 8px; margin: 0 auto; border-radius: 4px; background: #FF8A1F"></div>
 <div style="height: 150px; display: flex; align-items: center; justify-content: center; gap: 7px">
@@ -86,8 +97,8 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 </div>
-<div style="position: absolute; left: calc(50% - 190px); top: 60px; padding: 12px 20px; background: #FFF1E3; color: #2A0B06; border-radius: 24px 24px 24px 6px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; transform: rotate(-8deg)">bolo.</div>
-<div style="position: absolute; left: calc(50% + 40px); top: 486px; padding: 12px 20px; background: #FFC078; color: #2A0B06; border-radius: 24px 24px 6px 24px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; transform: rotate(5deg)">vaat.</div>
+<button type="button" id="bv-bolo" aria-label="Play the bolo sound" data-egg="bolo" style="position: absolute; left: calc(50% - 190px); top: 60px; padding: 12px 20px; border: none; background: #FFF1E3; color: #2A0B06; border-radius: 24px 24px 24px 6px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2; cursor: pointer; transform: rotate(-8deg)">bolo.</button>
+<button type="button" id="bv-vaat" aria-label="Play the vaat sound" data-egg="vaat" style="position: absolute; left: calc(50% + 40px); top: 486px; padding: 12px 20px; border: none; background: #FFC078; color: #2A0B06; border-radius: 24px 24px 6px 24px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2; cursor: pointer; transform: rotate(5deg)">vaat.</button>
 </div>
 </section>
 
@@ -126,32 +137,45 @@ html{scroll-behavior:smooth}
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #FFE2CC">No screen and no app to open. bolovaat-1 runs on a chip inside the pen we are building, so you click, talk, and it writes your words down.</p>
 </div>
 
-<div aria-hidden="true" style="position: relative; width: 100%; max-width: 980px; height: 160px">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div style="position: relative; width: 100%; max-width: 980px; height: 160px">
 <div style="position: absolute; left: calc(25% - 1px); top: 26px; width: 2px; height: 72px; background: #FFE2CC"></div>
 <div style="position: absolute; left: calc(41.5% - 1px); top: 26px; width: 2px; height: 62px; background: #FFE2CC"></div>
 <div style="position: absolute; left: calc(58.5% - 1px); top: 26px; width: 2px; height: 66px; background: #FFE2CC"></div>
 <div style="position: absolute; left: calc(73.5% - 1px); top: 26px; width: 2px; height: 66px; background: #FFE2CC"></div>
 <div style="position: absolute; left: calc(86% - 1px); top: 26px; width: 2px; height: 50px; background: #FFE2CC"></div>
 <div style="position: absolute; left: calc(95.5% - 1px); top: 26px; width: 2px; height: 64px; background: #FFE2CC"></div>
+<div id="bv-pen" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%">
 <div style="position: absolute; left: 0; top: 78px; width: 11.2%; height: 60px; background: #2A0B06; clip-path: polygon(0 50%, 100% 0, 100% 100%)"></div>
+<div id="bv-cap" style="position: absolute; left: 93%; top: 92px; width: 5%; height: 32px; background: #FFC078; border-radius: 0 12px 12px 0; box-shadow: 0 8px 0 #8F1A08"></div>
 <div style="position: absolute; left: 11%; top: 78px; width: 82%; height: 60px; background: #FF8A1F; border-radius: 6px 30px 30px 6px; box-shadow: 0 12px 0 #8F1A08"></div>
 <div style="position: absolute; left: 11%; top: 78px; width: 9%; height: 60px; background: #E06A00; border-radius: 6px 0 0 6px"></div>
-<div style="position: absolute; left: calc(25% - 9px); top: 99px; width: 18px; height: 18px; border-radius: 9px; background: #2A0B06"></div>
-<div style="position: absolute; left: 33%; top: 88px; width: 17%; height: 40px; border-radius: 8px; background: #2A0B06; display: flex; align-items: center; justify-content: center; gap: 4px">
+<div id="bv-mic" style="position: absolute; left: calc(25% - 9px); top: 99px; width: 18px; height: 18px; border-radius: 9px; background: #2A0B06"></div>
+<div id="bv-chip" style="position: absolute; left: 33%; top: 88px; width: 17%; height: 40px; border-radius: 8px; background: #2A0B06; display: flex; align-items: center; justify-content: center; gap: 4px">
 <div style="width: 4px; height: 10px; border-radius: 2px; background: #FF8A1F"></div>
 <div style="width: 4px; height: 22px; border-radius: 2px; background: #FFC078"></div>
 <div style="width: 4px; height: 14px; border-radius: 2px; background: #FF8A1F"></div>
 </div>
-<div style="position: absolute; left: 54%; top: 92px; width: 9%; height: 32px; border-radius: 6px; background: #8F1A08"></div>
-<div style="position: absolute; left: 66%; top: 92px; width: 15%; height: 32px; box-sizing: border-box; border: 3px solid #2A0B06; border-radius: 8px"></div>
-<div style="position: absolute; left: 85%; top: 78px; width: 2%; height: 60px; background: #FFF1E3"></div>
-<div style="position: absolute; left: 93%; top: 92px; width: 5%; height: 32px; background: #FFC078; border-radius: 0 12px 12px 0; box-shadow: 0 8px 0 #8F1A08"></div>
-<div style="position: absolute; left: calc(25% - 13px); top: 0; width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</div>
-<div style="position: absolute; left: calc(41.5% - 13px); top: 0; width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</div>
-<div style="position: absolute; left: calc(58.5% - 13px); top: 0; width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</div>
-<div style="position: absolute; left: calc(73.5% - 13px); top: 0; width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">4</div>
-<div style="position: absolute; left: calc(86% - 13px); top: 0; width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">5</div>
-<div style="position: absolute; left: calc(95.5% - 13px); top: 0; width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">6</div>
+<div id="bv-mem" style="position: absolute; left: 54%; top: 92px; width: 9%; height: 32px; border-radius: 6px; background: #8F1A08"></div>
+<div style="position: absolute; left: 66%; top: 92px; width: 15%; height: 32px; box-sizing: border-box; padding: 3px; border: 3px solid #2A0B06; border-radius: 8px"><div id="bv-batt" style="width: 0; height: 100%; border-radius: 3px; background: #2A0B06"></div></div>
+<div id="bv-light" style="position: absolute; left: 85%; top: 78px; width: 2%; height: 60px; background: #FFF1E3"></div>
+</div>
+<button type="button" aria-label="Mic: hear the pen start listening" data-egg="listen" style="position: absolute; left: calc(25% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span></button>
+<button type="button" aria-label="Chip: hear the model working" data-egg="think" style="position: absolute; left: calc(41.5% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span></button>
+<button type="button" aria-label="Memory: hear a note being saved" data-egg="save" style="position: absolute; left: calc(58.5% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span></button>
+<button type="button" aria-label="Battery: watch it charge" data-egg="charge" style="position: absolute; left: calc(73.5% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span></button>
+<button type="button" aria-label="Buzz and light: feel the pen vibrate" data-egg="buzz" style="position: absolute; left: calc(86% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">5</span></button>
+<button type="button" aria-label="Click button: click the pen" data-egg="click" style="position: absolute; left: calc(95.5% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">6</span></button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<button type="button" data-egg="note" style="min-height: 48px; padding: 0 24px; border: none; border-radius: 24px; background: #FF8A1F; color: #2A0B06; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">Take a note</button>
+<button type="button" data-egg="click" style="min-height: 48px; padding: 0 20px; border: 2px solid #FFF1E3; border-radius: 24px; background: none; color: #FFF1E3; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">Click</button>
+<button type="button" data-egg="buzz" style="min-height: 48px; padding: 0 20px; border: 2px solid #FFF1E3; border-radius: 24px; background: none; color: #FFF1E3; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">Buzz</button>
+<button type="button" data-egg="chime" style="min-height: 48px; padding: 0 20px; border: 2px solid #FFF1E3; border-radius: 24px; background: none; color: #FFF1E3; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">Chime</button>
+<button type="button" data-egg="charge" style="min-height: 48px; padding: 0 20px; border: 2px solid #FFF1E3; border-radius: 24px; background: none; color: #FFF1E3; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">Charge</button>
+<div id="bv-status" class="bv-s0" role="status" style="margin-left: 4px; font-size: 15px; font-weight: 500; color: #FFE2CC"><span class="s0">Sound on. The numbers are buttons too.</span><span class="s1">Click.</span><span class="s2">Listening…</span><span class="s3">Saved.</span></div>
+</div>
 </div>
 
 <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 28px 40px">
@@ -201,7 +225,7 @@ html{scroll-behavior:smooth}
 </li>
 </ol>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #FFE2CC">The pen is a design in progress. The finished one may differ from this sketch.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #FFE2CC">The pen is a design in progress. The sounds and motion here are a demo, and the finished pen may differ.</p>
 </section>
 
 <section id="early" style="background: #FF8A1F; color: #2A0B06">
@@ -221,5 +245,159 @@ html{scroll-behavior:smooth}
 <div>bolovaat-1 is in development. Planned launch: April 2027.</div>
 </footer>
 </div>
+<script>
+class BvEggs {
+bvAc() {
+if (this._ac === undefined) {
+const AC = window.AudioContext || window.webkitAudioContext;
+this._ac = AC ? new AC() : null;
+}
+if (this._ac && this._ac.state === 'suspended') this._ac.resume();
+return this._ac;
+}
+bvTone(freq, at, dur, type, vol, to) {
+const ac = this.bvAc();
+if (!ac) return;
+const t = ac.currentTime + at;
+const o = ac.createOscillator();
+const g = ac.createGain();
+o.type = type || 'sine';
+o.frequency.setValueAtTime(freq, t);
+if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+g.gain.setValueAtTime(0.0001, t);
+g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01);
+g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+o.connect(g);
+g.connect(ac.destination);
+o.start(t);
+o.stop(t + dur + 0.02);
+}
+bvNoise(at, dur, vol, freq) {
+const ac = this.bvAc();
+if (!ac) return;
+const t = ac.currentTime + at;
+const n = Math.max(1, Math.floor(ac.sampleRate * dur));
+const buf = ac.createBuffer(1, n, ac.sampleRate);
+const d = buf.getChannelData(0);
+for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+const s = ac.createBufferSource();
+s.buffer = buf;
+const f = ac.createBiquadFilter();
+f.type = 'bandpass';
+f.frequency.value = freq || 3000;
+f.Q.value = 1.2;
+const g = ac.createGain();
+g.gain.value = vol || 0.5;
+s.connect(f);
+f.connect(g);
+g.connect(ac.destination);
+s.start(t);
+}
+bvBuzz(at) {
+const ac = this.bvAc();
+if (!ac) return;
+const t = ac.currentTime + at;
+const o = ac.createOscillator();
+const f = ac.createBiquadFilter();
+const g = ac.createGain();
+o.type = 'sawtooth';
+o.frequency.setValueAtTime(165, t);
+f.type = 'lowpass';
+f.frequency.value = 700;
+g.gain.setValueAtTime(0.0001, t);
+g.gain.exponentialRampToValueAtTime(0.22, t + 0.015);
+g.gain.setValueAtTime(0.22, t + 0.13);
+g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
+o.connect(f);
+f.connect(g);
+g.connect(ac.destination);
+o.start(t);
+o.stop(t + 0.2);
+}
+bvChime(at) {
+this.bvTone(880, at, 0.5, 'sine', 0.2);
+this.bvTone(1318.5, at + 0.14, 0.7, 'sine', 0.18);
+this.bvTone(2637, at + 0.14, 0.4, 'sine', 0.04);
+}
+bvFlash(id, cls, ms, delay) {
+setTimeout(() => {
+const el = document.getElementById(id);
+if (!el) return;
+el.classList.remove(cls);
+void el.offsetWidth;
+el.classList.add(cls);
+setTimeout(() => el.classList.remove(cls), ms);
+}, delay || 0);
+}
+bvStatus(n, delay) {
+setTimeout(() => {
+const el = document.getElementById('bv-status');
+if (el) el.className = 'bv-s' + n;
+}, delay || 0);
+}
+bvHaptic(pattern) {
+if (navigator.vibrate) navigator.vibrate(pattern);
+}
+bvEgg(name) {
+if (name === 'click') {
+this.bvNoise(0, 0.02, 0.7, 3200);
+this.bvTone(1900, 0, 0.02, 'square', 0.08);
+this.bvNoise(0.11, 0.015, 0.4, 2400);
+this.bvFlash('bv-cap', 'bv-press', 280);
+this.bvStatus(1);
+} else if (name === 'buzz') {
+this.bvBuzz(0);
+this.bvFlash('bv-pen', 'bv-shake', 200);
+this.bvFlash('bv-light', 'bv-glow', 1000);
+this.bvHaptic(120);
+} else if (name === 'listen') {
+this.bvBuzz(0);
+this.bvTone(520, 0.2, 0.14, 'sine', 0.18, 820);
+this.bvFlash('bv-pen', 'bv-shake', 200);
+this.bvFlash('bv-mic', 'bv-pulse', 1600);
+this.bvFlash('bv-chip', 'bv-talk', 1600);
+this.bvFlash('bv-light', 'bv-glow', 1000);
+this.bvHaptic(120);
+this.bvStatus(2);
+} else if (name === 'think') {
+[620, 780, 930, 1170].forEach((f, i) => this.bvTone(f, i * 0.08, 0.07, 'triangle', 0.16));
+this.bvFlash('bv-chip', 'bv-talk', 900);
+} else if (name === 'save') {
+this.bvBuzz(0);
+this.bvBuzz(0.26);
+this.bvFlash('bv-pen', 'bv-shake', 200);
+this.bvFlash('bv-pen', 'bv-shake', 200, 260);
+this.bvChime(0.5);
+this.bvFlash('bv-mem', 'bv-glow', 1000, 450);
+this.bvFlash('bv-light', 'bv-glow', 1000, 450);
+this.bvHaptic([90, 170, 90]);
+this.bvStatus(3, 450);
+} else if (name === 'chime') {
+this.bvChime(0);
+this.bvFlash('bv-light', 'bv-glow', 1000);
+} else if (name === 'charge') {
+this.bvTone(220, 0, 1, 'sine', 0.14, 880);
+this.bvFlash('bv-batt', 'bv-fill', 2400);
+} else if (name === 'note') {
+this.bvEgg('click');
+setTimeout(() => this.bvEgg('listen'), 380);
+setTimeout(() => this.bvEgg('save'), 2200);
+this.bvStatus(0, 5200);
+} else if (name === 'bolo') {
+this.bvTone(196, 0, 0.16, 'triangle', 0.22);
+this.bvTone(262, 0.17, 0.2, 'triangle', 0.22);
+this.bvFlash('bv-bolo', 'bv-pop', 320);
+} else if (name === 'vaat') {
+this.bvTone(392, 0, 0.26, 'triangle', 0.22);
+this.bvFlash('bv-vaat', 'bv-pop', 320);
+}
+}
+}
+const bvEggs = new BvEggs();
+document.addEventListener('click', function (e) {
+const el = e.target.closest('[data-egg]');
+if (el) bvEggs.bvEgg(el.getAttribute('data-egg'));
+});
+</script>
 </body>
 </html>
