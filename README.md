@@ -1,6 +1,6 @@
 # bolovaat
 
-Landing page for **bolovaat-1**, a small speech model for Indian-rooted North American English. The model is in development; planned launch is April 2027.
+Landing page for **bolovaat-1**, a speech model small enough to live in a pen, being built to understand any accent. The model is in development; planned launch is April 2027.
 
 The site is one static file, `index.html`, with no build step.
 
