@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#B4230D">
+<meta name="theme-color" content="#B82B11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bolovaat">
 <meta property="og:title" content="bolovaat: say it your way">
@@ -17,387 +17,642 @@
 <meta property="og:image" content="https://harshilshahxyz.github.io/bolovaat/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An orange phone on a blood-orange background next to the words Say it your way.">
+<meta property="og:image:alt" content="An orange phone on a terracotta background next to the words Say it your way.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#B4230D}
-a{color:#FFF1E3}a:hover{color:#FFD0A8}
-@keyframes bv-bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-@keyframes bv-ring{0%{opacity:.95;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
-.bv-bar{animation:bv-bar 1.1s ease-in-out infinite}
-.bv-ring{animation:bv-ring 2.4s ease-out infinite;transform-origin:left center}
-@keyframes bv-shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
-@keyframes bv-press{0%,100%{transform:translateX(0)}40%{transform:translateX(-12px)}}
-@keyframes bv-glow{0%,100%{box-shadow:0 0 0 0 #FFF1E3}50%{box-shadow:0 0 26px 10px #FFF1E3}}
-@keyframes bv-pulse{0%{box-shadow:0 0 0 0 #FFC078}100%{box-shadow:0 0 0 22px rgba(255,192,120,0)}}
-@keyframes bv-fill{0%{width:0}100%{width:100%}}
-@keyframes bv-pop{0%,100%{scale:1}40%{scale:1.2}}
-.bv-shake{animation:bv-shake .2s linear}.bv-press{animation:bv-press .28s ease-out}.bv-pop{animation:bv-pop .32s ease-out}
-.bv-glow{animation:bv-glow .5s ease-in-out 2}.bv-pulse{animation:bv-pulse .8s ease-out 2}.bv-fill{animation:bv-fill 1.1s ease-out forwards}
-.bv-talk>div{animation:bv-bar .45s ease-in-out infinite}.bv-talk>div:nth-child(2){animation-delay:-.15s}.bv-talk>div:nth-child(3){animation-delay:-.3s}
-#bv-status span{display:none}#bv-status.bv-s0 .s0,#bv-status.bv-s1 .s1,#bv-status.bv-s2 .s2,#bv-status.bv-s3 .s3{display:inline}
-button:focus-visible{outline:3px solid #FFF1E3;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.bv-bar,.bv-ring,.bv-shake,.bv-press,.bv-pop,.bv-glow,.bv-pulse,.bv-talk>div{animation:none}}
-</style>
-<style>
+:root{
+--terracotta:#B82B11;--terracotta-deep:#7F1706;--saffron:#F29A24;--saffron-soft:#FFB869;
+--espresso:#2D150D;--ink:#1D0803;--cream:#FFEDE8;--blush:#FFF1ED;--parchment:#FFF8F6;
+--container:#FFE9E3;--line:#E3BEB7;--muted:#5A413B;--primary:#931500;
+--stage:#321910;--stage-high:#3E231A;--stage-line:#5A413B;--stage-muted:#E3BEB7;--stage-faint:#AA8983;
+--display:"Afacad Flux",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"Source Code Pro",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--parchment);color:var(--espresso);font-family:var(--body);font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ol{margin:0;padding:0}
+ol{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.early :focus-visible{outline-color:var(--espresso)}
+.wrap{max-width:1152px;margin:0 auto;padding:0 32px}
+.icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.is-hidden{display:none}
+
+/* type */
+.display-lg{font-family:var(--display);font-weight:700;font-size:clamp(44px,6vw,64px);line-height:1.06;letter-spacing:-1.2px;text-wrap:balance}
+.display-md{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,48px);line-height:1.12;letter-spacing:-.8px;text-wrap:balance}
+.headline-lg{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.17;letter-spacing:-.5px}
+.headline-md{font-family:var(--display);font-weight:600;font-size:24px;line-height:30px;letter-spacing:-.2px}
+.title-md{font-weight:600;font-size:18px;line-height:26px}
+.body-lg{font-size:18px;line-height:28px;text-wrap:pretty}
+.body-md{font-size:15px;line-height:24px;text-wrap:pretty}
+.label-lg{font-weight:600;font-size:14px;line-height:20px;letter-spacing:.1px}
+.label-sm{font-weight:600;font-size:12px;line-height:16px;letter-spacing:.4px}
+.mono{font-family:var(--mono);font-weight:500;font-size:13px;line-height:18px;letter-spacing:.2px}
+.upper{text-transform:uppercase}
+
+/* buttons */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid transparent;background:none;text-decoration:none;transition:background-color .12s ease-out,transform .12s ease-out,filter .12s ease-out,opacity .12s ease-out}
+.pill:active{transform:scale(.96)}
+.pill-saffron{background:var(--saffron);color:var(--espresso)}
+.pill-saffron:hover{filter:brightness(1.06)}
+.pill-outline{border-color:var(--blush);color:#fff}
+.pill-outline:hover{background:var(--terracotta-deep)}
+.pill-ghost{border-color:var(--stage-line);color:var(--cream);padding:0 18px}
+.pill-ghost:hover{background:var(--stage-high)}
+.pill-espresso{min-height:52px;padding:0 32px;background:var(--espresso);color:var(--cream)}
+.pill-espresso:hover{opacity:.9}
+
+/* hero */
+.hero{background:var(--terracotta);color:#fff;overflow:hidden}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--saffron)}
+.nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px}
+.nav-links a.plain{display:inline-flex;align-items:center;min-height:44px;color:var(--blush);text-decoration:none}
+.nav-links a.plain:hover{text-decoration:underline}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:center;padding-top:32px;padding-bottom:64px}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.hero-copy .soft{color:var(--blush)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;background:var(--terracotta-deep);color:var(--blush)}
+.chip .icon{color:var(--saffron)}
+.cta{display:flex;flex-wrap:wrap;gap:16px}
+
+/* phone */
+.phone-col{display:flex;flex-direction:column;align-items:center;gap:16px}
+.phone-stage{position:relative;width:100%;max-width:400px;height:560px}
+.ring{position:absolute;border:9px solid transparent;border-radius:50%;animation:ring 2.4s ease-out infinite;transform-origin:left center}
+.ring.r1{left:calc(50% + 88px);top:206px;width:70px;height:140px;border-right-color:var(--cream)}
+.ring.r2{left:calc(50% + 92px);top:156px;width:120px;height:240px;border-right-color:var(--saffron);animation-delay:.5s}
+.ring.r3{left:calc(50% + 96px);top:106px;width:170px;height:340px;border-right-color:var(--cream);animation-delay:1s}
+.phone{position:absolute;left:calc(50% - 124px);top:24px;width:248px;height:496px;padding:14px;background:var(--saffron);border-radius:46px;box-shadow:0 20px 0 var(--terracotta-deep);transform:rotate(-6deg)}
+.screen{width:100%;height:100%;padding:24px 20px 26px;background:var(--ink);border-radius:34px;display:flex;flex-direction:column;justify-content:space-between;color:var(--cream)}
+.slot{width:60px;height:8px;margin:0 auto;border-radius:4px;background:var(--saffron)}
+.screen-tag{margin-top:14px;text-align:center;color:var(--saffron);font-size:11px}
+.wave{height:120px;display:flex;align-items:center;justify-content:center;gap:7px}
+.wave i{width:9px;border-radius:5px;background:var(--saffron);animation:bar 1s ease-in-out infinite}
+.wave i:nth-child(even){background:var(--cream)}
+.said{display:flex;flex-direction:column;gap:8px;min-height:128px;justify-content:flex-end}
+.said .label-sm{color:var(--saffron)}
+.said p{font-family:var(--display);font-weight:600;font-size:21px;line-height:26px;text-wrap:pretty}
+.bubble{position:absolute;padding:10px 20px;border:none;font-family:var(--display);font-weight:700;font-size:28px;line-height:1.2;color:var(--espresso)}
+.bubble.bolo{left:max(0px,calc(50% - 196px));top:2px;background:var(--parchment);border-radius:24px 24px 24px 6px;transform:rotate(-8deg)}
+.bubble.vaat{left:calc(50% + 52px);top:494px;background:var(--saffron-soft);border-radius:24px 24px 6px 24px;transform:rotate(5deg)}
+.samples{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.sample{min-height:44px;padding:0 18px;border-radius:999px;border:none;background:var(--terracotta-deep);color:var(--blush);transition:background-color .12s ease-out,filter .12s ease-out}
+.sample:hover{filter:brightness(1.15)}
+.sample[aria-pressed="true"]{background:var(--saffron);color:var(--espresso)}
+.sample-note{color:var(--blush);text-align:center}
+
+/* pitch */
+.pitch{background:var(--parchment);padding:64px 0}
+.stack{display:flex;flex-direction:column;gap:32px}
+.split{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end}
+.split .head{display:flex;flex-direction:column;gap:8px}
+.pitch .eyebrow{color:var(--primary)}
+.pitch .split p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.card header{display:flex;align-items:center;justify-content:space-between;color:var(--primary)}
+.card p{color:var(--muted)}
+.callout{display:flex;align-items:flex-start;gap:16px;padding:24px;border-radius:16px;background:var(--container);border:1px solid var(--line)}
+.callout .icon{color:var(--primary);margin-top:2px}
+
+/* pen */
+.pen{background:var(--espresso);color:var(--cream);padding:64px 0}
+.pen .eyebrow{color:var(--saffron)}
+.stage{display:flex;flex-direction:column;gap:24px;padding:32px;border-radius:24px;background:var(--stage);border:1px solid var(--stage-line)}
+.stage-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
+.status{display:flex;align-items:center;gap:10px;color:var(--saffron);min-height:44px}
+.led{width:12px;height:12px;border-radius:50%;background:var(--saffron);flex:none}
+.pen-box{position:relative;width:100%;height:132px;margin:8px 0}
+.pen-body{position:absolute;inset:0}
+.pen-body>*{position:absolute}
+#p-tip{left:5%;top:64px;width:6.8%;height:56px;background:var(--ink);clip-path:polygon(0 50%,100% 0,100% 100%)}
+#p-click{left:84.2%;top:78px;width:4%;height:28px;background:var(--cream);border-radius:0 10px 10px 0}
+#p-cap{left:80.2%;top:68px;width:4.2%;height:48px;background:var(--terracotta);border-radius:0 14px 14px 0}
+#p-barrel{left:11.6%;top:64px;width:68.8%;height:56px;background:var(--saffron);border-radius:12px}
+#p-grip{left:11.6%;top:64px;width:4.6%;height:56px;background:var(--terracotta);border-radius:12px 0 0 12px}
+#p-mic{left:calc(20.3% - 8px);top:84px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+#p-chip{left:26.5%;top:72px;width:12.6%;height:40px;border-radius:10px;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:4px}
+#p-chip i{width:4px;height:12px;border-radius:2px;background:var(--saffron)}
+#p-chip i:nth-child(2){height:26px;background:var(--cream)}
+#p-chip i:nth-child(3){height:18px}
+#p-chip i:nth-child(4){height:30px;background:var(--cream)}
+#p-mem{left:43.2%;top:74px;width:6.7%;height:36px;border-radius:8px;background:var(--terracotta-deep)}
+#p-batt{left:53.6%;top:76px;width:14.2%;height:32px;padding:3px;border:3px solid var(--espresso);border-radius:8px}
+#p-fill{display:block;width:0;height:100%;border-radius:3px;background:var(--espresso)}
+#p-light{left:72.1%;top:64px;width:1.9%;height:56px;background:var(--cream)}
+.lead{position:absolute;top:30px;height:34px;width:0;border-left:2px dashed var(--cream)}
+.mark{position:absolute;top:-7px;width:44px;height:44px;padding:0;border:none;background:none;display:flex;align-items:center;justify-content:center}
+.mark span{width:30px;height:30px;border-radius:50%;background:var(--cream);color:var(--espresso);font-family:var(--mono);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background-color .12s ease-out}
+.mark[aria-pressed="true"] span{background:var(--saffron)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid var(--stage-line)}
+.controls-left{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.readout{color:var(--stage-muted)}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.spec{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:16px;background:var(--espresso);border:1px solid var(--stage-line);text-align:left;color:var(--cream);transition:border-color .12s ease-out}
+.spec:hover,.spec[aria-pressed="true"]{border-color:var(--saffron)}
+.spec .row{display:flex;align-items:center;gap:10px}
+.spec .num{width:26px;height:26px;border-radius:50%;background:var(--parchment);color:var(--espresso);font-family:var(--mono);font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;transition:background-color .12s ease-out}
+.spec[aria-pressed="true"] .num{background:var(--saffron)}
+.spec .body-md{color:var(--stage-muted)}
+.writes{display:flex;flex-direction:column;gap:24px;padding-top:32px;border-top:1px solid var(--stage-line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.steps li{display:flex;flex-direction:column;gap:8px}
+.steps .icon{width:28px;height:28px;color:var(--saffron)}
+.steps p{color:var(--stage-muted)}
+.fine{color:var(--stage-faint)}
+
+/* early access and footer */
+.early{background:var(--saffron);color:var(--espresso);padding:64px 0}
+.early-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
+.early-copy{display:flex;flex-direction:column;gap:8px;max-width:60ch}
+.early-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.early-actions .mono{display:inline-flex;align-items:center;min-height:44px}
+footer{background:var(--terracotta-deep);color:var(--blush);padding:32px 0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* motion */
+@keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+@keyframes ring{0%{opacity:.95;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
+@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
+@keyframes press{0%,100%{transform:translateX(0)}40%{transform:translateX(-10px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 var(--cream)}50%{box-shadow:0 0 26px 10px var(--cream)}}
+@keyframes ledglow{0%,100%{box-shadow:0 0 0 0 var(--saffron)}50%{box-shadow:0 0 14px 6px var(--saffron)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--cream)}100%{box-shadow:0 0 0 22px rgba(255,237,232,0)}}
+@keyframes fill{0%{width:0}100%{width:100%}}
+@keyframes pop{0%,100%{scale:1}40%{scale:1.2}}
+.wave i:nth-child(1){height:34px;animation-delay:-.9s}.wave i:nth-child(2){height:70px;animation-delay:-.3s}.wave i:nth-child(3){height:104px;animation-delay:-.7s}
+.wave i:nth-child(4){height:54px;animation-delay:-.1s}.wave i:nth-child(5){height:118px;animation-delay:-.5s}.wave i:nth-child(6){height:80px;animation-delay:-.8s}
+.wave i:nth-child(7){height:108px;animation-delay:-.2s}.wave i:nth-child(8){height:48px;animation-delay:-.6s}.wave i:nth-child(9){height:74px;animation-delay:-.4s}
+.fx-shake{animation:shake .2s linear}.fx-press{animation:press .28s ease-out}.fx-pop{animation:pop .32s ease-out}
+.fx-glow{animation:glow .5s ease-in-out 2}.fx-led{animation:ledglow .5s ease-in-out 3}.fx-pulse{animation:pulse .8s ease-out 2}.fx-fill{animation:fill 1.1s ease-out forwards}
+.fx-talk i{animation:bar .45s ease-in-out infinite}.fx-talk i:nth-child(2){animation-delay:-.15s}.fx-talk i:nth-child(3){animation-delay:-.3s}.fx-talk i:nth-child(4){animation-delay:-.2s}
+
+@media (max-width:900px){
+.hero-grid,.split{grid-template-columns:1fr}
+.split{align-items:start}
+.cards,.specs,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.early-actions{align-items:flex-start}
+}
+@media (max-width:600px){
+.wrap{padding:0 20px}
+.cards,.specs,.steps{grid-template-columns:1fr}
+.stage{padding:20px}
+.pitch,.pen,.early{padding:48px 0}
+.hero-grid{padding-bottom:48px}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.wave i,.ring,.fx-shake,.fx-press,.fx-pop,.fx-glow,.fx-led,.fx-pulse,.fx-talk i{animation:none}
+}
 </style>
 </head>
 <body>
-<div id="top" style="background: #B4230D; color: #FFF1E3; font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow: hidden">
 
-<header style="max-width: 1120px; margin: 0 auto; padding: 24px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; text-decoration: none">bolovaat</a>
-<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px; font-weight: 500">
-<a href="#model" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">The model</a>
-<a href="#how" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">The pen</a>
-<a href="#early" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 22px; border: 2px solid #FFF1E3; text-decoration: none">Early access</a>
+<section class="hero" id="top">
+<header class="wrap nav">
+<a class="brand" href="#top"><i aria-hidden="true"></i><span class="headline-md">bolovaat</span></a>
+<nav class="nav-links" aria-label="Primary">
+<a class="plain label-lg" href="#short-pitch">The model</a>
+<a class="plain label-lg" href="#the-pen">The pen</a>
+<a class="pill pill-outline label-lg" href="#early-access">Early access</a>
 </nav>
 </header>
 
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"></path></svg><span class="label-sm upper">In development · Planned April 2027</span></span>
+<h1 class="display-lg">Say it your way.</h1>
+<p class="headline-md soft">Any accent. No cloud. No repeating yourself.</p>
+<p class="body-lg soft" style="max-width:60ch">bolovaat-1 is a speech model small enough to live in a pen, being built to understand the way people actually talk.</p>
+<div class="cta">
+<a class="pill pill-saffron label-lg" href="#early-access">Get early access<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="pill pill-outline label-lg" href="#short-pitch">Read the short pitch</a>
+</div>
+<p class="mono soft">bolo means speak. vaat means talk.</p>
+</div>
+
+<div class="phone-col">
+<div class="phone-stage">
+<div class="ring r1" aria-hidden="true"></div>
+<div class="ring r2" aria-hidden="true"></div>
+<div class="ring r3" aria-hidden="true"></div>
+<div class="phone">
+<div class="screen">
+<div aria-hidden="true"><div class="slot"></div><div class="screen-tag mono upper">On-device · Listening</div></div>
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="said" aria-live="polite">
+<span class="label-sm upper" id="hero-accent">Gujarati-English · Normal pace</span>
+<p id="hero-transcript">“Remind me to call Nani at half past seven.”</p>
+</div>
+</div>
+</div>
+<button type="button" class="bubble bolo" id="bub-bolo" data-fx="bolo" aria-label="Play the bolo sound">bolo.</button>
+<button type="button" class="bubble vaat" id="bub-vaat" data-fx="vaat" aria-label="Play the vaat sound">vaat.</button>
+</div>
+<div class="samples" role="group" aria-label="Example phrases">
+<button type="button" class="sample label-sm" data-sample="0" aria-pressed="true">Sample 1</button>
+<button type="button" class="sample label-sm" data-sample="1" aria-pressed="false">Sample 2</button>
+<button type="button" class="sample label-sm" data-sample="2" aria-pressed="false">Sample 3</button>
+</div>
+<p class="label-sm sample-note">Example phrases, not live model output.</p>
+</div>
+</div>
+</section>
+
 <main>
-<section style="max-width: 1120px; margin: 0 auto; padding: 40px 32px 104px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
-<div style="padding: 8px 14px; border-radius: 16px; background: #8F1A08; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase">In development</div>
-<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: clamp(52px, 7.4vw, 96px); line-height: 0.96; letter-spacing: -0.035em">Say it<br>your way.</h1>
-<p style="margin: 0; max-width: 540px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.25; letter-spacing: -0.01em; color: #FFF1E3">Any accent. No cloud.<br>No repeating yourself.</p>
-<p style="margin: 0; max-width: 540px; font-size: 20px; line-height: 1.5; color: #FFE2CC">bolovaat-1 is a speech model small enough to live in a pen, being built to understand the way people actually talk.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-<a href="#early" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 26px; background: #FF8A1F; color: #2A0B06; font-weight: 600; font-size: 17px; text-decoration: none">Get early access</a>
-<a href="#model" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 17px">Read the short pitch</a>
+<section class="pitch" id="short-pitch">
+<div class="wrap stack">
+<div class="split">
+<div class="head">
+<span class="label-sm upper eyebrow">The short pitch</span>
+<h2 class="display-md">Small enough for a pen. Built for every accent.</h2>
 </div>
-<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: #FFE2CC"><strong style="color: #FFF1E3">bolo</strong> means speak. <strong style="color: #FFF1E3">vaat</strong> means talk.</p>
+<p class="body-lg">Voice tech works best for the voices it was trained on, and most of the world does not sound like that. So people slow down, repeat themselves, or give up and type. bolovaat-1 is being built to end that: a tiny model that learns real accents and runs entirely on the device in your hand.</p>
 </div>
 
-<div style="flex: 0 1 400px; min-width: 280px; height: 600px; margin: 0 auto; position: relative">
-<div aria-hidden="true" class="bv-ring" style="position: absolute; left: calc(50% + 96px); top: 214px; width: 70px; height: 140px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FFC078; border-radius: 50%"></div>
-<div aria-hidden="true" class="bv-ring" style="position: absolute; left: calc(50% + 100px); top: 164px; width: 120px; height: 240px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FF8A1F; border-radius: 50%; animation-delay: 0.5s"></div>
-<div aria-hidden="true" class="bv-ring" style="position: absolute; left: calc(50% + 104px); top: 114px; width: 170px; height: 340px; box-sizing: border-box; border: 9px solid transparent; border-right-color: #FFC078; border-radius: 50%; animation-delay: 1s"></div>
-<div aria-hidden="true" style="position: absolute; left: calc(50% - 132px); top: 24px; width: 264px; height: 528px; box-sizing: border-box; padding: 14px; background: #FF8A1F; border-radius: 48px; box-shadow: 0 22px 0 #8F1A08; transform: rotate(-6deg)">
-<div style="width: 100%; height: 100%; box-sizing: border-box; padding: 26px 22px 30px; background: #2A0B06; border-radius: 36px; display: flex; flex-direction: column; justify-content: space-between">
-<div style="width: 64px; height: 8px; margin: 0 auto; border-radius: 4px; background: #FF8A1F"></div>
-<div style="height: 150px; display: flex; align-items: center; justify-content: center; gap: 7px">
-<div class="bv-bar" style="width: 10px; height: 40px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.9s"></div>
-<div class="bv-bar" style="width: 10px; height: 84px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.3s"></div>
-<div class="bv-bar" style="width: 10px; height: 124px; border-radius: 5px; background: #FFC078; animation-delay: -0.7s"></div>
-<div class="bv-bar" style="width: 10px; height: 64px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.1s"></div>
-<div class="bv-bar" style="width: 10px; height: 144px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.5s"></div>
-<div class="bv-bar" style="width: 10px; height: 96px; border-radius: 5px; background: #FFC078; animation-delay: -0.8s"></div>
-<div class="bv-bar" style="width: 10px; height: 132px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.2s"></div>
-<div class="bv-bar" style="width: 10px; height: 56px; border-radius: 5px; background: #FF8A1F; animation-delay: -0.6s"></div>
-<div class="bv-bar" style="width: 10px; height: 88px; border-radius: 5px; background: #FFC078; animation-delay: -0.4s"></div>
+<div class="cards">
+<article class="card">
+<header><span class="mono">01</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16.5 5.5a4 4 0 0 1 0 5M19.5 3a8 8 0 0 1 0 10"></path></svg></header>
+<h3 class="headline-md">Hear every accent</h3>
+<p class="body-md">Tuned on real voices from real places, recorded with consent, so it understands how people actually speak.</p>
+</article>
+<article class="card">
+<header><span class="mono">02</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"></path><path d="M14.5 6.5l3 3"></path></svg></header>
+<h3 class="headline-md">Fit in a pen</h3>
+<p class="body-md">Small enough to run on the device itself. No signal, no server, no waiting.</p>
+</article>
+<article class="card">
+<header><span class="mono">03</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></header>
+<h3 class="headline-md">Keep it yours</h3>
+<p class="body-md">Speech is understood where it is spoken. What you say is not sent away to be transcribed.</p>
+</article>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FFC078">Listening</div>
-<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.25; color: #FFF1E3">Remind me to call Nani at half past seven.</div>
+
+<div class="callout">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+<p class="body-md"><strong>Where we are:</strong> these are goals, not results. bolovaat-1 is in development and there are no benchmarks to show yet. When there are, they go here, with the test set and the method.</p>
 </div>
-</div>
-</div>
-<button type="button" id="bv-bolo" aria-label="Play the bolo sound" data-egg="bolo" style="position: absolute; left: calc(50% - 190px); top: 60px; padding: 12px 20px; border: none; background: #FFF1E3; color: #2A0B06; border-radius: 24px 24px 24px 6px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2; cursor: pointer; transform: rotate(-8deg)">bolo.</button>
-<button type="button" id="bv-vaat" aria-label="Play the vaat sound" data-egg="vaat" style="position: absolute; left: calc(50% + 40px); top: 486px; padding: 12px 20px; border: none; background: #FFC078; color: #2A0B06; border-radius: 24px 24px 6px 24px; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2; cursor: pointer; transform: rotate(5deg)">vaat.</button>
 </div>
 </section>
 
-<section id="model" style="background: #8F1A08">
-<div style="max-width: 1120px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 52px">
-<div style="display: flex; flex-direction: column; gap: 18px; max-width: 900px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FFC078">The short pitch</div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -0.02em">Small enough for a pen. Built for every accent.</h2>
-<p style="margin: 0; max-width: 720px; font-size: 18px; line-height: 1.6; color: #FFE2CC">Voice tech works best for the voices it was trained on, and most of the world does not sound like that. So people slow down, repeat themselves, or give up and type. bolovaat-1 is being built to end that: a tiny model that learns real accents and runs entirely on the device in your hand.</p>
+<section class="pen" id="the-pen">
+<div class="wrap stack">
+<div class="split">
+<div class="head">
+<span class="label-sm upper eyebrow">The pen</span>
+<h2 class="display-md">It lives in a pen.</h2>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 40px">
-<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 40px; color: #FFC078">01</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 24px">Hear every accent</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">Tuned on real voices from real places, recorded with consent, so it understands how people actually speak.</p>
-</div>
-<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 40px; color: #FFC078">02</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 24px">Fit in a pen</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">Small enough to run on the device itself. No signal, no server, no waiting.</p>
-</div>
-<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 40px; color: #FFC078">03</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 24px">Keep it yours</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">Speech is understood where it is spoken. What you say is not sent away to be transcribed.</p>
-</div>
-</div>
-<p style="margin: 0; padding: 20px 24px; border-radius: 16px; background: #B4230D; max-width: 720px; font-size: 16px; line-height: 1.6; color: #FFF1E3"><strong>Where we are:</strong> these are goals, not results. bolovaat-1 is in development and there are no benchmarks to show yet. When there are, they go here, with the test set and the method.</p>
-</div>
-</section>
-
-<section id="how" style="max-width: 1120px; margin: 0 auto; padding: 88px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 44px">
-<div style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
-<div style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FFE2CC">The pen</div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -0.02em">It lives in a pen.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #FFE2CC">No screen and no app to open. bolovaat-1 runs on a chip inside the pen we are building, so you click, talk, and it writes your words down.</p>
+<p class="body-lg">No screen and no app to open. bolovaat-1 runs on a chip inside the pen we are building, so you click, talk, and it writes your words down.</p>
 </div>
 
-<div style="display: flex; flex-direction: column; gap: 28px">
-<div style="position: relative; width: 100%; max-width: 980px; height: 160px">
-<div style="position: absolute; left: calc(25% - 1px); top: 26px; width: 2px; height: 72px; background: #FFE2CC"></div>
-<div style="position: absolute; left: calc(41.5% - 1px); top: 26px; width: 2px; height: 62px; background: #FFE2CC"></div>
-<div style="position: absolute; left: calc(58.5% - 1px); top: 26px; width: 2px; height: 66px; background: #FFE2CC"></div>
-<div style="position: absolute; left: calc(73.5% - 1px); top: 26px; width: 2px; height: 66px; background: #FFE2CC"></div>
-<div style="position: absolute; left: calc(86% - 1px); top: 26px; width: 2px; height: 50px; background: #FFE2CC"></div>
-<div style="position: absolute; left: calc(95.5% - 1px); top: 26px; width: 2px; height: 64px; background: #FFE2CC"></div>
-<div id="bv-pen" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%">
-<div style="position: absolute; left: 0; top: 78px; width: 11.2%; height: 60px; background: #2A0B06; clip-path: polygon(0 50%, 100% 0, 100% 100%)"></div>
-<div id="bv-cap" style="position: absolute; left: 93%; top: 92px; width: 5%; height: 32px; background: #FFC078; border-radius: 0 12px 12px 0; box-shadow: 0 8px 0 #8F1A08"></div>
-<div style="position: absolute; left: 11%; top: 78px; width: 82%; height: 60px; background: #FF8A1F; border-radius: 6px 30px 30px 6px; box-shadow: 0 12px 0 #8F1A08"></div>
-<div style="position: absolute; left: 11%; top: 78px; width: 9%; height: 60px; background: #E06A00; border-radius: 6px 0 0 6px"></div>
-<div id="bv-mic" style="position: absolute; left: calc(25% - 9px); top: 99px; width: 18px; height: 18px; border-radius: 9px; background: #2A0B06"></div>
-<div id="bv-chip" style="position: absolute; left: 33%; top: 88px; width: 17%; height: 40px; border-radius: 8px; background: #2A0B06; display: flex; align-items: center; justify-content: center; gap: 4px">
-<div style="width: 4px; height: 10px; border-radius: 2px; background: #FF8A1F"></div>
-<div style="width: 4px; height: 22px; border-radius: 2px; background: #FFC078"></div>
-<div style="width: 4px; height: 14px; border-radius: 2px; background: #FF8A1F"></div>
-</div>
-<div id="bv-mem" style="position: absolute; left: 54%; top: 92px; width: 9%; height: 32px; border-radius: 6px; background: #8F1A08"></div>
-<div style="position: absolute; left: 66%; top: 92px; width: 15%; height: 32px; box-sizing: border-box; padding: 3px; border: 3px solid #2A0B06; border-radius: 8px"><div id="bv-batt" style="width: 0; height: 100%; border-radius: 3px; background: #2A0B06"></div></div>
-<div id="bv-light" style="position: absolute; left: 85%; top: 78px; width: 2%; height: 60px; background: #FFF1E3"></div>
-</div>
-<button type="button" aria-label="Mic: hear the pen start listening" data-egg="listen" style="position: absolute; left: calc(25% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">1</span></button>
-<button type="button" aria-label="Chip: hear the model working" data-egg="think" style="position: absolute; left: calc(41.5% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">2</span></button>
-<button type="button" aria-label="Memory: hear a note being saved" data-egg="save" style="position: absolute; left: calc(58.5% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">3</span></button>
-<button type="button" aria-label="Battery: watch it charge" data-egg="charge" style="position: absolute; left: calc(73.5% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">4</span></button>
-<button type="button" aria-label="Buzz and light: feel the pen vibrate" data-egg="buzz" style="position: absolute; left: calc(86% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">5</span></button>
-<button type="button" aria-label="Click button: click the pen" data-egg="click" style="position: absolute; left: calc(95.5% - 22px); top: -9px; width: 44px; height: 44px; padding: 0; border: none; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="width: 26px; height: 26px; border-radius: 13px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center">6</span></button>
+<div class="stage">
+<div class="stage-top">
+<div class="status"><span class="led" id="pen-led" aria-hidden="true"></span><span class="mono" id="pen-status" role="status">Ready · Click a part (1 to 6) or press Take a note</span></div>
+<button type="button" class="pill pill-ghost label-sm" id="sound-toggle" aria-pressed="true">
+<svg class="icon" id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"></path><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"></path></svg>
+<svg class="icon is-hidden" id="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg>
+<span id="sound-label">Sound on</span>
+</button>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
-<button type="button" data-egg="note" style="min-height: 48px; padding: 0 24px; border: none; border-radius: 24px; background: #FF8A1F; color: #2A0B06; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 16px; cursor: pointer">Take a note</button>
-<button type="button" data-egg="click" style="min-height: 48px; padding: 0 20px; border: 2px solid #FFF1E3; border-radius: 24px; background: none; color: #FFF1E3; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">Click</button>
-<button type="button" data-egg="buzz" style="min-height: 48px; padding: 0 20px; border: 2px solid #FFF1E3; border-radius: 24px; background: none; color: #FFF1E3; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">Buzz</button>
-<button type="button" data-egg="chime" style="min-height: 48px; padding: 0 20px; border: 2px solid #FFF1E3; border-radius: 24px; background: none; color: #FFF1E3; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">Chime</button>
-<button type="button" data-egg="charge" style="min-height: 48px; padding: 0 20px; border: 2px solid #FFF1E3; border-radius: 24px; background: none; color: #FFF1E3; font-family: Inter, system-ui, sans-serif; font-weight: 500; font-size: 16px; cursor: pointer">Charge</button>
-<div id="bv-status" class="bv-s0" role="status" style="margin-left: 4px; font-size: 15px; font-weight: 500; color: #FFE2CC"><span class="s0">Sound on. The numbers are buttons too.</span><span class="s1">Click.</span><span class="s2">Listening…</span><span class="s3">Saved.</span></div>
+<div class="pen-box">
+<div class="lead" style="left:calc(20.3% - 1px)" aria-hidden="true"></div>
+<div class="lead" style="left:calc(32.8% - 1px)" aria-hidden="true"></div>
+<div class="lead" style="left:calc(46.6% - 1px)" aria-hidden="true"></div>
+<div class="lead" style="left:calc(60.7% - 1px)" aria-hidden="true"></div>
+<div class="lead" style="left:calc(73% - 1px)" aria-hidden="true"></div>
+<div class="lead" style="left:calc(86.2% - 1px);height:48px" aria-hidden="true"></div>
+<div class="pen-body" id="pen-body" aria-hidden="true">
+<div id="p-tip"></div>
+<div id="p-click"></div>
+<div id="p-cap"></div>
+<div id="p-barrel"></div>
+<div id="p-grip"></div>
+<div id="p-mic"></div>
+<div id="p-chip"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="p-mem"></div>
+<div id="p-batt"><span id="p-fill"></span></div>
+<div id="p-light"></div>
+</div>
+<button type="button" class="mark" data-part="1" aria-pressed="false" aria-label="Part 1: Mic" style="left:calc(20.3% - 22px)"><span>1</span></button>
+<button type="button" class="mark" data-part="2" aria-pressed="false" aria-label="Part 2: bolovaat-1 chip" style="left:calc(32.8% - 22px)"><span>2</span></button>
+<button type="button" class="mark" data-part="3" aria-pressed="false" aria-label="Part 3: Memory" style="left:calc(46.6% - 22px)"><span>3</span></button>
+<button type="button" class="mark" data-part="4" aria-pressed="false" aria-label="Part 4: Battery" style="left:calc(60.7% - 22px)"><span>4</span></button>
+<button type="button" class="mark" data-part="5" aria-pressed="false" aria-label="Part 5: Buzz and light" style="left:calc(73% - 22px)"><span>5</span></button>
+<button type="button" class="mark" data-part="6" aria-pressed="false" aria-label="Part 6: Click button" style="left:calc(86.2% - 22px)"><span>6</span></button>
+</div>
+
+<div class="controls">
+<div class="controls-left">
+<button type="button" class="pill pill-saffron label-lg" id="take-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>Take a note</button>
+<button type="button" class="pill pill-ghost label-lg" data-fx="click">Click</button>
+<button type="button" class="pill pill-ghost label-lg" data-fx="buzz">Buzz</button>
+<button type="button" class="pill pill-ghost label-lg" data-fx="chime">Chime</button>
+<button type="button" class="pill pill-ghost label-lg" data-fx="charge">Charge</button>
+</div>
+<span class="mono readout" id="pen-readout">Sound on. The numbers are buttons too.</span>
 </div>
 </div>
 
-<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 28px 40px">
-<li style="flex: 1 1 280px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
-<div aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">1</div>
-<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px">Mic</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #FFE2CC">Picks up your voice from a normal writing grip.</p></div>
-</li>
-<li style="flex: 1 1 280px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
-<div aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">2</div>
-<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px">bolovaat-1 chip</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #FFE2CC">The whole model runs here, so your voice never leaves the pen.</p></div>
-</li>
-<li style="flex: 1 1 280px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
-<div aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">3</div>
-<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px">Memory</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #FFE2CC">Notes are saved on the pen until you sync.</p></div>
-</li>
-<li style="flex: 1 1 280px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
-<div aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">4</div>
-<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px">Battery</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #FFE2CC">Rechargeable over USB-C.</p></div>
-</li>
-<li style="flex: 1 1 280px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
-<div aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">5</div>
-<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px">Buzz and light</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #FFE2CC">One buzz means listening. Two mean saved.</p></div>
-</li>
-<li style="flex: 1 1 280px; min-width: 0; display: flex; align-items: flex-start; gap: 14px">
-<div aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 15px; background: #FFF1E3; color: #2A0B06; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center">6</div>
-<div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 19px">Click button</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #FFE2CC">Press to talk. No wake word, no screen.</p></div>
-</li>
+<div class="specs">
+<button type="button" class="spec" data-part="1" aria-pressed="false"><span class="row"><span class="num">1</span><span class="title-md">Mic</span></span><span class="body-md">Picks up your voice from a normal writing grip.</span></button>
+<button type="button" class="spec" data-part="2" aria-pressed="false"><span class="row"><span class="num">2</span><span class="title-md">bolovaat-1 chip</span></span><span class="body-md">The whole model runs here, so your voice never leaves the pen.</span></button>
+<button type="button" class="spec" data-part="3" aria-pressed="false"><span class="row"><span class="num">3</span><span class="title-md">Memory</span></span><span class="body-md">Notes are saved on the pen until you sync.</span></button>
+<button type="button" class="spec" data-part="4" aria-pressed="false"><span class="row"><span class="num">4</span><span class="title-md">Battery</span></span><span class="body-md">Rechargeable over USB-C.</span></button>
+<button type="button" class="spec" data-part="5" aria-pressed="false"><span class="row"><span class="num">5</span><span class="title-md">Buzz and light</span></span><span class="body-md">One buzz means listening. Two mean saved.</span></button>
+<button type="button" class="spec" data-part="6" aria-pressed="false"><span class="row"><span class="num">6</span><span class="title-md">Click button</span></span><span class="body-md">Press to talk. No wake word, no screen.</span></button>
+</div>
+
+<div class="writes">
+<h3 class="headline-lg">Speak. It writes.</h3>
+<ol class="steps">
+<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg><h4 class="title-md">Click and talk</h4><p class="body-md">Press the end of the pen and speak the way you normally do. No slowing down, no flattening your accent.</p></li>
+<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path></svg><h4 class="title-md">The pen listens</h4><p class="body-md">bolovaat-1 turns speech into text on the chip. Two short buzzes tell you it is saved.</p></li>
+<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M4 18v-5h5"></path><path d="M5.5 9.5A7 7 0 0 1 18 8l2 3M18.5 14.5A7 7 0 0 1 6 16l-2-3"></path></svg><h4 class="title-md">Sync when you want</h4><p class="body-md">Notes wait on the pen and move to your phone or laptop when they are nearby.</p></li>
 </ol>
-
-<div style="display: flex; flex-direction: column; gap: 24px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.01em">Speak. It writes.</h3>
-<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 40px">
-<li style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: none; stroke: #FFC078; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
-<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">Click and talk</h4>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">Press the end of the pen and speak the way you normally do. No slowing down, no flattening your accent.</p>
-</li>
-<li style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: none; stroke: #FFC078; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path></svg>
-<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">The pen listens</h4>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">bolovaat-1 turns speech into text on the chip. Two short buzzes tell you it is saved.</p>
-</li>
-<li style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<svg aria-hidden="true" viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: none; stroke: #FFC078; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
-<h4 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px">Sync when you want</h4>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFE2CC">Notes wait on the pen and move to your phone or laptop when they are nearby.</p>
-</li>
-</ol>
+<p class="label-sm fine">The pen is a design in progress. The sounds, motion and sample phrases here are a demo, and the finished pen may differ.</p>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #FFE2CC">The pen is a design in progress. The sounds and motion here are a demo, and the finished pen may differ.</p>
+</div>
 </section>
 
-<section id="early" style="background: #FF8A1F; color: #2A0B06">
-<div style="max-width: 1120px; margin: 0 auto; padding: 72px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.06; letter-spacing: -0.02em">Want it first?</h2>
-<p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6">bolovaat-1 is not out yet. Planned launch: April 2027. Send a note and we will tell you when it lands.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 8px">
-<a href="mailto:harshilshah.nc@gmail.com?subject=bolovaat-1%20early%20access" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 26px; background: #2A0B06; color: #FFF1E3; font-weight: 600; font-size: 17px; text-decoration: none">Email for early access</a>
-<a href="mailto:harshilshah.nc@gmail.com" style="display: inline-flex; align-items: center; min-height: 44px; color: #2A0B06; font-weight: 500; font-size: 17px">harshilshah.nc@gmail.com</a>
+<section class="early" id="early-access">
+<div class="wrap early-row">
+<div class="early-copy">
+<h2 class="display-md">Want it first?</h2>
+<p class="body-lg">bolovaat-1 is not out yet. Planned launch: April 2027. Send a note and we will tell you when it lands.</p>
+</div>
+<div class="early-actions">
+<a class="pill pill-espresso label-lg" href="mailto:harshilshah.nc@gmail.com?subject=bolovaat-1%20early%20access"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>Email for early access</a>
+<a class="mono" href="mailto:harshilshah.nc@gmail.com">harshilshah.nc@gmail.com</a>
 </div>
 </div>
 </section>
 </main>
 
-<footer style="max-width: 1120px; margin: 0 auto; padding: 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #FFE2CC">
-<div>© 2026 bolovaat</div>
-<div>bolovaat-1 is in development. Planned launch: April 2027.</div>
-</footer>
+<footer>
+<div class="wrap foot">
+<span class="label-sm">© 2026 bolovaat</span>
+<span class="label-sm">bolovaat-1 is in development. Planned launch: April 2027.</span>
 </div>
+</footer>
+
 <script>
-class BvEggs {
-bvAc() {
-if (this._ac === undefined) {
-const AC = window.AudioContext || window.webkitAudioContext;
-this._ac = AC ? new AC() : null;
-}
-if (this._ac && this._ac.state === 'suspended') this._ac.resume();
-return this._ac;
-}
-bvTone(freq, at, dur, type, vol, to) {
-const ac = this.bvAc();
-if (!ac) return;
-const t = ac.currentTime + at;
-const o = ac.createOscillator();
-const g = ac.createGain();
-o.type = type || 'sine';
-o.frequency.setValueAtTime(freq, t);
-if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
-g.gain.setValueAtTime(0.0001, t);
-g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01);
-g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-o.connect(g);
-g.connect(ac.destination);
-o.start(t);
-o.stop(t + dur + 0.02);
-}
-bvNoise(at, dur, vol, freq) {
-const ac = this.bvAc();
-if (!ac) return;
-const t = ac.currentTime + at;
-const n = Math.max(1, Math.floor(ac.sampleRate * dur));
-const buf = ac.createBuffer(1, n, ac.sampleRate);
-const d = buf.getChannelData(0);
-for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
-const s = ac.createBufferSource();
-s.buffer = buf;
-const f = ac.createBiquadFilter();
-f.type = 'bandpass';
-f.frequency.value = freq || 3000;
-f.Q.value = 1.2;
-const g = ac.createGain();
-g.gain.value = vol || 0.5;
-s.connect(f);
-f.connect(g);
-g.connect(ac.destination);
-s.start(t);
-}
-bvBuzz(at) {
-const ac = this.bvAc();
-if (!ac) return;
-const t = ac.currentTime + at;
-const o = ac.createOscillator();
-const f = ac.createBiquadFilter();
-const g = ac.createGain();
-o.type = 'sawtooth';
-o.frequency.setValueAtTime(165, t);
-f.type = 'lowpass';
-f.frequency.value = 700;
-g.gain.setValueAtTime(0.0001, t);
-g.gain.exponentialRampToValueAtTime(0.22, t + 0.015);
-g.gain.setValueAtTime(0.22, t + 0.13);
-g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
-o.connect(f);
-f.connect(g);
-g.connect(ac.destination);
-o.start(t);
-o.stop(t + 0.2);
-}
-bvChime(at) {
-this.bvTone(880, at, 0.5, 'sine', 0.2);
-this.bvTone(1318.5, at + 0.14, 0.7, 'sine', 0.18);
-this.bvTone(2637, at + 0.14, 0.4, 'sine', 0.04);
-}
-bvFlash(id, cls, ms, delay) {
-setTimeout(() => {
-const el = document.getElementById(id);
-if (!el) return;
-el.classList.remove(cls);
-void el.offsetWidth;
-el.classList.add(cls);
-setTimeout(() => el.classList.remove(cls), ms);
-}, delay || 0);
-}
-bvStatus(n, delay) {
-setTimeout(() => {
-const el = document.getElementById('bv-status');
-if (el) el.className = 'bv-s' + n;
-}, delay || 0);
-}
-bvHaptic(pattern) {
-if (navigator.vibrate) navigator.vibrate(pattern);
-}
-bvEgg(name) {
-if (name === 'click') {
-this.bvNoise(0, 0.02, 0.7, 3200);
-this.bvTone(1900, 0, 0.02, 'square', 0.08);
-this.bvNoise(0.11, 0.015, 0.4, 2400);
-this.bvFlash('bv-cap', 'bv-press', 280);
-this.bvStatus(1);
-} else if (name === 'buzz') {
-this.bvBuzz(0);
-this.bvFlash('bv-pen', 'bv-shake', 200);
-this.bvFlash('bv-light', 'bv-glow', 1000);
-this.bvHaptic(120);
-} else if (name === 'listen') {
-this.bvBuzz(0);
-this.bvTone(520, 0.2, 0.14, 'sine', 0.18, 820);
-this.bvFlash('bv-pen', 'bv-shake', 200);
-this.bvFlash('bv-mic', 'bv-pulse', 1600);
-this.bvFlash('bv-chip', 'bv-talk', 1600);
-this.bvFlash('bv-light', 'bv-glow', 1000);
-this.bvHaptic(120);
-this.bvStatus(2);
-} else if (name === 'think') {
-[620, 780, 930, 1170].forEach((f, i) => this.bvTone(f, i * 0.08, 0.07, 'triangle', 0.16));
-this.bvFlash('bv-chip', 'bv-talk', 900);
-} else if (name === 'save') {
-this.bvBuzz(0);
-this.bvBuzz(0.26);
-this.bvFlash('bv-pen', 'bv-shake', 200);
-this.bvFlash('bv-pen', 'bv-shake', 200, 260);
-this.bvChime(0.5);
-this.bvFlash('bv-mem', 'bv-glow', 1000, 450);
-this.bvFlash('bv-light', 'bv-glow', 1000, 450);
-this.bvHaptic([90, 170, 90]);
-this.bvStatus(3, 450);
-} else if (name === 'chime') {
-this.bvChime(0);
-this.bvFlash('bv-light', 'bv-glow', 1000);
-} else if (name === 'charge') {
-this.bvTone(220, 0, 1, 'sine', 0.14, 880);
-this.bvFlash('bv-batt', 'bv-fill', 2400);
-} else if (name === 'note') {
-this.bvEgg('click');
-setTimeout(() => this.bvEgg('listen'), 380);
-setTimeout(() => this.bvEgg('save'), 2200);
-this.bvStatus(0, 5200);
-} else if (name === 'bolo') {
-this.bvTone(196, 0, 0.16, 'triangle', 0.22);
-this.bvTone(262, 0.17, 0.2, 'triangle', 0.22);
-this.bvFlash('bv-bolo', 'bv-pop', 320);
-} else if (name === 'vaat') {
-this.bvTone(392, 0, 0.26, 'triangle', 0.22);
-this.bvFlash('bv-vaat', 'bv-pop', 320);
-}
-}
-}
-const bvEggs = new BvEggs();
-document.addEventListener('click', function (e) {
-const el = e.target.closest('[data-egg]');
-if (el) bvEggs.bvEgg(el.getAttribute('data-egg'));
-});
+(function () {
+  var muted = false;
+  var ac;
+  var run = 0;
+
+  function ctx() {
+    if (muted) return null;
+    if (ac === undefined) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      ac = AC ? new AC() : null;
+    }
+    if (ac && ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function tone(freq, at, dur, type, vol, to) {
+    var a = ctx();
+    if (!a) return;
+    var t = a.currentTime + at;
+    var o = a.createOscillator();
+    var g = a.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(a.destination);
+    o.start(t);
+    o.stop(t + dur + 0.02);
+  }
+  function noise(at, dur, vol, freq) {
+    var a = ctx();
+    if (!a) return;
+    var t = a.currentTime + at;
+    var n = Math.max(1, Math.floor(a.sampleRate * dur));
+    var buf = a.createBuffer(1, n, a.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    var s = a.createBufferSource();
+    s.buffer = buf;
+    var f = a.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = freq || 3000;
+    f.Q.value = 1.2;
+    var g = a.createGain();
+    g.gain.value = vol || 0.5;
+    s.connect(f);
+    f.connect(g);
+    g.connect(a.destination);
+    s.start(t);
+  }
+  function buzzSound(at) {
+    var a = ctx();
+    if (!a) return;
+    var t = a.currentTime + at;
+    var o = a.createOscillator();
+    var f = a.createBiquadFilter();
+    var g = a.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(165, t);
+    f.type = 'lowpass';
+    f.frequency.value = 700;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.22, t + 0.015);
+    g.gain.setValueAtTime(0.22, t + 0.13);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
+    o.connect(f);
+    f.connect(g);
+    g.connect(a.destination);
+    o.start(t);
+    o.stop(t + 0.2);
+  }
+  function chimeSound(at) {
+    tone(880, at, 0.5, 'sine', 0.2);
+    tone(1318.5, at + 0.14, 0.7, 'sine', 0.18);
+    tone(2637, at + 0.14, 0.4, 'sine', 0.04);
+  }
+  function haptic(pattern) {
+    if (!muted && navigator.vibrate) navigator.vibrate(pattern);
+  }
+  function flash(id, cls, ms, delay) {
+    setTimeout(function () {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove(cls);
+      void el.offsetWidth;
+      el.classList.add(cls);
+      setTimeout(function () { el.classList.remove(cls); }, ms);
+    }, delay || 0);
+  }
+
+  var statusEl = document.getElementById('pen-status');
+  var readoutEl = document.getElementById('pen-readout');
+  var READY = 'Ready · Click a part (1 to 6) or press Take a note';
+  function idleReadout() { return muted ? 'Sound muted. The numbers are buttons too.' : 'Sound on. The numbers are buttons too.'; }
+  function later(fn, ms) {
+    var r = run;
+    setTimeout(function () { if (r === run) fn(); }, ms);
+  }
+
+  var fx = {
+    click: function () {
+      noise(0, 0.02, 0.7, 3200);
+      tone(1900, 0, 0.02, 'square', 0.08);
+      noise(0.11, 0.015, 0.4, 2400);
+      flash('p-click', 'fx-press', 280);
+    },
+    buzz: function () {
+      buzzSound(0);
+      flash('pen-body', 'fx-shake', 200);
+      flash('p-light', 'fx-glow', 1000);
+      flash('pen-led', 'fx-led', 1500);
+      haptic(120);
+    },
+    listen: function () {
+      buzzSound(0);
+      tone(520, 0.2, 0.14, 'sine', 0.18, 820);
+      flash('pen-body', 'fx-shake', 200);
+      flash('p-mic', 'fx-pulse', 1600);
+      flash('p-chip', 'fx-talk', 1600);
+      flash('p-light', 'fx-glow', 1000);
+      flash('pen-led', 'fx-led', 1500);
+      haptic(120);
+    },
+    think: function () {
+      [620, 780, 930, 1170].forEach(function (f, i) { tone(f, i * 0.08, 0.07, 'triangle', 0.16); });
+      flash('p-chip', 'fx-talk', 900);
+    },
+    save: function () {
+      buzzSound(0);
+      buzzSound(0.26);
+      flash('pen-body', 'fx-shake', 200);
+      flash('pen-body', 'fx-shake', 200, 260);
+      chimeSound(0.5);
+      flash('p-mem', 'fx-glow', 1000, 450);
+      flash('p-light', 'fx-glow', 1000, 450);
+      flash('pen-led', 'fx-led', 1500, 450);
+      haptic([90, 170, 90]);
+    },
+    chime: function () {
+      chimeSound(0);
+      flash('p-light', 'fx-glow', 1000);
+      flash('pen-led', 'fx-led', 1500);
+    },
+    charge: function () {
+      tone(220, 0, 1, 'sine', 0.14, 880);
+      flash('p-fill', 'fx-fill', 2400);
+    },
+    bolo: function () {
+      tone(196, 0, 0.16, 'triangle', 0.22);
+      tone(262, 0.17, 0.2, 'triangle', 0.22);
+      flash('bub-bolo', 'fx-pop', 320);
+    },
+    vaat: function () {
+      tone(392, 0, 0.26, 'triangle', 0.22);
+      flash('bub-vaat', 'fx-pop', 320);
+    }
+  };
+
+  var fxReadout = {
+    click: 'Click. That is the button.',
+    buzz: 'Buzz. One means listening.',
+    chime: 'Chime. Your note is saved.',
+    charge: 'Charging over USB-C.'
+  };
+  document.querySelectorAll('[data-fx]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var name = btn.getAttribute('data-fx');
+      fx[name]();
+      if (fxReadout[name]) {
+        run++;
+        readoutEl.textContent = fxReadout[name];
+        later(function () { readoutEl.textContent = idleReadout(); }, 3000);
+      }
+    });
+  });
+
+  var parts = {
+    '1': { fx: 'listen', text: '1 · Mic: picks up your voice from a normal writing grip.' },
+    '2': { fx: 'think', text: '2 · bolovaat-1 chip: the whole model runs here.' },
+    '3': { fx: 'save', text: '3 · Memory: notes are saved on the pen until you sync.' },
+    '4': { fx: 'charge', text: '4 · Battery: rechargeable over USB-C.' },
+    '5': { fx: 'buzz', text: '5 · Buzz and light: one buzz listening, two saved.' },
+    '6': { fx: 'click', text: '6 · Click button: press to talk, no wake word.' }
+  };
+  var partButtons = document.querySelectorAll('[data-part]');
+  function selectPart(id) {
+    run++;
+    partButtons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-part') === id ? 'true' : 'false');
+    });
+    statusEl.textContent = parts[id].text;
+    readoutEl.textContent = idleReadout();
+    fx[parts[id].fx]();
+  }
+  partButtons.forEach(function (b) {
+    b.addEventListener('click', function () { selectPart(b.getAttribute('data-part')); });
+  });
+
+  var samples = [
+    { accent: 'Gujarati-English · Normal pace', text: '“Remind me to call Nani at half past seven.”' },
+    { accent: 'Mumbai English · Fast casual', text: '“Pick up fresh coriander and two lemons on the way home.”' },
+    { accent: 'South London · Quiet room', text: '“Meeting moved to four thirty, send the deck before then.”' }
+  ];
+  var current = 0;
+  var accentEl = document.getElementById('hero-accent');
+  var transcriptEl = document.getElementById('hero-transcript');
+  var sampleButtons = document.querySelectorAll('.sample');
+  sampleButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      current = parseInt(btn.getAttribute('data-sample'), 10);
+      accentEl.textContent = samples[current].accent;
+      transcriptEl.textContent = samples[current].text;
+      sampleButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      tone(660, 0, 0.07, 'triangle', 0.14);
+      tone(880, 0.08, 0.09, 'triangle', 0.14);
+    });
+  });
+
+  document.getElementById('take-note').addEventListener('click', function () {
+    run++;
+    fx.click();
+    statusEl.textContent = 'Listening · Speak normally…';
+    readoutEl.textContent = 'Capturing on the bolovaat-1 chip…';
+    later(function () { fx.listen(); }, 380);
+    later(function () {
+      fx.save();
+      statusEl.textContent = 'Saved · Two short buzzes';
+      readoutEl.textContent = 'Saved: ' + samples[current].text;
+    }, 2200);
+    later(function () {
+      statusEl.textContent = READY;
+      readoutEl.textContent = idleReadout();
+    }, 7000);
+  });
+
+  var toggle = document.getElementById('sound-toggle');
+  toggle.addEventListener('click', function () {
+    muted = !muted;
+    toggle.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    document.getElementById('sound-label').textContent = muted ? 'Sound muted' : 'Sound on';
+    document.getElementById('icon-sound-on').classList.toggle('is-hidden', muted);
+    document.getElementById('icon-sound-off').classList.toggle('is-hidden', !muted);
+    readoutEl.textContent = idleReadout();
+    if (!muted) tone(880, 0, 0.08, 'sine', 0.14);
+  });
+})();
 </script>
 </body>
 </html>
