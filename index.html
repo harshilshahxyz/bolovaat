@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#E3E2DA">
+<meta name="theme-color" content="#FBF8F3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bolovaat">
 <meta property="og:title" content="bolovaat: say it, read it on paper">
@@ -17,24 +17,25 @@
 <meta property="og:image" content="https://bolovaat.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An orange phone on grey paper next to the words Say it. Read it on paper.">
+<meta property="og:image:alt" content="An orange phone showing the bolovaat app, next to the words Say it. Read it on paper.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
-/* The page is e-ink paper and ink. The phone is the only thing in colour. */
---paper:#E3E2DA;--paper-hi:#EEEDE7;--panel:#D3D2C9;
---ink:#1F1E1C;--graphite:#57554F;--rule:#BEBCB2;
---phone:#D4692A;--phone-deep:#8E3B1B;--amber:#EBA24A;
---display:"Afacad Flux",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"Source Code Pro",ui-monospace,monospace;
+/* A light, warm page. Orange belongs to the phone and to small accents. */
+--paper:#FBF8F3;--paper-hi:#FFFDFA;--panel:#ECEBE6;--tile:#FDECDC;--strip:#F4F0E9;
+--ink:#161514;--graphite:#55514C;--rule:#E6E1D9;--rule-strong:#D3CDC3;--on-dark:#D9D4CB;
+--phone:#F0801E;--phone-deep:#C9600F;
+--display:"Afacad Flux",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;
+--ios:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,p,ol{margin:0;padding:0}
-ol{list-style:none}
+h1,h2,h3,h4,p,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--phone);outline-offset:3px}
@@ -45,13 +46,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .display-lg{font-family:var(--display);font-weight:700;font-size:clamp(44px,6vw,64px);line-height:1.06;letter-spacing:-1.2px;text-wrap:balance}
 .display-md{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,48px);line-height:1.12;letter-spacing:-.8px;text-wrap:balance}
 .headline-md{font-family:var(--display);font-weight:600;font-size:24px;line-height:30px;letter-spacing:-.2px}
-.title-md{font-weight:600;font-size:18px;line-height:26px}
+.title-lg{font-family:var(--display);font-weight:700;font-size:22px;line-height:28px;letter-spacing:-.2px}
 .body-lg{font-size:18px;line-height:28px;text-wrap:pretty}
 .body-md{font-size:15px;line-height:24px;text-wrap:pretty}
 .label-lg{font-weight:600;font-size:14px;line-height:20px;letter-spacing:.1px}
 .label-sm{font-weight:600;font-size:13px;line-height:18px;letter-spacing:.1px}
-.mono{font-family:var(--mono);font-weight:500;font-size:13px;line-height:18px;letter-spacing:.2px}
 .quiet{color:var(--graphite)}
+/* the hand-drawn line under a phrase */
+.mark{position:relative;white-space:nowrap}
+.mark svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.3em;overflow:visible;fill:none;stroke:var(--phone);stroke-width:3;stroke-linecap:round}
+.mark path{vector-effect:non-scaling-stroke}
 
 /* buttons */
 .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid transparent;background:none;text-decoration:none;transition:background-color .12s ease-out,transform .12s ease-out,opacity .12s ease-out}
@@ -59,7 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill-solid{background:var(--ink);color:var(--paper)}
 .pill-solid:hover{opacity:.86}
 .pill-outline{border-color:var(--ink);color:var(--ink)}
-.pill-outline:hover{background:var(--paper-hi)}
+.pill-outline:hover{background:var(--strip)}
 .pill-paper{min-height:52px;padding:0 32px;background:var(--paper);color:var(--ink)}
 .pill-paper:hover{background:#fff}
 
@@ -73,32 +77,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav-links a.plain:hover{text-decoration:underline;text-underline-offset:4px}
 .hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:center;padding-top:32px;padding-bottom:72px}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper-hi);color:var(--graphite)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid var(--rule-strong);background:var(--paper-hi);color:var(--graphite)}
 .chip .icon{color:var(--phone)}
 .cta{display:flex;flex-wrap:wrap;gap:16px}
 
-/* phone */
+/* The phone shows the app's own screen. Every size inside is in em, so the
+   small phone further down is the same drawing at a smaller font-size. */
 .phone-col{display:flex;flex-direction:column;align-items:center;gap:16px}
 .phone-stage{position:relative;width:100%;max-width:400px;height:560px}
 .ring{position:absolute;border:3px solid transparent;border-radius:50%;animation:ring 2.4s ease-out infinite;transform-origin:left center}
 .ring.r1{left:calc(50% + 88px);top:206px;width:70px;height:140px;border-right-color:var(--ink)}
 .ring.r2{left:calc(50% + 92px);top:156px;width:120px;height:240px;border-right-color:var(--phone);animation-delay:.5s}
 .ring.r3{left:calc(50% + 96px);top:106px;width:170px;height:340px;border-right-color:var(--ink);animation-delay:1s}
-.phone{position:absolute;left:calc(50% - 124px);top:24px;width:248px;height:496px;padding:14px;background:var(--phone);border-radius:46px;box-shadow:0 20px 0 var(--phone-deep);transform:rotate(-6deg)}
-.screen{width:100%;height:100%;padding:24px 20px 26px;background:var(--ink);border-radius:34px;display:flex;flex-direction:column;justify-content:space-between;color:var(--paper)}
-.slot{width:60px;height:8px;margin:0 auto;border-radius:4px;background:var(--phone)}
-.screen-tag{margin-top:14px;text-align:center;color:var(--amber);font-size:11px}
-.wave{height:120px;display:flex;align-items:center;justify-content:center;gap:7px}
-.wave i{width:9px;border-radius:5px;background:var(--amber);animation:bar 1s ease-in-out infinite}
-.wave i:nth-child(even){background:var(--paper)}
-.said{display:flex;flex-direction:column;gap:8px;min-height:128px;justify-content:flex-end}
-.said .label-sm{color:var(--amber)}
-.said p{font-family:var(--display);font-weight:600;font-size:21px;line-height:26px;text-wrap:pretty}
+.phone{flex:none;font-size:10px;width:24.8em;height:49.6em;padding:1.3em;background:var(--phone);border-radius:4.6em;box-shadow:0 2em 0 var(--phone-deep)}
+.phone-stage .phone{position:absolute;left:calc(50% - 124px);top:24px;transform:rotate(-6deg)}
+.ui{height:100%;border-radius:3.4em;background:#000;color:#fff;display:flex;flex-direction:column;overflow:hidden;font-family:var(--ios);text-align:left}
+.ui-island{align-self:center;flex:none;width:7em;height:1.9em;margin-top:1em;border-radius:1em;background:#1C1C1E}
+.ui-nav{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:4.2em}
+.ui-title{font-weight:600;font-size:1.3em}
+.ui-gear{position:absolute;right:1.5em;top:50%;width:1.9em;height:1.9em;margin-top:-.95em;fill:none;stroke:var(--phone);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ui-status{flex:none;display:flex;align-items:center;gap:.7em;padding:.8em 1.5em;border-bottom:1px solid #2C2C2E;color:#98989F}
+.ui-status i{flex:none;width:.75em;height:.75em;border-radius:50%;background:#30D158}
+.ui-status span{font-size:1em;line-height:1.3}
+.ui-note{flex:1;min-height:0;padding:1.5em}
+.ui-note p{font-size:1.4em;line-height:1.36}
+.ui-note .partial{color:#98989F}
+.ui-mic{flex:none;display:flex;flex-direction:column;align-items:center;gap:.9em;padding:1.4em 1.5em 2em;background:#1C1C1E}
+.ui-stop{display:grid;place-items:center;width:5.6em;height:5.6em;border-radius:50%;background:var(--phone)}
+.ui-stop i{width:1.9em;height:1.9em;border-radius:.35em;background:#24130A}
+.ui-cap{font-size:1em;color:#98989F}
 .bubble{position:absolute;padding:9px 19px;border:1.5px solid var(--ink);font-family:var(--display);font-weight:700;font-size:28px;line-height:1.2}
 .bubble.bolo{left:max(0px,calc(50% - 196px));top:2px;background:var(--paper-hi);color:var(--ink);border-radius:24px 24px 24px 6px;transform:rotate(-8deg)}
 .bubble.vaat{left:calc(50% + 52px);top:494px;background:var(--ink);color:var(--paper);border-radius:24px 24px 6px 24px;transform:rotate(5deg)}
 .samples{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
-.sample{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule);background:none;color:var(--ink);transition:background-color .12s ease-out,border-color .12s ease-out}
+.sample{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule-strong);background:none;color:var(--ink);transition:background-color .12s ease-out,border-color .12s ease-out}
 .sample:hover{border-color:var(--ink)}
 .sample[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .sample-note{text-align:center}
@@ -110,33 +122,37 @@ button{font:inherit;color:inherit;cursor:pointer}
 .split .head{display:flex;flex-direction:column;gap:8px}
 
 /* how it works */
-.app-grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
-.relay-card{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:44px 24px 28px;border-radius:20px;background:var(--paper-hi);border:1px solid var(--rule);overflow:hidden}
+.app-grid{display:grid;grid-template-columns:11fr 9fr;gap:48px;align-items:center}
+.relay-card{margin:0;display:flex;flex-direction:column;align-items:center;gap:28px;padding:36px 24px 24px;border-radius:28px;background:var(--paper-hi);border:1px solid var(--rule);overflow:hidden}
 .relay{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
-.mini-phone{flex:none;width:96px;height:188px;padding:7px;border-radius:22px;background:var(--phone);box-shadow:0 10px 0 var(--phone-deep);transform:rotate(-5deg)}
-.mini-screen{height:100%;padding:12px 8px 14px;border-radius:16px;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.mini-slot{width:26px;height:4px;border-radius:2px;background:var(--phone)}
-.mini-wave{display:flex;align-items:center;gap:4px;height:60px}
-.mini-wave i{width:5px;border-radius:3px;background:var(--amber);animation:bar 1s ease-in-out infinite}
-.mini-wave i:nth-child(even){background:var(--paper)}
-.mini-wave i:nth-child(1){height:18px;animation-delay:-.9s}.mini-wave i:nth-child(2){height:38px;animation-delay:-.3s}.mini-wave i:nth-child(3){height:56px;animation-delay:-.7s}
-.mini-wave i:nth-child(4){height:30px;animation-delay:-.1s}.mini-wave i:nth-child(5){height:48px;animation-delay:-.5s}.mini-wave i:nth-child(6){height:24px;animation-delay:-.8s}
-.mini-mic{width:28px;height:28px;border-radius:50%;background:var(--phone)}
-.hop{flex:1;min-width:24px;max-width:64px;display:flex;align-items:center;justify-content:space-between}
+.relay .phone{position:relative;font-size:5.8px;transform:rotate(-7deg)}
+.burst{position:absolute;right:-6.4em;top:-4.6em;width:9em;height:9em;fill:none;stroke:var(--ink);stroke-width:2.5px;stroke-linecap:round}
+.burst path{vector-effect:non-scaling-stroke}
+.hop{flex:none;display:flex;align-items:center;gap:9px;padding:0 4px}
 .hop i{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:hop 1.2s ease-in-out infinite}
 .hop i:nth-child(2){animation-delay:.2s}.hop i:nth-child(3){animation-delay:.4s}
-.reader{flex:none;width:172px;height:214px;padding:10px 10px 24px;border-radius:14px;background:var(--ink);box-shadow:0 10px 0 var(--rule);transform:rotate(3deg)}
-.page{height:100%;padding:12px;border-radius:5px;background:var(--panel);color:var(--ink);display:flex;flex-direction:column;gap:10px}
-.page-tag{padding-bottom:6px;border-bottom:1px solid currentColor;font-family:var(--mono);font-weight:600;font-size:11px;line-height:14px}
-.page p{font-family:var(--mono);font-weight:500;font-size:13px;line-height:19px}
+/* The reader is drawn from the firmware's real Notes screen: date, time and
+   battery on top, the note, and the four tabs. */
+.reader{flex:none;font-size:11px;width:25em;padding:.9em .9em 1.7em;border-radius:1.4em;background:var(--ink);box-shadow:0 1em 0 var(--rule-strong);transform:rotate(2deg)}
+.page{aspect-ratio:5/3;border-radius:.4em;background:var(--panel);color:#111;display:flex;flex-direction:column;overflow:hidden;font-family:Arial,Helvetica,sans-serif;text-align:left}
+.page-bar{flex:none;display:flex;justify-content:space-between;margin:0 .8em;padding:.4em 0 .3em;border-bottom:1px solid currentColor;font-size:.8em;line-height:1.3}
+.page-note{flex:1;min-height:0;padding:.35em .65em;font-size:1.3em;line-height:1.3}
+.caret{display:inline-block;width:1px;height:1em;margin-left:1px;vertical-align:-.12em;background:currentColor}
+.page-tabs{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid currentColor;font-size:.95em;line-height:1.3;text-align:center}
+.page-tabs span{margin:.3em .25em;padding:.3em 0;border-radius:.5em}
+.page-tabs .on{background:#111;color:var(--panel)}
 /* An e-ink screen clears to black, then to blank, before it draws. */
 .page.is-refreshing{animation:refresh .5s steps(1,end)}
-.relay-card figcaption{text-align:center;color:var(--graphite)}
-.points{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
-.point{display:flex;align-items:flex-start;gap:16px;padding:22px 0;border-top:1px solid var(--rule)}
+.page.is-refreshing .on{animation:refresh-tab .5s steps(1,end)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:10px 22px;border-radius:999px;background:var(--strip);font-weight:600;font-size:14px;line-height:20px}
+.flow span{display:inline-flex;align-items:center;gap:8px}
+.flow .sep{color:var(--graphite)}
+.points{display:flex;flex-direction:column}
+.point{display:flex;align-items:flex-start;gap:20px;padding:24px 0;border-top:1px solid var(--rule)}
 .point:first-child{border-top:none;padding-top:0}
 .point:last-child{padding-bottom:0}
-.point .icon{width:24px;height:24px;margin-top:2px}
+.tile{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--tile);color:var(--phone-deep)}
+.tile .icon{width:26px;height:26px}
 .point div{display:flex;flex-direction:column;gap:4px}
 .point p{color:var(--graphite)}
 
@@ -145,8 +161,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid var(--ink)}
 .card p{color:var(--graphite);max-width:46ch}
 .card a{text-underline-offset:3px}
-.callout{display:flex;align-items:flex-start;gap:14px;padding:18px 22px;border-radius:14px;background:var(--paper-hi);border:1px solid var(--rule)}
-.callout .icon{margin-top:2px}
+.callout{display:flex;align-items:flex-start;gap:14px;padding:18px 22px;border-radius:16px;background:var(--paper-hi);border:1px solid var(--rule)}
+.callout .icon{margin-top:2px;color:var(--phone-deep)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .links .note{margin-left:auto;color:var(--graphite)}
 
@@ -158,33 +174,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* early access and footer */
 .early{background:var(--ink);color:var(--paper);padding:72px 0}
-.early :focus-visible{outline-color:var(--amber)}
 .early-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
 .early-copy{display:flex;flex-direction:column;gap:8px;max-width:60ch}
-.early-copy p{color:var(--rule)}
+.early-copy p{color:var(--on-dark)}
 .early-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.early-actions .mono{display:inline-flex;align-items:center;min-height:44px;color:var(--rule)}
-footer{background:var(--ink);color:var(--rule);padding:0 0 36px}
-footer :focus-visible{outline-color:var(--amber)}
+.early-actions .mail-link{display:inline-flex;align-items:center;min-height:44px;color:var(--on-dark);text-underline-offset:3px}
+footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 20px}
 .foot a{display:inline-flex;align-items:center;min-height:24px;text-underline-offset:3px}
 
 /* motion */
-@keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 @keyframes ring{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
 @keyframes pop{0%,100%{scale:1}40%{scale:1.2}}
 @keyframes hop{0%,100%{opacity:.2}50%{opacity:1}}
-@keyframes refresh{0%{background:var(--ink);color:var(--ink)}40%{background:var(--panel);color:var(--panel)}70%,100%{background:var(--panel);color:var(--ink)}}
-.wave i:nth-child(1){height:34px;animation-delay:-.9s}.wave i:nth-child(2){height:70px;animation-delay:-.3s}.wave i:nth-child(3){height:104px;animation-delay:-.7s}
-.wave i:nth-child(4){height:54px;animation-delay:-.1s}.wave i:nth-child(5){height:118px;animation-delay:-.5s}.wave i:nth-child(6){height:80px;animation-delay:-.8s}
-.wave i:nth-child(7){height:108px;animation-delay:-.2s}.wave i:nth-child(8){height:48px;animation-delay:-.6s}.wave i:nth-child(9){height:74px;animation-delay:-.4s}
+@keyframes refresh{0%{background:#111;color:#111}40%{background:var(--panel);color:var(--panel)}70%,100%{background:var(--panel);color:#111}}
+@keyframes refresh-tab{0%{background:#111;color:#111}40%{background:var(--panel);color:var(--panel)}70%,100%{background:#111;color:var(--panel)}}
 .fx-pop{animation:pop .32s ease-out}
 
+@media (max-width:1000px){
+.app-grid{grid-template-columns:1fr;gap:32px}
+}
 @media (max-width:900px){
-.hero-grid,.split,.app-grid{grid-template-columns:1fr}
+.hero-grid,.split{grid-template-columns:1fr}
 .split{align-items:start}
-.app-grid{gap:32px}
 .early-actions{align-items:flex-start}
 }
 @media (max-width:600px){
@@ -192,20 +205,20 @@ footer :focus-visible{outline-color:var(--amber)}
 .cards{grid-template-columns:1fr}
 .band,.early{padding:52px 0}
 .links .note{margin-left:0;width:100%}
-.relay-card{padding:32px 16px 24px}
-.relay{gap:10px}
-.mini-phone{width:88px;height:172px}
-.reader{width:148px;height:190px}
-.page p{font-size:12px;line-height:17px}
-.hop i{width:6px;height:6px}
 .hero-grid{padding-bottom:52px}
-}
-@media (max-width:359px){
-.relay{transform:scale(.88)}
+.relay-card{padding:32px 16px 20px}
+/* On a narrow screen the phone sits above the reader. */
+.relay{flex-direction:column;gap:18px}
+.relay .phone{font-size:6.4px;transform:rotate(-4deg)}
+.hop{flex-direction:column;padding:4px 0}
+.reader{font-size:11.6px;transform:none}
+.flow{gap:6px 10px;padding:10px 16px;font-size:13px}
+.flow .icon{display:none}
+.point{gap:16px}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.wave i,.mini-wave i,.hop i,.ring,.fx-pop,.page.is-refreshing{animation:none}
+.hop i,.ring,.fx-pop,.page.is-refreshing,.page.is-refreshing .on{animation:none}
 }
 </style>
 </head>
@@ -240,14 +253,13 @@ html{scroll-behavior:auto}
 <div class="ring r1" aria-hidden="true"></div>
 <div class="ring r2" aria-hidden="true"></div>
 <div class="ring r3" aria-hidden="true"></div>
-<div class="phone">
-<div class="screen">
-<div aria-hidden="true"><div class="slot"></div><div class="screen-tag mono">Listening on this phone</div></div>
-<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="said" aria-live="polite">
-<span class="label-sm">You said</span>
-<p id="hero-transcript">“Remind me to call Nani at half past seven.”</p>
-</div>
+<div class="phone" role="img" aria-label="The bolovaat app while it listens: the note being said, and a stop button">
+<div class="ui" aria-hidden="true">
+<div class="ui-island"></div>
+<div class="ui-nav"><span class="ui-title">bolovaat</span><svg class="ui-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+<div class="ui-status"><i></i><span>Reader connected, battery 80%</span></div>
+<div class="ui-note"><p><span class="js-note">Remind me to call Nani at half past seven.</span><span class="partial js-partial"></span></p></div>
+<div class="ui-mic"><span class="ui-stop"><i></i></span><span class="ui-cap">Listening. Tap to stop.</span></div>
 </div>
 </div>
 <button type="button" class="bubble bolo" id="bub-bolo" data-fx="bolo" aria-label="Play the bolo sound">bolo.</button>
@@ -258,7 +270,7 @@ html{scroll-behavior:auto}
 <button type="button" class="sample label-sm" data-sample="1" aria-pressed="false">Shopping</button>
 <button type="button" class="sample label-sm" data-sample="2" aria-pressed="false">Work</button>
 </div>
-<p class="label-sm sample-note quiet">Example notes, not live dictation.</p>
+<p class="label-sm sample-note quiet">A drawing of the app's screen with example notes.</p>
 </div>
 </div>
 </section>
@@ -269,25 +281,40 @@ html{scroll-behavior:auto}
 <div class="split">
 <div class="head">
 <span class="label-sm quiet">How it works</span>
-<h2 class="display-md">From your voice to the page.</h2>
+<h2 class="display-md">From your voice to <span class="mark">the page.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8.5C44 4 96 3 152 4.6c17 .5 32 1.3 45 2.6"></path><path d="M40 12c40-2.8 82-3.4 122-2.2"></path></svg></span></h2>
 </div>
-<p class="body-lg quiet">Tap the mic and talk. Your words turn into text on your iPhone as you say them, and the note shows up on an e-ink reader on the same Wi-Fi.</p>
+<p class="body-lg quiet">Tap the mic and talk. Your words turn into text on your iPhone and show up on an e-ink reader over Wi-Fi.</p>
 </div>
 
 <div class="app-grid">
 <figure class="relay-card">
-<div class="relay" aria-hidden="true">
-<div class="mini-phone"><div class="mini-screen"><span class="mini-slot"></span><div class="mini-wave"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mini-mic"></span></div></div>
-<div class="hop"><i></i><i></i><i></i></div>
-<div class="reader"><div class="page"><span class="page-tag">Notes</span><p id="reader-text">Remind me to call Nani at half past seven.</p></div></div>
+<div class="relay">
+<div class="phone" role="img" aria-label="The bolovaat app while it listens: the note being said, and a stop button">
+<svg class="burst" viewBox="0 0 60 60" aria-hidden="true"><path d="M12 6l5 13M33 12l-7 11M52 27l-13 5"></path></svg>
+<div class="ui" aria-hidden="true">
+<div class="ui-island"></div>
+<div class="ui-nav"><span class="ui-title">bolovaat</span><svg class="ui-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
+<div class="ui-status"><i></i><span>Reader connected, battery 80%</span></div>
+<div class="ui-note"><p><span class="js-note">Remind me to call Nani at half past seven.</span><span class="partial js-partial"></span></p></div>
+<div class="ui-mic"><span class="ui-stop"><i></i></span><span class="ui-cap">Listening. Tap to stop.</span></div>
 </div>
-<figcaption class="mono">You talk to the phone. The reader shows it.</figcaption>
+</div>
+<div class="hop" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="reader" role="img" aria-label="The e-ink reader showing the same note on its Notes screen">
+<div class="page" aria-hidden="true">
+<div class="page-bar"><span>Mon, Dec 7</span><span>4:15 PM &nbsp; 80%</span></div>
+<p class="page-note"><span id="reader-text">Remind me to call Nani at half past seven.</span><i class="caret"></i></p>
+<div class="page-tabs"><span class="on">Notes</span><span>Tasks</span><span>Timer</span><span>Menu</span></div>
+</div>
+</div>
+</div>
+<figcaption class="flow"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>Speak</span><span class="sep" aria-hidden="true">›</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M7 10h10M7 14h6"></path></svg>Transcribe</span><span class="sep" aria-hidden="true">›</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect></svg>Read on e-ink</span></figcaption>
 </figure>
 
 <ul class="points">
-<li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg><div><h3 class="title-md">Talk instead of typing</h3><p class="body-md">Tap once and speak. The words appear as you say them, and you can fix them by hand afterwards.</p></div></li>
-<li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><div><h3 class="title-md">No account, no cloud</h3><p class="body-md">Speech becomes text on the iPhone itself. There is nothing to sign up for and nothing is sent to us.</p></div></li>
-<li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg><div><h3 class="title-md">Read it on paper</h3><p class="body-md">The note lands on an e-ink screen you can read in daylight, away from your phone.</p></div></li>
+<li class="point"><span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg></span><div><h3 class="title-lg">Talk instead of typing</h3><p class="body-md">Tap once and speak. The words appear as you say them, and you can fix them by hand afterwards.</p></div></li>
+<li class="point"><span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span><div><h3 class="title-lg">No account, no cloud</h3><p class="body-md">Speech becomes text on the iPhone itself. There is nothing to sign up for and nothing is sent to us.</p></div></li>
+<li class="point"><span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span><div><h3 class="title-lg">Read it on paper</h3><p class="body-md">The note lands on an e-ink screen you can read in daylight, away from your phone.</p></div></li>
 </ul>
 </div>
 </div>
@@ -337,7 +364,7 @@ html{scroll-behavior:auto}
 </div>
 <div class="early-actions">
 <a class="pill pill-paper label-lg" href="mailto:harshilshah.nc@gmail.com?subject=bolovaat%20early%20access"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>Email for early access</a>
-<a class="mono" href="mailto:harshilshah.nc@gmail.com">harshilshah.nc@gmail.com</a>
+<a class="mail-link body-md" href="mailto:harshilshah.nc@gmail.com">harshilshah.nc@gmail.com</a>
 </div>
 </div>
 </section>
@@ -395,27 +422,58 @@ html{scroll-behavior:auto}
     btn.addEventListener('click', function () { fx[btn.getAttribute('data-fx')](); });
   });
 
-  // The example notes: picking one shows it on the phone, and the reader redraws it the way e-ink does.
+  // The example notes play back the way the app behaves: words arrive one at a
+  // time, the newest ones still grey, and the reader gets the note a few words
+  // behind and once more at the end.
   var samples = [
     'Remind me to call Nani at half past seven.',
     'Pick up fresh coriander and two lemons on the way home.',
     'Meeting moved to four thirty, send the deck before then.'
   ];
-  var transcriptEl = document.getElementById('hero-transcript');
+  var notes = document.querySelectorAll('.js-note');
+  var partials = document.querySelectorAll('.js-partial');
   var readerEl = document.getElementById('reader-text');
-  var pageEl = readerEl.parentNode;
+  var pageEl = document.querySelector('.page');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer;
+
+  function show(words, n, done) {
+    var settled = done ? n : Math.max(0, n - 2);
+    var sent = done ? n : n - (n % 4);
+    var solid = words.slice(0, settled).join(' ');
+    var grey = words.slice(settled, n).join(' ');
+    notes.forEach(function (el) { el.textContent = solid; });
+    partials.forEach(function (el) { el.textContent = (solid && grey ? ' ' : '') + grey; });
+    readerEl.textContent = words.slice(0, sent).join(' ');
+  }
+  function play(text) {
+    var words = text.split(' ');
+    var n = 0;
+    clearInterval(timer);
+    if (still) { show(words, words.length, true); return; }
+    show(words, 0, false);
+    timer = setInterval(function () {
+      n += 1;
+      if (n >= words.length) {
+        clearInterval(timer);
+        show(words, words.length, true);
+      } else {
+        show(words, n, false);
+      }
+    }, 260);
+  }
+
   var sampleButtons = document.querySelectorAll('.sample');
   sampleButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var text = samples[parseInt(btn.getAttribute('data-sample'), 10)];
-      transcriptEl.textContent = '\u201c' + text + '\u201d';
-      readerEl.textContent = text;
+      sampleButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
       pageEl.classList.remove('is-refreshing');
       void pageEl.offsetWidth;
       pageEl.classList.add('is-refreshing');
-      sampleButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      play(samples[parseInt(btn.getAttribute('data-sample'), 10)]);
     });
   });
+  setTimeout(function () { play(samples[0]); }, 700);
 })();
 </script>
 </body>

@@ -1,7 +1,7 @@
 /* Shared by the text pages (privacy.html, support.html). The home page keeps its own styles inline. */
 :root{
---paper:#E3E2DA;--paper-hi:#EEEDE7;--ink:#1F1E1C;--graphite:#57554F;--rule:#BEBCB2;--phone:#D4692A;--amber:#EBA24A;
---display:"Afacad Flux",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"Source Code Pro",ui-monospace,monospace;
+--paper:#FBF8F3;--paper-hi:#FFFDFA;--ink:#161514;--graphite:#55514C;--rule:#E6E1D9;--on-dark:#D9D4CB;--phone:#F0801E;
+--display:"Afacad Flux",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:28px;-webkit-font-smoothing:antialiased}
@@ -35,8 +35,7 @@ code{font-family:var(--mono);font-size:.92em}
 .mail:hover{opacity:.86}
 .fine{color:var(--graphite);font-size:14px;line-height:22px}
 
-footer{background:var(--ink);color:var(--rule);padding:28px 0;font-weight:600;font-size:13px;line-height:18px}
-footer :focus-visible{outline-color:var(--amber)}
+footer{background:var(--ink);color:var(--on-dark);padding:28px 0;font-weight:600;font-size:13px;line-height:18px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 20px}
 
