@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#B82B11">
+<meta name="theme-color" content="#E3E2DA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bolovaat">
 <meta property="og:title" content="bolovaat: say it, read it on paper">
@@ -17,162 +17,165 @@
 <meta property="og:image" content="https://bolovaat.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An orange phone on a terracotta background next to the words Say it. Read it on paper.">
+<meta property="og:image:alt" content="An orange phone on grey paper next to the words Say it. Read it on paper.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
---terracotta:#B82B11;--terracotta-deep:#7F1706;--saffron:#F29A24;--saffron-soft:#FFB869;
---espresso:#2D150D;--ink:#1D0803;--cream:#FFEDE8;--blush:#FFF1ED;--parchment:#FFF8F6;
---container:#FFE9E3;--line:#E3BEB7;--muted:#5A413B;--primary:#931500;
+/* The page is e-ink paper and ink. The phone is the only thing in colour. */
+--paper:#E3E2DA;--paper-hi:#EEEDE7;--panel:#D3D2C9;
+--ink:#1F1E1C;--graphite:#57554F;--rule:#BEBCB2;
+--phone:#D4692A;--phone-deep:#8E3B1B;--amber:#EBA24A;
 --display:"Afacad Flux",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"Source Code Pro",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--parchment);color:var(--espresso);font-family:var(--body);font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,ol{margin:0;padding:0}
 ol{list-style:none}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
-.early :focus-visible{outline-color:var(--espresso)}
+:focus-visible{outline:3px solid var(--phone);outline-offset:3px}
 .wrap{max-width:1152px;margin:0 auto;padding:0 32px}
 .icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* type */
 .display-lg{font-family:var(--display);font-weight:700;font-size:clamp(44px,6vw,64px);line-height:1.06;letter-spacing:-1.2px;text-wrap:balance}
 .display-md{font-family:var(--display);font-weight:700;font-size:clamp(32px,4.4vw,48px);line-height:1.12;letter-spacing:-.8px;text-wrap:balance}
-.headline-lg{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.17;letter-spacing:-.5px}
 .headline-md{font-family:var(--display);font-weight:600;font-size:24px;line-height:30px;letter-spacing:-.2px}
 .title-md{font-weight:600;font-size:18px;line-height:26px}
 .body-lg{font-size:18px;line-height:28px;text-wrap:pretty}
 .body-md{font-size:15px;line-height:24px;text-wrap:pretty}
 .label-lg{font-weight:600;font-size:14px;line-height:20px;letter-spacing:.1px}
-.label-sm{font-weight:600;font-size:12px;line-height:16px;letter-spacing:.4px}
+.label-sm{font-weight:600;font-size:13px;line-height:18px;letter-spacing:.1px}
 .mono{font-family:var(--mono);font-weight:500;font-size:13px;line-height:18px;letter-spacing:.2px}
-.upper{text-transform:uppercase}
+.quiet{color:var(--graphite)}
 
 /* buttons */
-.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid transparent;background:none;text-decoration:none;transition:background-color .12s ease-out,transform .12s ease-out,filter .12s ease-out,opacity .12s ease-out}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:999px;border:1px solid transparent;background:none;text-decoration:none;transition:background-color .12s ease-out,transform .12s ease-out,opacity .12s ease-out}
 .pill:active{transform:scale(.96)}
-.pill-saffron{background:var(--saffron);color:var(--espresso)}
-.pill-saffron:hover{filter:brightness(1.06)}
-.pill-outline{border-color:var(--blush);color:#fff}
-.pill-outline:hover{background:var(--terracotta-deep)}
-.pill-espresso{min-height:52px;padding:0 32px;background:var(--espresso);color:var(--cream)}
-.pill-espresso:hover{opacity:.9}
-.pill-dark{background:var(--espresso);color:var(--cream)}
-.pill-dark:hover{opacity:.9}
-.pill-line{border-color:var(--espresso);color:var(--espresso)}
-.pill-line:hover{background:#fff}
+.pill-solid{background:var(--ink);color:var(--paper)}
+.pill-solid:hover{opacity:.86}
+.pill-outline{border-color:var(--ink);color:var(--ink)}
+.pill-outline:hover{background:var(--paper-hi)}
+.pill-paper{min-height:52px;padding:0 32px;background:var(--paper);color:var(--ink)}
+.pill-paper:hover{background:#fff}
 
 /* hero */
-.hero{background:var(--terracotta);color:#fff;overflow:hidden}
+.hero{overflow:hidden}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px}
 .brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none}
-.brand i{width:12px;height:12px;border-radius:50%;background:var(--saffron)}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--phone)}
 .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px}
-.nav-links a.plain{display:inline-flex;align-items:center;min-height:44px;color:var(--blush);text-decoration:none}
-.nav-links a.plain:hover{text-decoration:underline}
-.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:center;padding-top:32px;padding-bottom:64px}
+.nav-links a.plain{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.nav-links a.plain:hover{text-decoration:underline;text-underline-offset:4px}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:center;padding-top:32px;padding-bottom:72px}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
-.hero-copy .soft{color:var(--blush)}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;background:var(--terracotta-deep);color:var(--blush)}
-.chip .icon{color:var(--saffron)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid var(--rule);background:var(--paper-hi);color:var(--graphite)}
+.chip .icon{color:var(--phone)}
 .cta{display:flex;flex-wrap:wrap;gap:16px}
 
 /* phone */
 .phone-col{display:flex;flex-direction:column;align-items:center;gap:16px}
 .phone-stage{position:relative;width:100%;max-width:400px;height:560px}
-.ring{position:absolute;border:9px solid transparent;border-radius:50%;animation:ring 2.4s ease-out infinite;transform-origin:left center}
-.ring.r1{left:calc(50% + 88px);top:206px;width:70px;height:140px;border-right-color:var(--cream)}
-.ring.r2{left:calc(50% + 92px);top:156px;width:120px;height:240px;border-right-color:var(--saffron);animation-delay:.5s}
-.ring.r3{left:calc(50% + 96px);top:106px;width:170px;height:340px;border-right-color:var(--cream);animation-delay:1s}
-.phone{position:absolute;left:calc(50% - 124px);top:24px;width:248px;height:496px;padding:14px;background:var(--saffron);border-radius:46px;box-shadow:0 20px 0 var(--terracotta-deep);transform:rotate(-6deg)}
-.screen{width:100%;height:100%;padding:24px 20px 26px;background:var(--ink);border-radius:34px;display:flex;flex-direction:column;justify-content:space-between;color:var(--cream)}
-.slot{width:60px;height:8px;margin:0 auto;border-radius:4px;background:var(--saffron)}
-.screen-tag{margin-top:14px;text-align:center;color:var(--saffron);font-size:11px}
+.ring{position:absolute;border:3px solid transparent;border-radius:50%;animation:ring 2.4s ease-out infinite;transform-origin:left center}
+.ring.r1{left:calc(50% + 88px);top:206px;width:70px;height:140px;border-right-color:var(--ink)}
+.ring.r2{left:calc(50% + 92px);top:156px;width:120px;height:240px;border-right-color:var(--phone);animation-delay:.5s}
+.ring.r3{left:calc(50% + 96px);top:106px;width:170px;height:340px;border-right-color:var(--ink);animation-delay:1s}
+.phone{position:absolute;left:calc(50% - 124px);top:24px;width:248px;height:496px;padding:14px;background:var(--phone);border-radius:46px;box-shadow:0 20px 0 var(--phone-deep);transform:rotate(-6deg)}
+.screen{width:100%;height:100%;padding:24px 20px 26px;background:var(--ink);border-radius:34px;display:flex;flex-direction:column;justify-content:space-between;color:var(--paper)}
+.slot{width:60px;height:8px;margin:0 auto;border-radius:4px;background:var(--phone)}
+.screen-tag{margin-top:14px;text-align:center;color:var(--amber);font-size:11px}
 .wave{height:120px;display:flex;align-items:center;justify-content:center;gap:7px}
-.wave i{width:9px;border-radius:5px;background:var(--saffron);animation:bar 1s ease-in-out infinite}
-.wave i:nth-child(even){background:var(--cream)}
+.wave i{width:9px;border-radius:5px;background:var(--amber);animation:bar 1s ease-in-out infinite}
+.wave i:nth-child(even){background:var(--paper)}
 .said{display:flex;flex-direction:column;gap:8px;min-height:128px;justify-content:flex-end}
-.said .label-sm{color:var(--saffron)}
+.said .label-sm{color:var(--amber)}
 .said p{font-family:var(--display);font-weight:600;font-size:21px;line-height:26px;text-wrap:pretty}
-.bubble{position:absolute;padding:10px 20px;border:none;font-family:var(--display);font-weight:700;font-size:28px;line-height:1.2;color:var(--espresso)}
-.bubble.bolo{left:max(0px,calc(50% - 196px));top:2px;background:var(--parchment);border-radius:24px 24px 24px 6px;transform:rotate(-8deg)}
-.bubble.vaat{left:calc(50% + 52px);top:494px;background:var(--saffron-soft);border-radius:24px 24px 6px 24px;transform:rotate(5deg)}
+.bubble{position:absolute;padding:9px 19px;border:1.5px solid var(--ink);font-family:var(--display);font-weight:700;font-size:28px;line-height:1.2}
+.bubble.bolo{left:max(0px,calc(50% - 196px));top:2px;background:var(--paper-hi);color:var(--ink);border-radius:24px 24px 24px 6px;transform:rotate(-8deg)}
+.bubble.vaat{left:calc(50% + 52px);top:494px;background:var(--ink);color:var(--paper);border-radius:24px 24px 6px 24px;transform:rotate(5deg)}
 .samples{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
-.sample{min-height:44px;padding:0 18px;border-radius:999px;border:none;background:var(--terracotta-deep);color:var(--blush);transition:background-color .12s ease-out,filter .12s ease-out}
-.sample:hover{filter:brightness(1.15)}
-.sample[aria-pressed="true"]{background:var(--saffron);color:var(--espresso)}
-.sample-note{color:var(--blush);text-align:center}
+.sample{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule);background:none;color:var(--ink);transition:background-color .12s ease-out,border-color .12s ease-out}
+.sample:hover{border-color:var(--ink)}
+.sample[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sample-note{text-align:center}
 
-/* what you need */
-.needs{background:var(--parchment);padding:64px 0}
-.stack{display:flex;flex-direction:column;gap:32px}
+/* sections */
+.band{padding:72px 0;border-top:1px solid var(--rule)}
+.stack{display:flex;flex-direction:column;gap:40px}
 .split{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end}
 .split .head{display:flex;flex-direction:column;gap:8px}
-.needs .eyebrow{color:var(--primary)}
-.needs .split p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.card{display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:16px;background:#fff;border:1px solid var(--line)}
-.card header{display:flex;align-items:center;justify-content:space-between;color:var(--primary)}
-.card p{color:var(--muted)}
-.card a{color:var(--primary)}
-.callout{display:flex;align-items:flex-start;gap:16px;padding:24px;border-radius:16px;background:var(--container);border:1px solid var(--line)}
-.callout .icon{color:var(--primary);margin-top:2px}
 
-/* app */
-.app{background:var(--container);padding:64px 0}
-.app .eyebrow{color:var(--primary)}
-.app .split p{color:var(--muted)}
-.app-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:stretch}
-.relay-card{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 24px 28px;border-radius:24px;background:var(--terracotta);color:var(--blush);overflow:hidden}
+/* how it works */
+.app-grid{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.relay-card{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:44px 24px 28px;border-radius:20px;background:var(--paper-hi);border:1px solid var(--rule);overflow:hidden}
 .relay{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
-.mini-phone{flex:none;width:96px;height:188px;padding:7px;border-radius:22px;background:var(--saffron);box-shadow:0 10px 0 var(--terracotta-deep);transform:rotate(-5deg)}
+.mini-phone{flex:none;width:96px;height:188px;padding:7px;border-radius:22px;background:var(--phone);box-shadow:0 10px 0 var(--phone-deep);transform:rotate(-5deg)}
 .mini-screen{height:100%;padding:12px 8px 14px;border-radius:16px;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.mini-slot{width:26px;height:4px;border-radius:2px;background:var(--saffron)}
+.mini-slot{width:26px;height:4px;border-radius:2px;background:var(--phone)}
 .mini-wave{display:flex;align-items:center;gap:4px;height:60px}
-.mini-wave i{width:5px;border-radius:3px;background:var(--saffron);animation:bar 1s ease-in-out infinite}
-.mini-wave i:nth-child(even){background:var(--cream)}
+.mini-wave i{width:5px;border-radius:3px;background:var(--amber);animation:bar 1s ease-in-out infinite}
+.mini-wave i:nth-child(even){background:var(--paper)}
 .mini-wave i:nth-child(1){height:18px;animation-delay:-.9s}.mini-wave i:nth-child(2){height:38px;animation-delay:-.3s}.mini-wave i:nth-child(3){height:56px;animation-delay:-.7s}
 .mini-wave i:nth-child(4){height:30px;animation-delay:-.1s}.mini-wave i:nth-child(5){height:48px;animation-delay:-.5s}.mini-wave i:nth-child(6){height:24px;animation-delay:-.8s}
-.mini-mic{width:28px;height:28px;border-radius:50%;background:var(--saffron)}
+.mini-mic{width:28px;height:28px;border-radius:50%;background:var(--phone)}
 .hop{flex:1;min-width:24px;max-width:64px;display:flex;align-items:center;justify-content:space-between}
-.hop i{width:8px;height:8px;border-radius:50%;background:var(--cream);animation:hop 1.2s ease-in-out infinite}
+.hop i{width:7px;height:7px;border-radius:50%;background:var(--ink);animation:hop 1.2s ease-in-out infinite}
 .hop i:nth-child(2){animation-delay:.2s}.hop i:nth-child(3){animation-delay:.4s}
-.reader{flex:none;width:172px;height:214px;padding:10px 10px 24px;border-radius:14px;background:var(--espresso);box-shadow:0 10px 0 var(--terracotta-deep);transform:rotate(3deg)}
-.page{height:100%;padding:12px;border-radius:6px;background:#EFECE3;color:var(--ink);display:flex;flex-direction:column;gap:10px}
-.page-tag{padding-bottom:6px;border-bottom:1px solid var(--ink);font-family:var(--mono);font-weight:600;font-size:10px;line-height:14px;letter-spacing:.6px;text-transform:uppercase}
+.reader{flex:none;width:172px;height:214px;padding:10px 10px 24px;border-radius:14px;background:var(--ink);box-shadow:0 10px 0 var(--rule);transform:rotate(3deg)}
+.page{height:100%;padding:12px;border-radius:5px;background:var(--panel);color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.page-tag{padding-bottom:6px;border-bottom:1px solid currentColor;font-family:var(--mono);font-weight:600;font-size:11px;line-height:14px}
 .page p{font-family:var(--mono);font-weight:500;font-size:13px;line-height:19px}
-.relay-card figcaption{text-align:center}
-.points{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;list-style:none}
-.point{flex:1;display:flex;align-items:flex-start;gap:16px;padding:20px 24px;border-radius:16px;background:#fff;border:1px solid var(--line)}
-.point .icon{width:24px;height:24px;margin-top:3px;color:var(--primary)}
+/* An e-ink screen clears to black, then to blank, before it draws. */
+.page.is-refreshing{animation:refresh .5s steps(1,end)}
+.relay-card figcaption{text-align:center;color:var(--graphite)}
+.points{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.point{display:flex;align-items:flex-start;gap:16px;padding:22px 0;border-top:1px solid var(--rule)}
+.point:first-child{border-top:none;padding-top:0}
+.point:last-child{padding-bottom:0}
+.point .icon{width:24px;height:24px;margin-top:2px}
 .point div{display:flex;flex-direction:column;gap:4px}
-.point p{color:var(--muted)}
-.point a{color:var(--primary)}
+.point p{color:var(--graphite)}
+
+/* what you need */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.card{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid var(--ink)}
+.card p{color:var(--graphite);max-width:46ch}
+.card a{text-underline-offset:3px}
+.callout{display:flex;align-items:flex-start;gap:14px;padding:18px 22px;border-radius:14px;background:var(--paper-hi);border:1px solid var(--rule)}
+.callout .icon{margin-top:2px}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.links .mono{color:var(--muted);margin-left:auto}
+.links .note{margin-left:auto;color:var(--graphite)}
+
+/* The fade into the dark band is drawn the way e-ink draws grey: with dots. */
+.dither i{display:block;height:12px}
+.dither i:nth-child(1){background:radial-gradient(circle,var(--ink) 1px,transparent 1.2px) 0 0/4px 4px}
+.dither i:nth-child(2){background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/4px 4px}
+.dither i:nth-child(3){background:radial-gradient(circle,var(--paper) 1px,transparent 1.2px) 0 0/4px 4px var(--ink)}
 
 /* early access and footer */
-.early{background:var(--saffron);color:var(--espresso);padding:64px 0}
+.early{background:var(--ink);color:var(--paper);padding:72px 0}
+.early :focus-visible{outline-color:var(--amber)}
 .early-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
 .early-copy{display:flex;flex-direction:column;gap:8px;max-width:60ch}
+.early-copy p{color:var(--rule)}
 .early-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.early-actions .mono{display:inline-flex;align-items:center;min-height:44px}
-footer{background:var(--terracotta-deep);color:var(--blush);padding:32px 0}
+.early-actions .mono{display:inline-flex;align-items:center;min-height:44px;color:var(--rule)}
+footer{background:var(--ink);color:var(--rule);padding:0 0 36px}
+footer :focus-visible{outline-color:var(--amber)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 20px}
 .foot a{display:inline-flex;align-items:center;min-height:24px;text-underline-offset:3px}
 
 /* motion */
 @keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
-@keyframes ring{0%{opacity:.95;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
+@keyframes ring{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
 @keyframes pop{0%,100%{scale:1}40%{scale:1.2}}
-@keyframes hop{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes hop{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes refresh{0%{background:var(--ink);color:var(--ink)}40%{background:var(--panel);color:var(--panel)}70%,100%{background:var(--panel);color:var(--ink)}}
 .wave i:nth-child(1){height:34px;animation-delay:-.9s}.wave i:nth-child(2){height:70px;animation-delay:-.3s}.wave i:nth-child(3){height:104px;animation-delay:-.7s}
 .wave i:nth-child(4){height:54px;animation-delay:-.1s}.wave i:nth-child(5){height:118px;animation-delay:-.5s}.wave i:nth-child(6){height:80px;animation-delay:-.8s}
 .wave i:nth-child(7){height:108px;animation-delay:-.2s}.wave i:nth-child(8){height:48px;animation-delay:-.6s}.wave i:nth-child(9){height:74px;animation-delay:-.4s}
@@ -181,27 +184,28 @@ footer{background:var(--terracotta-deep);color:var(--blush);padding:32px 0}
 @media (max-width:900px){
 .hero-grid,.split,.app-grid{grid-template-columns:1fr}
 .split{align-items:start}
+.app-grid{gap:32px}
 .early-actions{align-items:flex-start}
 }
 @media (max-width:600px){
-.wrap{padding:0 20px}
+.wrap{padding-left:20px;padding-right:20px}
 .cards{grid-template-columns:1fr}
-.needs,.app,.early{padding:48px 0}
-.links .mono{margin-left:0;width:100%}
+.band,.early{padding:52px 0}
+.links .note{margin-left:0;width:100%}
 .relay-card{padding:32px 16px 24px}
 .relay{gap:10px}
 .mini-phone{width:88px;height:172px}
 .reader{width:148px;height:190px}
 .page p{font-size:12px;line-height:17px}
 .hop i{width:6px;height:6px}
-.hero-grid{padding-bottom:48px}
+.hero-grid{padding-bottom:52px}
 }
 @media (max-width:359px){
 .relay{transform:scale(.88)}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.wave i,.mini-wave i,.hop i,.ring,.fx-pop{animation:none}
+.wave i,.mini-wave i,.hop i,.ring,.fx-pop,.page.is-refreshing{animation:none}
 }
 </style>
 </head>
@@ -220,15 +224,15 @@ html{scroll-behavior:auto}
 
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"></path></svg><span class="label-sm upper">iPhone app · In testing</span></span>
+<span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"></path></svg><span class="label-sm">iPhone app, in testing</span></span>
 <h1 class="display-lg">Say it. Read it on paper.</h1>
-<p class="headline-md soft">No typing. No account. No cloud.</p>
-<p class="body-lg soft" style="max-width:60ch">bolovaat is an iPhone app that turns what you say into text on the phone, then puts the note on an e-ink reader across the room.</p>
+<p class="headline-md">No typing. No account. No cloud.</p>
+<p class="body-lg quiet" style="max-width:60ch">bolovaat is an iPhone app that turns what you say into text on the phone, then puts the note on an e-ink reader across the room.</p>
 <div class="cta">
-<a class="pill pill-saffron label-lg" href="#early-access">Get early access<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="pill pill-solid label-lg" href="#early-access">Get early access</a>
 <a class="pill pill-outline label-lg" href="#the-app">See how it works</a>
 </div>
-<p class="mono soft">bolo means speak. vaat means talk.</p>
+<p class="body-md quiet">bolo means speak. vaat means talk.</p>
 </div>
 
 <div class="phone-col">
@@ -238,10 +242,10 @@ html{scroll-behavior:auto}
 <div class="ring r3" aria-hidden="true"></div>
 <div class="phone">
 <div class="screen">
-<div aria-hidden="true"><div class="slot"></div><div class="screen-tag mono upper">On-device · Listening</div></div>
+<div aria-hidden="true"><div class="slot"></div><div class="screen-tag mono">Listening on this phone</div></div>
 <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="said" aria-live="polite">
-<span class="label-sm upper">You said</span>
+<span class="label-sm">You said</span>
 <p id="hero-transcript">“Remind me to call Nani at half past seven.”</p>
 </div>
 </div>
@@ -254,20 +258,20 @@ html{scroll-behavior:auto}
 <button type="button" class="sample label-sm" data-sample="1" aria-pressed="false">Shopping</button>
 <button type="button" class="sample label-sm" data-sample="2" aria-pressed="false">Work</button>
 </div>
-<p class="label-sm sample-note">Example notes, not live dictation.</p>
+<p class="label-sm sample-note quiet">Example notes, not live dictation.</p>
 </div>
 </div>
 </section>
 
 <main>
-<section class="app" id="the-app">
+<section class="band" id="the-app">
 <div class="wrap stack">
 <div class="split">
 <div class="head">
-<span class="label-sm upper eyebrow">How it works</span>
+<span class="label-sm quiet">How it works</span>
 <h2 class="display-md">From your voice to the page.</h2>
 </div>
-<p class="body-lg">Tap the mic and talk. Your words turn into text on your iPhone as you say them, and the note shows up on an e-ink reader on the same Wi-Fi.</p>
+<p class="body-lg quiet">Tap the mic and talk. Your words turn into text on your iPhone as you say them, and the note shows up on an e-ink reader on the same Wi-Fi.</p>
 </div>
 
 <div class="app-grid">
@@ -289,24 +293,22 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<section class="needs" id="what-you-need">
+<section class="band" id="what-you-need">
 <div class="wrap stack">
 <div class="split">
 <div class="head">
-<span class="label-sm upper eyebrow">What you need</span>
+<span class="label-sm quiet">What you need</span>
 <h2 class="display-md">An iPhone. A reader if you want one.</h2>
 </div>
-<p class="body-lg">The app works by itself as a place to dictate and keep a note. Add an e-ink reader and the note shows up there too.</p>
+<p class="body-lg quiet">The app works by itself as a place to dictate and keep a note. Add an e-ink reader and the note shows up there too.</p>
 </div>
 
 <div class="cards">
 <article class="card">
-<header><span class="mono">01</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></header>
 <h3 class="headline-md">An iPhone</h3>
 <p class="body-md">iOS 26 or later. Dictation uses the speech recognition built into iOS and runs on the phone.</p>
 </article>
 <article class="card">
-<header><span class="mono">02</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></header>
 <h3 class="headline-md">An e-ink reader, if you want one</h3>
 <p class="body-md">An Xteink X4 Pro running the open <a href="https://harshilshahxyz.github.io/xteink-terminal/">X4 Pro Terminal</a> firmware, on the same Wi-Fi as your iPhone.</p>
 </article>
@@ -318,14 +320,15 @@ html{scroll-behavior:auto}
 </div>
 
 <div class="links">
-<a class="pill pill-dark label-lg" href="https://github.com/harshilshahxyz/xteink-terminal/tree/main/iphone-app">See the code<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<a class="pill pill-line label-lg" href="privacy.html">Privacy</a>
-<a class="pill pill-line label-lg" href="support.html">Support</a>
-<span class="mono">iPhone · iOS 26 or later · Open source</span>
+<a class="pill pill-solid label-lg" href="https://github.com/harshilshahxyz/xteink-terminal/tree/main/iphone-app">See the code</a>
+<a class="pill pill-outline label-lg" href="privacy.html">Privacy</a>
+<a class="pill pill-outline label-lg" href="support.html">Support</a>
+<span class="body-md note">For iPhone on iOS 26 or later. Open source.</span>
 </div>
 </div>
 </section>
 
+<div class="dither" aria-hidden="true"><i></i><i></i><i></i></div>
 <section class="early" id="early-access">
 <div class="wrap early-row">
 <div class="early-copy">
@@ -333,7 +336,7 @@ html{scroll-behavior:auto}
 <p class="body-lg">bolovaat is not on the App Store yet. Send a note and we will tell you when it is.</p>
 </div>
 <div class="early-actions">
-<a class="pill pill-espresso label-lg" href="mailto:harshilshah.nc@gmail.com?subject=bolovaat%20early%20access"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>Email for early access</a>
+<a class="pill pill-paper label-lg" href="mailto:harshilshah.nc@gmail.com?subject=bolovaat%20early%20access"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>Email for early access</a>
 <a class="mono" href="mailto:harshilshah.nc@gmail.com">harshilshah.nc@gmail.com</a>
 </div>
 </div>
@@ -392,7 +395,7 @@ html{scroll-behavior:auto}
     btn.addEventListener('click', function () { fx[btn.getAttribute('data-fx')](); });
   });
 
-  // The example notes: picking one shows it on the phone and on the reader.
+  // The example notes: picking one shows it on the phone, and the reader redraws it the way e-ink does.
   var samples = [
     'Remind me to call Nani at half past seven.',
     'Pick up fresh coriander and two lemons on the way home.',
@@ -400,12 +403,16 @@ html{scroll-behavior:auto}
   ];
   var transcriptEl = document.getElementById('hero-transcript');
   var readerEl = document.getElementById('reader-text');
+  var pageEl = readerEl.parentNode;
   var sampleButtons = document.querySelectorAll('.sample');
   sampleButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = samples[parseInt(btn.getAttribute('data-sample'), 10)];
       transcriptEl.textContent = '\u201c' + text + '\u201d';
       readerEl.textContent = text;
+      pageEl.classList.remove('is-refreshing');
+      void pageEl.offsetWidth;
+      pageEl.classList.add('is-refreshing');
       sampleButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
     });
   });
