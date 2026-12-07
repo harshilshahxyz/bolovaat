@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · bolovaat</title>
+<meta name="description" content="Help with the bolovaat iPhone app: what you need, how to connect an e-ink reader, and how to reach us.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#B82B11">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bolovaat">
+<meta property="og:title" content="Support · bolovaat">
+<meta property="og:description" content="Help with the bolovaat iPhone app: what you need, how to connect an e-ink reader, and how to reach us.">
+<meta property="og:url" content="https://harshilshahxyz.github.io/bolovaat/support.html">
+<meta property="og:image" content="https://harshilshahxyz.github.io/bolovaat/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&amp;family=Instrument+Sans:wght@400..700&amp;family=Source+Code+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+<header class="bar">
+<div class="wrap nav">
+<a class="brand" href="./"><i aria-hidden="true"></i><span>bolovaat</span></a>
+<nav class="nav-links" aria-label="Primary">
+<a href="./#the-app">The app</a>
+<a href="privacy.html">Privacy</a>
+<a href="support.html" aria-current="page">Support</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap doc">
+<p class="eyebrow">Support</p>
+<h1>Help with the app.</h1>
+<p class="lede">Something not working, or a question before you try it? Email us.</p>
+<a class="mail" href="mailto:harshilshah.nc@gmail.com?subject=bolovaat%20support">harshilshah.nc@gmail.com</a>
+<p class="fine">Found a bug and use GitHub? You can also <a href="https://github.com/harshilshahxyz/xteink-terminal/issues">open an issue</a>.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>An iPhone on iOS 26 or later.</li>
+<li>To dictate and keep a note on the phone: nothing else.</li>
+<li>To see the note on paper: an Xteink X4 Pro e-ink reader running the <a href="https://harshilshahxyz.github.io/xteink-terminal/">X4 Pro Terminal firmware</a>, on the same Wi-Fi network as the iPhone.</li>
+</ul>
+
+<h2>Common fixes</h2>
+
+<h3>The app can't reach the reader</h3>
+<ul>
+<li>Check that the iPhone and the reader are on the same Wi-Fi network. Guest networks often stop devices from talking to each other.</li>
+<li>Wake the reader. It has to be on and connected to Wi-Fi.</li>
+<li>In the app, open Settings and check the reader address. It is usually <code>x4pro.local</code>. If that does not connect, type the number address the reader shows on its start screen, like 192.168.1.20.</li>
+<li>On the iPhone, open Settings, then Privacy &amp; Security, then Local Network, and make sure bolovaat is switched on.</li>
+</ul>
+
+<h3>The mic stays on "Getting ready"</h3>
+<p>The first time you dictate in a language, iOS downloads the speech model for it. That can take a minute on Wi-Fi. Tap the button to cancel and try again if it seems stuck.</p>
+
+<h3>Nothing happens when I tap the mic</h3>
+<p>On the iPhone, open Settings, find bolovaat, and make sure Microphone and Speech Recognition are switched on.</p>
+
+<h3>It hears the wrong language</h3>
+<p>The app listens in your iPhone's language and region. Change them in Settings, then General, then Language &amp; Region.</p>
+
+<h3>Only the end of a long note shows on the reader</h3>
+<p>The reader holds about 3,800 characters. Longer notes stay complete on the iPhone, and the reader shows the most recent part.</p>
+
+<h3>Accented letters look plain on the reader</h3>
+<p>Older reader firmware cannot draw accented letters, so the app sends the plain letter instead. Updating the reader's firmware fixes it.</p>
+
+<h2>Your privacy</h2>
+<p>The app does not collect your data. The details are on the <a href="privacy.html">privacy page</a>.</p>
+
+<div class="note">
+<p class="fine">bolovaat is an independent project. It is not affiliated with or endorsed by Xteink. iPhone and iOS are trademarks of Apple Inc.</p>
+</div>
+</main>
+
+<footer>
+<div class="wrap foot">
+<span>© 2026 bolovaat</span>
+<span class="foot-links"><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></span>
+</div>
+</footer>
+</body>
+</html>

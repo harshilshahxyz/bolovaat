@@ -67,6 +67,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill-ghost:hover{background:var(--stage-high)}
 .pill-espresso{min-height:52px;padding:0 32px;background:var(--espresso);color:var(--cream)}
 .pill-espresso:hover{opacity:.9}
+.pill-dark{background:var(--espresso);color:var(--cream)}
+.pill-dark:hover{opacity:.9}
+.pill-line{border-color:var(--espresso);color:var(--espresso)}
+.pill-line:hover{background:#fff}
 
 /* hero */
 .hero{background:var(--terracotta);color:#fff;overflow:hidden}
@@ -123,6 +127,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 .callout{display:flex;align-items:flex-start;gap:16px;padding:24px;border-radius:16px;background:var(--container);border:1px solid var(--line)}
 .callout .icon{color:var(--primary);margin-top:2px}
 
+/* app */
+.app{background:var(--container);padding:64px 0}
+.app .eyebrow{color:var(--primary)}
+.app .split p{color:var(--muted)}
+.app .callout{background:var(--parchment)}
+.app-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:stretch}
+.relay-card{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 24px 28px;border-radius:24px;background:var(--terracotta);color:var(--blush);overflow:hidden}
+.relay{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
+.mini-phone{flex:none;width:96px;height:188px;padding:7px;border-radius:22px;background:var(--saffron);box-shadow:0 10px 0 var(--terracotta-deep);transform:rotate(-5deg)}
+.mini-screen{height:100%;padding:12px 8px 14px;border-radius:16px;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.mini-slot{width:26px;height:4px;border-radius:2px;background:var(--saffron)}
+.mini-wave{display:flex;align-items:center;gap:4px;height:60px}
+.mini-wave i{width:5px;border-radius:3px;background:var(--saffron);animation:bar 1s ease-in-out infinite}
+.mini-wave i:nth-child(even){background:var(--cream)}
+.mini-wave i:nth-child(1){height:18px;animation-delay:-.9s}.mini-wave i:nth-child(2){height:38px;animation-delay:-.3s}.mini-wave i:nth-child(3){height:56px;animation-delay:-.7s}
+.mini-wave i:nth-child(4){height:30px;animation-delay:-.1s}.mini-wave i:nth-child(5){height:48px;animation-delay:-.5s}.mini-wave i:nth-child(6){height:24px;animation-delay:-.8s}
+.mini-mic{width:28px;height:28px;border-radius:50%;background:var(--saffron)}
+.hop{flex:1;min-width:24px;max-width:64px;display:flex;align-items:center;justify-content:space-between}
+.hop i{width:8px;height:8px;border-radius:50%;background:var(--cream);animation:hop 1.2s ease-in-out infinite}
+.hop i:nth-child(2){animation-delay:.2s}.hop i:nth-child(3){animation-delay:.4s}
+.reader{flex:none;width:172px;height:214px;padding:10px 10px 24px;border-radius:14px;background:var(--espresso);box-shadow:0 10px 0 var(--terracotta-deep);transform:rotate(3deg)}
+.page{height:100%;padding:12px;border-radius:6px;background:#EFECE3;color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.page-tag{padding-bottom:6px;border-bottom:1px solid var(--ink);font-family:var(--mono);font-weight:600;font-size:10px;line-height:14px;letter-spacing:.6px;text-transform:uppercase}
+.page p{font-family:var(--mono);font-weight:500;font-size:13px;line-height:19px}
+.relay-card figcaption{text-align:center}
+.points{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;list-style:none}
+.point{flex:1;display:flex;align-items:flex-start;gap:16px;padding:20px 24px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.point .icon{width:24px;height:24px;margin-top:3px;color:var(--primary)}
+.point div{display:flex;flex-direction:column;gap:4px}
+.point p{color:var(--muted)}
+.point a{color:var(--primary)}
+.app-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.app-links .mono{color:var(--muted);margin-left:auto}
+
 /* pen */
 .pen{background:var(--espresso);color:var(--cream);padding:64px 0}
 .pen .eyebrow{color:var(--saffron)}
@@ -176,7 +214,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .early-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .early-actions .mono{display:inline-flex;align-items:center;min-height:44px}
 footer{background:var(--terracotta-deep);color:var(--blush);padding:32px 0}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{display:inline-flex;align-items:center;min-height:24px;text-underline-offset:3px}
 
 /* motion */
 @keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
@@ -188,6 +228,7 @@ footer{background:var(--terracotta-deep);color:var(--blush);padding:32px 0}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--cream)}100%{box-shadow:0 0 0 22px rgba(255,237,232,0)}}
 @keyframes fill{0%{width:0}100%{width:100%}}
 @keyframes pop{0%,100%{scale:1}40%{scale:1.2}}
+@keyframes hop{0%,100%{opacity:.25}50%{opacity:1}}
 .wave i:nth-child(1){height:34px;animation-delay:-.9s}.wave i:nth-child(2){height:70px;animation-delay:-.3s}.wave i:nth-child(3){height:104px;animation-delay:-.7s}
 .wave i:nth-child(4){height:54px;animation-delay:-.1s}.wave i:nth-child(5){height:118px;animation-delay:-.5s}.wave i:nth-child(6){height:80px;animation-delay:-.8s}
 .wave i:nth-child(7){height:108px;animation-delay:-.2s}.wave i:nth-child(8){height:48px;animation-delay:-.6s}.wave i:nth-child(9){height:74px;animation-delay:-.4s}
@@ -196,7 +237,7 @@ footer{background:var(--terracotta-deep);color:var(--blush);padding:32px 0}
 .fx-talk i{animation:bar .45s ease-in-out infinite}.fx-talk i:nth-child(2){animation-delay:-.15s}.fx-talk i:nth-child(3){animation-delay:-.3s}.fx-talk i:nth-child(4){animation-delay:-.2s}
 
 @media (max-width:900px){
-.hero-grid,.split{grid-template-columns:1fr}
+.hero-grid,.split,.app-grid{grid-template-columns:1fr}
 .split{align-items:start}
 .cards,.specs,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .early-actions{align-items:flex-start}
@@ -205,12 +246,22 @@ footer{background:var(--terracotta-deep);color:var(--blush);padding:32px 0}
 .wrap{padding:0 20px}
 .cards,.specs,.steps{grid-template-columns:1fr}
 .stage{padding:20px}
-.pitch,.pen,.early{padding:48px 0}
+.pitch,.app,.pen,.early{padding:48px 0}
+.app-links .mono{margin-left:0;width:100%}
+.relay-card{padding:32px 16px 24px}
+.relay{gap:10px}
+.mini-phone{width:88px;height:172px}
+.reader{width:148px;height:190px}
+.page p{font-size:12px;line-height:17px}
+.hop i{width:6px;height:6px}
 .hero-grid{padding-bottom:48px}
+}
+@media (max-width:359px){
+.relay{transform:scale(.88)}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.wave i,.ring,.fx-shake,.fx-press,.fx-pop,.fx-glow,.fx-led,.fx-pulse,.fx-talk i{animation:none}
+.wave i,.mini-wave i,.hop i,.ring,.fx-shake,.fx-press,.fx-pop,.fx-glow,.fx-led,.fx-pulse,.fx-talk i{animation:none}
 }
 </style>
 </head>
@@ -221,6 +272,7 @@ html{scroll-behavior:auto}
 <a class="brand" href="#top"><i aria-hidden="true"></i><span class="headline-md">bolovaat</span></a>
 <nav class="nav-links" aria-label="Primary">
 <a class="plain label-lg" href="#short-pitch">The model</a>
+<a class="plain label-lg" href="#the-app">The app</a>
 <a class="plain label-lg" href="#the-pen">The pen</a>
 <a class="pill pill-outline label-lg" href="#early-access">Early access</a>
 </nav>
@@ -299,6 +351,47 @@ html{scroll-behavior:auto}
 <div class="callout">
 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
 <p class="body-md"><strong>Where we are:</strong> these are goals, not results. bolovaat-1 is in development and there are no benchmarks to show yet. When there are, they go here, with the test set and the method.</p>
+</div>
+</div>
+</section>
+
+<section class="app" id="the-app">
+<div class="wrap stack">
+<div class="split">
+<div class="head">
+<span class="label-sm upper eyebrow">The app</span>
+<h2 class="display-md">On your iPhone first.</h2>
+</div>
+<p class="body-lg">The pen is still being built, so bolovaat starts as an iPhone app. Tap the mic and talk. Your words turn into text on the phone and show up on an e-ink reader across the room.</p>
+</div>
+
+<div class="app-grid">
+<figure class="relay-card">
+<div class="relay" aria-hidden="true">
+<div class="mini-phone"><div class="mini-screen"><span class="mini-slot"></span><div class="mini-wave"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mini-mic"></span></div></div>
+<div class="hop"><i></i><i></i><i></i></div>
+<div class="reader"><div class="page"><span class="page-tag">Notes</span><p id="reader-text">Remind me to call Nani at half past seven.</p></div></div>
+</div>
+<figcaption class="mono">You talk to the phone. The reader shows it.</figcaption>
+</figure>
+
+<ul class="points">
+<li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg><div><h3 class="title-md">Talk instead of typing</h3><p class="body-md">Tap once and speak. The words appear as you say them, and you can fix them by hand afterwards.</p></div></li>
+<li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><div><h3 class="title-md">No account, no cloud</h3><p class="body-md">Speech becomes text on the iPhone itself. There is nothing to sign up for and nothing is sent to us.</p></div></li>
+<li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg><div><h3 class="title-md">Read it on paper</h3><p class="body-md">The note lands on an Xteink X4 Pro e-ink reader on the same Wi-Fi, running the open <a href="https://harshilshahxyz.github.io/xteink-terminal/">X4 Pro Terminal</a> firmware.</p></div></li>
+</ul>
+</div>
+
+<div class="callout">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
+<p class="body-md"><strong>Where it is:</strong> an early build, not on the App Store yet. Typed notes already reach the reader, and dictation on a real iPhone is the next test. Today the app uses the speech recognition built into iOS. bolovaat-1 takes over when it is ready.</p>
+</div>
+
+<div class="app-links">
+<a class="pill pill-dark label-lg" href="https://github.com/harshilshahxyz/xteink-terminal/tree/main/iphone-app">See the code<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a class="pill pill-line label-lg" href="privacy.html">Privacy</a>
+<a class="pill pill-line label-lg" href="support.html">Support</a>
+<span class="mono">iPhone · iOS 26 or later · Open source</span>
 </div>
 </div>
 </section>
@@ -387,7 +480,7 @@ html{scroll-behavior:auto}
 <div class="wrap early-row">
 <div class="early-copy">
 <h2 class="display-md">Want it first?</h2>
-<p class="body-lg">bolovaat-1 is not out yet. Planned launch: April 2027. Send a note and we will tell you when it lands.</p>
+<p class="body-lg">bolovaat-1 is not out yet. Planned launch: April 2027. The iPhone app comes first. Send a note and we will tell you when each one lands.</p>
 </div>
 <div class="early-actions">
 <a class="pill pill-espresso label-lg" href="mailto:harshilshah.nc@gmail.com?subject=bolovaat-1%20early%20access"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>Email for early access</a>
@@ -400,6 +493,7 @@ html{scroll-behavior:auto}
 <footer>
 <div class="wrap foot">
 <span class="label-sm">© 2026 bolovaat</span>
+<span class="foot-links label-sm"><a href="privacy.html">Privacy</a><a href="support.html">Support</a></span>
 <span class="label-sm">bolovaat-1 is in development. Planned launch: April 2027.</span>
 </div>
 </footer>
@@ -613,12 +707,14 @@ html{scroll-behavior:auto}
   var current = 0;
   var accentEl = document.getElementById('hero-accent');
   var transcriptEl = document.getElementById('hero-transcript');
+  var readerEl = document.getElementById('reader-text');
   var sampleButtons = document.querySelectorAll('.sample');
   sampleButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       current = parseInt(btn.getAttribute('data-sample'), 10);
       accentEl.textContent = samples[current].accent;
       transcriptEl.textContent = samples[current].text;
+      if (readerEl) readerEl.textContent = samples[current].text.replace(/[“”]/g, '');
       sampleButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
       tone(660, 0, 0.07, 'triangle', 0.14);
       tone(880, 0.08, 0.09, 'triangle', 0.14);
