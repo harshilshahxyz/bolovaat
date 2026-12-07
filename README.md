@@ -2,7 +2,7 @@
 
 The website for **bolovaat**, an iPhone app: you talk, the words turn into text on the phone, and the note shows up on an e-ink reader.
 
-Live at **https://harshilshahxyz.github.io/bolovaat/**
+Live at **https://bolovaat.com/**
 
 ## Pages
 
@@ -21,8 +21,8 @@ The app's code lives in [xteink-terminal/iphone-app](https://github.com/harshils
 
 The App Store asks for two public links, and these are the ones to give it:
 
-- Privacy Policy URL: `https://harshilshahxyz.github.io/bolovaat/privacy.html`
-- Support URL: `https://harshilshahxyz.github.io/bolovaat/support.html`
+- Privacy Policy URL: `https://bolovaat.com/privacy.html`
+- Support URL: `https://bolovaat.com/support.html`
 
 If the app changes what it does with data, change `privacy.html` and its "Last updated" date in the same commit.
 
@@ -36,9 +36,11 @@ Open `index.html` in a browser.
 2. Go to Settings → Pages.
 3. Under "Build and deployment", choose "Deploy from a branch", then `main` and `/ (root)`.
 
-## Use a custom domain
+## The custom domain
 
-After buying the domain, add it under Settings → Pages → Custom domain and point the domain's DNS at GitHub Pages as that screen describes. GitHub then redirects the `github.io` addresses above to the new domain, so links already given to the App Store keep working.
+The site is served at `bolovaat.com`. The `CNAME` file in this folder tells GitHub Pages which domain to answer on, and the domain's DNS (at GoDaddy) points at GitHub Pages: four `A` records for the bare domain and a `CNAME` for `www`.
+
+The older `harshilshahxyz.github.io/bolovaat/` addresses redirect to the domain.
 
 ## Contact
 
