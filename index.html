@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bolovaat: say it your way</title>
-<meta name="description" content="bolovaat-1 is a speech model small enough to live in a pen, being built to understand any accent on the device itself. In development.">
+<title>bolovaat: say it, read it on paper</title>
+<meta name="description" content="bolovaat is an iPhone app that turns what you say into text on the phone and shows the note on an e-ink reader. No account, no cloud. In testing.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#B82B11">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bolovaat">
-<meta property="og:title" content="bolovaat: say it your way">
-<meta property="og:description" content="Any accent. No cloud. No repeating yourself. A speech model small enough for a pen. In development, planned for April 2027.">
+<meta property="og:title" content="bolovaat: say it, read it on paper">
+<meta property="og:description" content="Say it. Read it on paper. An iPhone app that turns what you say into text on the phone and shows the note on an e-ink reader. In testing.">
 <meta property="og:url" content="https://harshilshahxyz.github.io/bolovaat/">
 <meta property="og:image" content="https://harshilshahxyz.github.io/bolovaat/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An orange phone on a terracotta background next to the words Say it your way.">
+<meta property="og:image:alt" content="An orange phone on a terracotta background next to the words Say it. Read it on paper.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,6 @@
 --terracotta:#B82B11;--terracotta-deep:#7F1706;--saffron:#F29A24;--saffron-soft:#FFB869;
 --espresso:#2D150D;--ink:#1D0803;--cream:#FFEDE8;--blush:#FFF1ED;--parchment:#FFF8F6;
 --container:#FFE9E3;--line:#E3BEB7;--muted:#5A413B;--primary:#931500;
---stage:#321910;--stage-high:#3E231A;--stage-line:#5A413B;--stage-muted:#E3BEB7;--stage-faint:#AA8983;
 --display:"Afacad Flux",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"Source Code Pro",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
@@ -41,7 +40,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .early :focus-visible{outline-color:var(--espresso)}
 .wrap{max-width:1152px;margin:0 auto;padding:0 32px}
 .icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.is-hidden{display:none}
 
 /* type */
 .display-lg{font-family:var(--display);font-weight:700;font-size:clamp(44px,6vw,64px);line-height:1.06;letter-spacing:-1.2px;text-wrap:balance}
@@ -63,8 +61,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill-saffron:hover{filter:brightness(1.06)}
 .pill-outline{border-color:var(--blush);color:#fff}
 .pill-outline:hover{background:var(--terracotta-deep)}
-.pill-ghost{border-color:var(--stage-line);color:var(--cream);padding:0 18px}
-.pill-ghost:hover{background:var(--stage-high)}
 .pill-espresso{min-height:52px;padding:0 32px;background:var(--espresso);color:var(--cream)}
 .pill-espresso:hover{opacity:.9}
 .pill-dark{background:var(--espresso);color:var(--cream)}
@@ -113,17 +109,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sample[aria-pressed="true"]{background:var(--saffron);color:var(--espresso)}
 .sample-note{color:var(--blush);text-align:center}
 
-/* pitch */
-.pitch{background:var(--parchment);padding:64px 0}
+/* what you need */
+.needs{background:var(--parchment);padding:64px 0}
 .stack{display:flex;flex-direction:column;gap:32px}
 .split{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:end}
 .split .head{display:flex;flex-direction:column;gap:8px}
-.pitch .eyebrow{color:var(--primary)}
-.pitch .split p{color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.needs .eyebrow{color:var(--primary)}
+.needs .split p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .card{display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:16px;background:#fff;border:1px solid var(--line)}
 .card header{display:flex;align-items:center;justify-content:space-between;color:var(--primary)}
 .card p{color:var(--muted)}
+.card a{color:var(--primary)}
 .callout{display:flex;align-items:flex-start;gap:16px;padding:24px;border-radius:16px;background:var(--container);border:1px solid var(--line)}
 .callout .icon{color:var(--primary);margin-top:2px}
 
@@ -131,7 +128,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .app{background:var(--container);padding:64px 0}
 .app .eyebrow{color:var(--primary)}
 .app .split p{color:var(--muted)}
-.app .callout{background:var(--parchment)}
 .app-grid{display:grid;grid-template-columns:5fr 7fr;gap:32px;align-items:stretch}
 .relay-card{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 24px 28px;border-radius:24px;background:var(--terracotta);color:var(--blush);overflow:hidden}
 .relay{display:flex;align-items:center;justify-content:center;gap:14px;width:100%}
@@ -158,54 +154,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .point div{display:flex;flex-direction:column;gap:4px}
 .point p{color:var(--muted)}
 .point a{color:var(--primary)}
-.app-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
-.app-links .mono{color:var(--muted);margin-left:auto}
-
-/* pen */
-.pen{background:var(--espresso);color:var(--cream);padding:64px 0}
-.pen .eyebrow{color:var(--saffron)}
-.stage{display:flex;flex-direction:column;gap:24px;padding:32px;border-radius:24px;background:var(--stage);border:1px solid var(--stage-line)}
-.stage-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
-.status{display:flex;align-items:center;gap:10px;color:var(--saffron);min-height:44px}
-.led{width:12px;height:12px;border-radius:50%;background:var(--saffron);flex:none}
-.pen-box{position:relative;width:100%;height:132px;margin:8px 0}
-.pen-body{position:absolute;inset:0}
-.pen-body>*{position:absolute}
-#p-tip{left:5%;top:64px;width:6.8%;height:56px;background:var(--ink);clip-path:polygon(0 50%,100% 0,100% 100%)}
-#p-click{left:84.2%;top:78px;width:4%;height:28px;background:var(--cream);border-radius:0 10px 10px 0}
-#p-cap{left:80.2%;top:68px;width:4.2%;height:48px;background:var(--terracotta);border-radius:0 14px 14px 0}
-#p-barrel{left:11.6%;top:64px;width:68.8%;height:56px;background:var(--saffron);border-radius:12px}
-#p-grip{left:11.6%;top:64px;width:4.6%;height:56px;background:var(--terracotta);border-radius:12px 0 0 12px}
-#p-mic{left:calc(20.3% - 8px);top:84px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
-#p-chip{left:26.5%;top:72px;width:12.6%;height:40px;border-radius:10px;background:var(--ink);display:flex;align-items:center;justify-content:center;gap:4px}
-#p-chip i{width:4px;height:12px;border-radius:2px;background:var(--saffron)}
-#p-chip i:nth-child(2){height:26px;background:var(--cream)}
-#p-chip i:nth-child(3){height:18px}
-#p-chip i:nth-child(4){height:30px;background:var(--cream)}
-#p-mem{left:43.2%;top:74px;width:6.7%;height:36px;border-radius:8px;background:var(--terracotta-deep)}
-#p-batt{left:53.6%;top:76px;width:14.2%;height:32px;padding:3px;border:3px solid var(--espresso);border-radius:8px}
-#p-fill{display:block;width:0;height:100%;border-radius:3px;background:var(--espresso)}
-#p-light{left:72.1%;top:64px;width:1.9%;height:56px;background:var(--cream)}
-.lead{position:absolute;top:30px;height:34px;width:0;border-left:2px dashed var(--cream)}
-.mark{position:absolute;top:-7px;width:44px;height:44px;padding:0;border:none;background:none;display:flex;align-items:center;justify-content:center}
-.mark span{width:30px;height:30px;border-radius:50%;background:var(--cream);color:var(--espresso);font-family:var(--mono);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background-color .12s ease-out}
-.mark[aria-pressed="true"] span{background:var(--saffron)}
-.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid var(--stage-line)}
-.controls-left{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.readout{color:var(--stage-muted)}
-.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.spec{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:16px;background:var(--espresso);border:1px solid var(--stage-line);text-align:left;color:var(--cream);transition:border-color .12s ease-out}
-.spec:hover,.spec[aria-pressed="true"]{border-color:var(--saffron)}
-.spec .row{display:flex;align-items:center;gap:10px}
-.spec .num{width:26px;height:26px;border-radius:50%;background:var(--parchment);color:var(--espresso);font-family:var(--mono);font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;transition:background-color .12s ease-out}
-.spec[aria-pressed="true"] .num{background:var(--saffron)}
-.spec .body-md{color:var(--stage-muted)}
-.writes{display:flex;flex-direction:column;gap:24px;padding-top:32px;border-top:1px solid var(--stage-line)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
-.steps li{display:flex;flex-direction:column;gap:8px}
-.steps .icon{width:28px;height:28px;color:var(--saffron)}
-.steps p{color:var(--stage-muted)}
-.fine{color:var(--stage-faint)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.links .mono{color:var(--muted);margin-left:auto}
 
 /* early access and footer */
 .early{background:var(--saffron);color:var(--espresso);padding:64px 0}
@@ -221,33 +171,23 @@ footer{background:var(--terracotta-deep);color:var(--blush);padding:32px 0}
 /* motion */
 @keyframes bar{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
 @keyframes ring{0%{opacity:.95;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
-@keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-3px,1px)}40%{transform:translate(3px,-1px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(3px,1px)}}
-@keyframes press{0%,100%{transform:translateX(0)}40%{transform:translateX(-10px)}}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 var(--cream)}50%{box-shadow:0 0 26px 10px var(--cream)}}
-@keyframes ledglow{0%,100%{box-shadow:0 0 0 0 var(--saffron)}50%{box-shadow:0 0 14px 6px var(--saffron)}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 var(--cream)}100%{box-shadow:0 0 0 22px rgba(255,237,232,0)}}
-@keyframes fill{0%{width:0}100%{width:100%}}
 @keyframes pop{0%,100%{scale:1}40%{scale:1.2}}
 @keyframes hop{0%,100%{opacity:.25}50%{opacity:1}}
 .wave i:nth-child(1){height:34px;animation-delay:-.9s}.wave i:nth-child(2){height:70px;animation-delay:-.3s}.wave i:nth-child(3){height:104px;animation-delay:-.7s}
 .wave i:nth-child(4){height:54px;animation-delay:-.1s}.wave i:nth-child(5){height:118px;animation-delay:-.5s}.wave i:nth-child(6){height:80px;animation-delay:-.8s}
 .wave i:nth-child(7){height:108px;animation-delay:-.2s}.wave i:nth-child(8){height:48px;animation-delay:-.6s}.wave i:nth-child(9){height:74px;animation-delay:-.4s}
-.fx-shake{animation:shake .2s linear}.fx-press{animation:press .28s ease-out}.fx-pop{animation:pop .32s ease-out}
-.fx-glow{animation:glow .5s ease-in-out 2}.fx-led{animation:ledglow .5s ease-in-out 3}.fx-pulse{animation:pulse .8s ease-out 2}.fx-fill{animation:fill 1.1s ease-out forwards}
-.fx-talk i{animation:bar .45s ease-in-out infinite}.fx-talk i:nth-child(2){animation-delay:-.15s}.fx-talk i:nth-child(3){animation-delay:-.3s}.fx-talk i:nth-child(4){animation-delay:-.2s}
+.fx-pop{animation:pop .32s ease-out}
 
 @media (max-width:900px){
 .hero-grid,.split,.app-grid{grid-template-columns:1fr}
 .split{align-items:start}
-.cards,.specs,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .early-actions{align-items:flex-start}
 }
 @media (max-width:600px){
 .wrap{padding:0 20px}
-.cards,.specs,.steps{grid-template-columns:1fr}
-.stage{padding:20px}
-.pitch,.app,.pen,.early{padding:48px 0}
-.app-links .mono{margin-left:0;width:100%}
+.cards{grid-template-columns:1fr}
+.needs,.app,.early{padding:48px 0}
+.links .mono{margin-left:0;width:100%}
 .relay-card{padding:32px 16px 24px}
 .relay{gap:10px}
 .mini-phone{width:88px;height:172px}
@@ -261,7 +201,7 @@ footer{background:var(--terracotta-deep);color:var(--blush);padding:32px 0}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.wave i,.mini-wave i,.hop i,.ring,.fx-shake,.fx-press,.fx-pop,.fx-glow,.fx-led,.fx-pulse,.fx-talk i{animation:none}
+.wave i,.mini-wave i,.hop i,.ring,.fx-pop{animation:none}
 }
 </style>
 </head>
@@ -271,22 +211,22 @@ html{scroll-behavior:auto}
 <header class="wrap nav">
 <a class="brand" href="#top"><i aria-hidden="true"></i><span class="headline-md">bolovaat</span></a>
 <nav class="nav-links" aria-label="Primary">
-<a class="plain label-lg" href="#short-pitch">The model</a>
-<a class="plain label-lg" href="#the-app">The app</a>
-<a class="plain label-lg" href="#the-pen">The pen</a>
+<a class="plain label-lg" href="#the-app">How it works</a>
+<a class="plain label-lg" href="#what-you-need">What you need</a>
+<a class="plain label-lg" href="support.html">Support</a>
 <a class="pill pill-outline label-lg" href="#early-access">Early access</a>
 </nav>
 </header>
 
 <div class="wrap hero-grid">
 <div class="hero-copy">
-<span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"></path></svg><span class="label-sm upper">In development · Planned April 2027</span></span>
-<h1 class="display-lg">Say it your way.</h1>
-<p class="headline-md soft">Any accent. No cloud. No repeating yourself.</p>
-<p class="body-lg soft" style="max-width:60ch">bolovaat-1 is a speech model small enough to live in a pen, being built to understand the way people actually talk.</p>
+<span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"></path></svg><span class="label-sm upper">iPhone app · In testing</span></span>
+<h1 class="display-lg">Say it. Read it on paper.</h1>
+<p class="headline-md soft">No typing. No account. No cloud.</p>
+<p class="body-lg soft" style="max-width:60ch">bolovaat is an iPhone app that turns what you say into text on the phone, then puts the note on an e-ink reader across the room.</p>
 <div class="cta">
 <a class="pill pill-saffron label-lg" href="#early-access">Get early access<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<a class="pill pill-outline label-lg" href="#short-pitch">Read the short pitch</a>
+<a class="pill pill-outline label-lg" href="#the-app">See how it works</a>
 </div>
 <p class="mono soft">bolo means speak. vaat means talk.</p>
 </div>
@@ -301,7 +241,7 @@ html{scroll-behavior:auto}
 <div aria-hidden="true"><div class="slot"></div><div class="screen-tag mono upper">On-device · Listening</div></div>
 <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="said" aria-live="polite">
-<span class="label-sm upper" id="hero-accent">Gujarati-English · Normal pace</span>
+<span class="label-sm upper">You said</span>
 <p id="hero-transcript">“Remind me to call Nani at half past seven.”</p>
 </div>
 </div>
@@ -309,60 +249,25 @@ html{scroll-behavior:auto}
 <button type="button" class="bubble bolo" id="bub-bolo" data-fx="bolo" aria-label="Play the bolo sound">bolo.</button>
 <button type="button" class="bubble vaat" id="bub-vaat" data-fx="vaat" aria-label="Play the vaat sound">vaat.</button>
 </div>
-<div class="samples" role="group" aria-label="Example phrases">
-<button type="button" class="sample label-sm" data-sample="0" aria-pressed="true">Sample 1</button>
-<button type="button" class="sample label-sm" data-sample="1" aria-pressed="false">Sample 2</button>
-<button type="button" class="sample label-sm" data-sample="2" aria-pressed="false">Sample 3</button>
+<div class="samples" role="group" aria-label="Example notes">
+<button type="button" class="sample label-sm" data-sample="0" aria-pressed="true">Reminder</button>
+<button type="button" class="sample label-sm" data-sample="1" aria-pressed="false">Shopping</button>
+<button type="button" class="sample label-sm" data-sample="2" aria-pressed="false">Work</button>
 </div>
-<p class="label-sm sample-note">Example phrases, not live model output.</p>
+<p class="label-sm sample-note">Example notes, not live dictation.</p>
 </div>
 </div>
 </section>
 
 <main>
-<section class="pitch" id="short-pitch">
-<div class="wrap stack">
-<div class="split">
-<div class="head">
-<span class="label-sm upper eyebrow">The short pitch</span>
-<h2 class="display-md">Small enough for a pen. Built for every accent.</h2>
-</div>
-<p class="body-lg">Voice tech works best for the voices it was trained on, and most of the world does not sound like that. So people slow down, repeat themselves, or give up and type. bolovaat-1 is being built to end that: a tiny model that learns real accents and runs entirely on the device in your hand.</p>
-</div>
-
-<div class="cards">
-<article class="card">
-<header><span class="mono">01</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"></path><path d="M16.5 5.5a4 4 0 0 1 0 5M19.5 3a8 8 0 0 1 0 10"></path></svg></header>
-<h3 class="headline-md">Hear every accent</h3>
-<p class="body-md">Tuned on real voices from real places, recorded with consent, so it understands how people actually speak.</p>
-</article>
-<article class="card">
-<header><span class="mono">02</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"></path><path d="M14.5 6.5l3 3"></path></svg></header>
-<h3 class="headline-md">Fit in a pen</h3>
-<p class="body-md">Small enough to run on the device itself. No signal, no server, no waiting.</p>
-</article>
-<article class="card">
-<header><span class="mono">03</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></header>
-<h3 class="headline-md">Keep it yours</h3>
-<p class="body-md">Speech is understood where it is spoken. What you say is not sent away to be transcribed.</p>
-</article>
-</div>
-
-<div class="callout">
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
-<p class="body-md"><strong>Where we are:</strong> these are goals, not results. bolovaat-1 is in development and there are no benchmarks to show yet. When there are, they go here, with the test set and the method.</p>
-</div>
-</div>
-</section>
-
 <section class="app" id="the-app">
 <div class="wrap stack">
 <div class="split">
 <div class="head">
-<span class="label-sm upper eyebrow">The app</span>
-<h2 class="display-md">On your iPhone first.</h2>
+<span class="label-sm upper eyebrow">How it works</span>
+<h2 class="display-md">From your voice to the page.</h2>
 </div>
-<p class="body-lg">The pen is still being built, so bolovaat starts as an iPhone app. Tap the mic and talk. Your words turn into text on the phone and show up on an e-ink reader across the room.</p>
+<p class="body-lg">Tap the mic and talk. Your words turn into text on your iPhone as you say them, and the note shows up on an e-ink reader on the same Wi-Fi.</p>
 </div>
 
 <div class="app-grid">
@@ -378,16 +283,41 @@ html{scroll-behavior:auto}
 <ul class="points">
 <li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg><div><h3 class="title-md">Talk instead of typing</h3><p class="body-md">Tap once and speak. The words appear as you say them, and you can fix them by hand afterwards.</p></div></li>
 <li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><div><h3 class="title-md">No account, no cloud</h3><p class="body-md">Speech becomes text on the iPhone itself. There is nothing to sign up for and nothing is sent to us.</p></div></li>
-<li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg><div><h3 class="title-md">Read it on paper</h3><p class="body-md">The note lands on an Xteink X4 Pro e-ink reader on the same Wi-Fi, running the open <a href="https://harshilshahxyz.github.io/xteink-terminal/">X4 Pro Terminal</a> firmware.</p></div></li>
+<li class="point"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg><div><h3 class="title-md">Read it on paper</h3><p class="body-md">The note lands on an e-ink screen you can read in daylight, away from your phone.</p></div></li>
 </ul>
+</div>
+</div>
+</section>
+
+<section class="needs" id="what-you-need">
+<div class="wrap stack">
+<div class="split">
+<div class="head">
+<span class="label-sm upper eyebrow">What you need</span>
+<h2 class="display-md">An iPhone. A reader if you want one.</h2>
+</div>
+<p class="body-lg">The app works by itself as a place to dictate and keep a note. Add an e-ink reader and the note shows up there too.</p>
+</div>
+
+<div class="cards">
+<article class="card">
+<header><span class="mono">01</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></header>
+<h3 class="headline-md">An iPhone</h3>
+<p class="body-md">iOS 26 or later. Dictation uses the speech recognition built into iOS and runs on the phone.</p>
+</article>
+<article class="card">
+<header><span class="mono">02</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></header>
+<h3 class="headline-md">An e-ink reader, if you want one</h3>
+<p class="body-md">An Xteink X4 Pro running the open <a href="https://harshilshahxyz.github.io/xteink-terminal/">X4 Pro Terminal</a> firmware, on the same Wi-Fi as your iPhone.</p>
+</article>
 </div>
 
 <div class="callout">
 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
-<p class="body-md"><strong>Where it is:</strong> an early build, not on the App Store yet. Typed notes already reach the reader, and dictation on a real iPhone is the next test. Today the app uses the speech recognition built into iOS. bolovaat-1 takes over when it is ready.</p>
+<p class="body-md"><strong>Where it is:</strong> an early build in testing. It is not on the App Store yet.</p>
 </div>
 
-<div class="app-links">
+<div class="links">
 <a class="pill pill-dark label-lg" href="https://github.com/harshilshahxyz/xteink-terminal/tree/main/iphone-app">See the code<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 <a class="pill pill-line label-lg" href="privacy.html">Privacy</a>
 <a class="pill pill-line label-lg" href="support.html">Support</a>
@@ -396,94 +326,14 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
-<section class="pen" id="the-pen">
-<div class="wrap stack">
-<div class="split">
-<div class="head">
-<span class="label-sm upper eyebrow">The pen</span>
-<h2 class="display-md">It lives in a pen.</h2>
-</div>
-<p class="body-lg">No screen and no app to open. bolovaat-1 runs on a chip inside the pen we are building, so you click, talk, and it writes your words down.</p>
-</div>
-
-<div class="stage">
-<div class="stage-top">
-<div class="status"><span class="led" id="pen-led" aria-hidden="true"></span><span class="mono" id="pen-status" role="status">Ready · Click a part (1 to 6) or press Take a note</span></div>
-<button type="button" class="pill pill-ghost label-sm" id="sound-toggle" aria-pressed="true">
-<svg class="icon" id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"></path><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"></path></svg>
-<svg class="icon is-hidden" id="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg>
-<span id="sound-label">Sound on</span>
-</button>
-</div>
-
-<div class="pen-box">
-<div class="lead" style="left:calc(20.3% - 1px)" aria-hidden="true"></div>
-<div class="lead" style="left:calc(32.8% - 1px)" aria-hidden="true"></div>
-<div class="lead" style="left:calc(46.6% - 1px)" aria-hidden="true"></div>
-<div class="lead" style="left:calc(60.7% - 1px)" aria-hidden="true"></div>
-<div class="lead" style="left:calc(73% - 1px)" aria-hidden="true"></div>
-<div class="lead" style="left:calc(86.2% - 1px);height:48px" aria-hidden="true"></div>
-<div class="pen-body" id="pen-body" aria-hidden="true">
-<div id="p-tip"></div>
-<div id="p-click"></div>
-<div id="p-cap"></div>
-<div id="p-barrel"></div>
-<div id="p-grip"></div>
-<div id="p-mic"></div>
-<div id="p-chip"><i></i><i></i><i></i><i></i><i></i></div>
-<div id="p-mem"></div>
-<div id="p-batt"><span id="p-fill"></span></div>
-<div id="p-light"></div>
-</div>
-<button type="button" class="mark" data-part="1" aria-pressed="false" aria-label="Part 1: Mic" style="left:calc(20.3% - 22px)"><span>1</span></button>
-<button type="button" class="mark" data-part="2" aria-pressed="false" aria-label="Part 2: bolovaat-1 chip" style="left:calc(32.8% - 22px)"><span>2</span></button>
-<button type="button" class="mark" data-part="3" aria-pressed="false" aria-label="Part 3: Memory" style="left:calc(46.6% - 22px)"><span>3</span></button>
-<button type="button" class="mark" data-part="4" aria-pressed="false" aria-label="Part 4: Battery" style="left:calc(60.7% - 22px)"><span>4</span></button>
-<button type="button" class="mark" data-part="5" aria-pressed="false" aria-label="Part 5: Buzz and light" style="left:calc(73% - 22px)"><span>5</span></button>
-<button type="button" class="mark" data-part="6" aria-pressed="false" aria-label="Part 6: Click button" style="left:calc(86.2% - 22px)"><span>6</span></button>
-</div>
-
-<div class="controls">
-<div class="controls-left">
-<button type="button" class="pill pill-saffron label-lg" id="take-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>Take a note</button>
-<button type="button" class="pill pill-ghost label-lg" data-fx="click">Click</button>
-<button type="button" class="pill pill-ghost label-lg" data-fx="buzz">Buzz</button>
-<button type="button" class="pill pill-ghost label-lg" data-fx="chime">Chime</button>
-<button type="button" class="pill pill-ghost label-lg" data-fx="charge">Charge</button>
-</div>
-<span class="mono readout" id="pen-readout">Sound on. The numbers are buttons too.</span>
-</div>
-</div>
-
-<div class="specs">
-<button type="button" class="spec" data-part="1" aria-pressed="false"><span class="row"><span class="num">1</span><span class="title-md">Mic</span></span><span class="body-md">Picks up your voice from a normal writing grip.</span></button>
-<button type="button" class="spec" data-part="2" aria-pressed="false"><span class="row"><span class="num">2</span><span class="title-md">bolovaat-1 chip</span></span><span class="body-md">The whole model runs here, so your voice never leaves the pen.</span></button>
-<button type="button" class="spec" data-part="3" aria-pressed="false"><span class="row"><span class="num">3</span><span class="title-md">Memory</span></span><span class="body-md">Notes are saved on the pen until you sync.</span></button>
-<button type="button" class="spec" data-part="4" aria-pressed="false"><span class="row"><span class="num">4</span><span class="title-md">Battery</span></span><span class="body-md">Rechargeable over USB-C.</span></button>
-<button type="button" class="spec" data-part="5" aria-pressed="false"><span class="row"><span class="num">5</span><span class="title-md">Buzz and light</span></span><span class="body-md">One buzz means listening. Two mean saved.</span></button>
-<button type="button" class="spec" data-part="6" aria-pressed="false"><span class="row"><span class="num">6</span><span class="title-md">Click button</span></span><span class="body-md">Press to talk. No wake word, no screen.</span></button>
-</div>
-
-<div class="writes">
-<h3 class="headline-lg">Speak. It writes.</h3>
-<ol class="steps">
-<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg><h4 class="title-md">Click and talk</h4><p class="body-md">Press the end of the pen and speak the way you normally do. No slowing down, no flattening your accent.</p></li>
-<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path></svg><h4 class="title-md">The pen listens</h4><p class="body-md">bolovaat-1 turns speech into text on the chip. Two short buzzes tell you it is saved.</p></li>
-<li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M4 18v-5h5"></path><path d="M5.5 9.5A7 7 0 0 1 18 8l2 3M18.5 14.5A7 7 0 0 1 6 16l-2-3"></path></svg><h4 class="title-md">Sync when you want</h4><p class="body-md">Notes wait on the pen and move to your phone or laptop when they are nearby.</p></li>
-</ol>
-<p class="label-sm fine">The pen is a design in progress. The sounds, motion and sample phrases here are a demo, and the finished pen may differ.</p>
-</div>
-</div>
-</section>
-
 <section class="early" id="early-access">
 <div class="wrap early-row">
 <div class="early-copy">
 <h2 class="display-md">Want it first?</h2>
-<p class="body-lg">bolovaat-1 is not out yet. Planned launch: April 2027. The iPhone app comes first. Send a note and we will tell you when each one lands.</p>
+<p class="body-lg">bolovaat is not on the App Store yet. Send a note and we will tell you when it is.</p>
 </div>
 <div class="early-actions">
-<a class="pill pill-espresso label-lg" href="mailto:harshilshah.nc@gmail.com?subject=bolovaat-1%20early%20access"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>Email for early access</a>
+<a class="pill pill-espresso label-lg" href="mailto:harshilshah.nc@gmail.com?subject=bolovaat%20early%20access"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>Email for early access</a>
 <a class="mono" href="mailto:harshilshah.nc@gmail.com">harshilshah.nc@gmail.com</a>
 </div>
 </div>
@@ -494,18 +344,14 @@ html{scroll-behavior:auto}
 <div class="wrap foot">
 <span class="label-sm">© 2026 bolovaat</span>
 <span class="foot-links label-sm"><a href="privacy.html">Privacy</a><a href="support.html">Support</a></span>
-<span class="label-sm">bolovaat-1 is in development. Planned launch: April 2027.</span>
+<span class="label-sm">An independent project. Not affiliated with Xteink.</span>
 </div>
 </footer>
 
 <script>
 (function () {
-  var muted = false;
   var ac;
-  var run = 0;
-
   function ctx() {
-    if (muted) return null;
     if (ac === undefined) {
       var AC = window.AudioContext || window.webkitAudioContext;
       ac = AC ? new AC() : null;
@@ -513,240 +359,55 @@ html{scroll-behavior:auto}
     if (ac && ac.state === 'suspended') ac.resume();
     return ac;
   }
-  function tone(freq, at, dur, type, vol, to) {
+  function tone(freq, at, dur) {
     var a = ctx();
     if (!a) return;
     var t = a.currentTime + at;
     var o = a.createOscillator();
     var g = a.createGain();
-    o.type = type || 'sine';
+    o.type = 'triangle';
     o.frequency.setValueAtTime(freq, t);
-    if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.22, t + 0.01);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g);
     g.connect(a.destination);
     o.start(t);
     o.stop(t + dur + 0.02);
   }
-  function noise(at, dur, vol, freq) {
-    var a = ctx();
-    if (!a) return;
-    var t = a.currentTime + at;
-    var n = Math.max(1, Math.floor(a.sampleRate * dur));
-    var buf = a.createBuffer(1, n, a.sampleRate);
-    var d = buf.getChannelData(0);
-    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
-    var s = a.createBufferSource();
-    s.buffer = buf;
-    var f = a.createBiquadFilter();
-    f.type = 'bandpass';
-    f.frequency.value = freq || 3000;
-    f.Q.value = 1.2;
-    var g = a.createGain();
-    g.gain.value = vol || 0.5;
-    s.connect(f);
-    f.connect(g);
-    g.connect(a.destination);
-    s.start(t);
-  }
-  function buzzSound(at) {
-    var a = ctx();
-    if (!a) return;
-    var t = a.currentTime + at;
-    var o = a.createOscillator();
-    var f = a.createBiquadFilter();
-    var g = a.createGain();
-    o.type = 'sawtooth';
-    o.frequency.setValueAtTime(165, t);
-    f.type = 'lowpass';
-    f.frequency.value = 700;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.22, t + 0.015);
-    g.gain.setValueAtTime(0.22, t + 0.13);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
-    o.connect(f);
-    f.connect(g);
-    g.connect(a.destination);
-    o.start(t);
-    o.stop(t + 0.2);
-  }
-  function chimeSound(at) {
-    tone(880, at, 0.5, 'sine', 0.2);
-    tone(1318.5, at + 0.14, 0.7, 'sine', 0.18);
-    tone(2637, at + 0.14, 0.4, 'sine', 0.04);
-  }
-  function haptic(pattern) {
-    if (!muted && navigator.vibrate) navigator.vibrate(pattern);
-  }
-  function flash(id, cls, ms, delay) {
-    setTimeout(function () {
-      var el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove(cls);
-      void el.offsetWidth;
-      el.classList.add(cls);
-      setTimeout(function () { el.classList.remove(cls); }, ms);
-    }, delay || 0);
+  function pop(id) {
+    var el = document.getElementById(id);
+    el.classList.remove('fx-pop');
+    void el.offsetWidth;
+    el.classList.add('fx-pop');
+    setTimeout(function () { el.classList.remove('fx-pop'); }, 320);
   }
 
-  var statusEl = document.getElementById('pen-status');
-  var readoutEl = document.getElementById('pen-readout');
-  var READY = 'Ready · Click a part (1 to 6) or press Take a note';
-  function idleReadout() { return muted ? 'Sound muted. The numbers are buttons too.' : 'Sound on. The numbers are buttons too.'; }
-  function later(fn, ms) {
-    var r = run;
-    setTimeout(function () { if (r === run) fn(); }, ms);
-  }
-
+  // The two speech bubbles each play a short sound. Nothing else on the page makes noise.
   var fx = {
-    click: function () {
-      noise(0, 0.02, 0.7, 3200);
-      tone(1900, 0, 0.02, 'square', 0.08);
-      noise(0.11, 0.015, 0.4, 2400);
-      flash('p-click', 'fx-press', 280);
-    },
-    buzz: function () {
-      buzzSound(0);
-      flash('pen-body', 'fx-shake', 200);
-      flash('p-light', 'fx-glow', 1000);
-      flash('pen-led', 'fx-led', 1500);
-      haptic(120);
-    },
-    listen: function () {
-      buzzSound(0);
-      tone(520, 0.2, 0.14, 'sine', 0.18, 820);
-      flash('pen-body', 'fx-shake', 200);
-      flash('p-mic', 'fx-pulse', 1600);
-      flash('p-chip', 'fx-talk', 1600);
-      flash('p-light', 'fx-glow', 1000);
-      flash('pen-led', 'fx-led', 1500);
-      haptic(120);
-    },
-    think: function () {
-      [620, 780, 930, 1170].forEach(function (f, i) { tone(f, i * 0.08, 0.07, 'triangle', 0.16); });
-      flash('p-chip', 'fx-talk', 900);
-    },
-    save: function () {
-      buzzSound(0);
-      buzzSound(0.26);
-      flash('pen-body', 'fx-shake', 200);
-      flash('pen-body', 'fx-shake', 200, 260);
-      chimeSound(0.5);
-      flash('p-mem', 'fx-glow', 1000, 450);
-      flash('p-light', 'fx-glow', 1000, 450);
-      flash('pen-led', 'fx-led', 1500, 450);
-      haptic([90, 170, 90]);
-    },
-    chime: function () {
-      chimeSound(0);
-      flash('p-light', 'fx-glow', 1000);
-      flash('pen-led', 'fx-led', 1500);
-    },
-    charge: function () {
-      tone(220, 0, 1, 'sine', 0.14, 880);
-      flash('p-fill', 'fx-fill', 2400);
-    },
-    bolo: function () {
-      tone(196, 0, 0.16, 'triangle', 0.22);
-      tone(262, 0.17, 0.2, 'triangle', 0.22);
-      flash('bub-bolo', 'fx-pop', 320);
-    },
-    vaat: function () {
-      tone(392, 0, 0.26, 'triangle', 0.22);
-      flash('bub-vaat', 'fx-pop', 320);
-    }
-  };
-
-  var fxReadout = {
-    click: 'Click. That is the button.',
-    buzz: 'Buzz. One means listening.',
-    chime: 'Chime. Your note is saved.',
-    charge: 'Charging over USB-C.'
+    bolo: function () { tone(196, 0, 0.16); tone(262, 0.17, 0.2); pop('bub-bolo'); },
+    vaat: function () { tone(392, 0, 0.26); pop('bub-vaat'); }
   };
   document.querySelectorAll('[data-fx]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var name = btn.getAttribute('data-fx');
-      fx[name]();
-      if (fxReadout[name]) {
-        run++;
-        readoutEl.textContent = fxReadout[name];
-        later(function () { readoutEl.textContent = idleReadout(); }, 3000);
-      }
-    });
+    btn.addEventListener('click', function () { fx[btn.getAttribute('data-fx')](); });
   });
 
-  var parts = {
-    '1': { fx: 'listen', text: '1 · Mic: picks up your voice from a normal writing grip.' },
-    '2': { fx: 'think', text: '2 · bolovaat-1 chip: the whole model runs here.' },
-    '3': { fx: 'save', text: '3 · Memory: notes are saved on the pen until you sync.' },
-    '4': { fx: 'charge', text: '4 · Battery: rechargeable over USB-C.' },
-    '5': { fx: 'buzz', text: '5 · Buzz and light: one buzz listening, two saved.' },
-    '6': { fx: 'click', text: '6 · Click button: press to talk, no wake word.' }
-  };
-  var partButtons = document.querySelectorAll('[data-part]');
-  function selectPart(id) {
-    run++;
-    partButtons.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-part') === id ? 'true' : 'false');
-    });
-    statusEl.textContent = parts[id].text;
-    readoutEl.textContent = idleReadout();
-    fx[parts[id].fx]();
-  }
-  partButtons.forEach(function (b) {
-    b.addEventListener('click', function () { selectPart(b.getAttribute('data-part')); });
-  });
-
+  // The example notes: picking one shows it on the phone and on the reader.
   var samples = [
-    { accent: 'Gujarati-English · Normal pace', text: '“Remind me to call Nani at half past seven.”' },
-    { accent: 'Mumbai English · Fast casual', text: '“Pick up fresh coriander and two lemons on the way home.”' },
-    { accent: 'South London · Quiet room', text: '“Meeting moved to four thirty, send the deck before then.”' }
+    'Remind me to call Nani at half past seven.',
+    'Pick up fresh coriander and two lemons on the way home.',
+    'Meeting moved to four thirty, send the deck before then.'
   ];
-  var current = 0;
-  var accentEl = document.getElementById('hero-accent');
   var transcriptEl = document.getElementById('hero-transcript');
   var readerEl = document.getElementById('reader-text');
   var sampleButtons = document.querySelectorAll('.sample');
   sampleButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      current = parseInt(btn.getAttribute('data-sample'), 10);
-      accentEl.textContent = samples[current].accent;
-      transcriptEl.textContent = samples[current].text;
-      if (readerEl) readerEl.textContent = samples[current].text.replace(/[“”]/g, '');
+      var text = samples[parseInt(btn.getAttribute('data-sample'), 10)];
+      transcriptEl.textContent = '\u201c' + text + '\u201d';
+      readerEl.textContent = text;
       sampleButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      tone(660, 0, 0.07, 'triangle', 0.14);
-      tone(880, 0.08, 0.09, 'triangle', 0.14);
     });
-  });
-
-  document.getElementById('take-note').addEventListener('click', function () {
-    run++;
-    fx.click();
-    statusEl.textContent = 'Listening · Speak normally…';
-    readoutEl.textContent = 'Capturing on the bolovaat-1 chip…';
-    later(function () { fx.listen(); }, 380);
-    later(function () {
-      fx.save();
-      statusEl.textContent = 'Saved · Two short buzzes';
-      readoutEl.textContent = 'Saved: ' + samples[current].text;
-    }, 2200);
-    later(function () {
-      statusEl.textContent = READY;
-      readoutEl.textContent = idleReadout();
-    }, 7000);
-  });
-
-  var toggle = document.getElementById('sound-toggle');
-  toggle.addEventListener('click', function () {
-    muted = !muted;
-    toggle.setAttribute('aria-pressed', muted ? 'false' : 'true');
-    document.getElementById('sound-label').textContent = muted ? 'Sound muted' : 'Sound on';
-    document.getElementById('icon-sound-on').classList.toggle('is-hidden', muted);
-    document.getElementById('icon-sound-off').classList.toggle('is-hidden', !muted);
-    readoutEl.textContent = idleReadout();
-    if (!muted) tone(880, 0, 0.08, 'sine', 0.14);
   });
 })();
 </script>

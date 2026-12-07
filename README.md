@@ -1,6 +1,6 @@
 # bolovaat
 
-The website for **bolovaat**: the bolovaat-1 speech model (in development, planned for April 2027), the iPhone app that comes first, and the pen it is all headed for.
+The website for **bolovaat**, an iPhone app: you talk, the words turn into text on the phone, and the note shows up on an e-ink reader.
 
 Live at **https://harshilshahxyz.github.io/bolovaat/**
 
