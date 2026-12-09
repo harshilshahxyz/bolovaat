@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#FBF8F3">
+<meta name="theme-color" content="#F1E4DC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bolovaat">
 <meta property="og:title" content="bolovaat: say it, read it on paper">
@@ -17,17 +17,21 @@
 <meta property="og:image" content="https://bolovaat.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An orange phone showing the bolovaat app, next to the words Say it. Read it on paper.">
+<meta property="og:image:alt" content="A voice drawn as beads on rods, wired through a small network of beads to an e-ink reader showing lines of text.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
+<link rel="modulepreload" href="vendor/three/three.core.min.js">
 <style>
 :root{
-/* A light, warm page. Orange belongs to the phone and to small accents. */
---paper:#FBF8F3;--paper-hi:#FFFDFA;--panel:#ECEBE6;--tile:#FDECDC;--strip:#F4F0E9;
---ink:#161514;--graphite:#55514C;--rule:#E6E1D9;--rule-strong:#D3CDC3;--on-dark:#D9D4CB;
---phone:#F0801E;--phone-deep:#C9600F;
+/* The colours come from the drawing at the top of the page: a pale blush wall,
+   and beads in clay, sage, ivory and charcoal. Orange is the app's own colour
+   and only appears inside the phone's screen. */
+--paper:#F1E4DC;--paper-hi:#F8EFE9;--panel:#E7E2DC;--tile:#DDD8C4;--strip:#E9DACF;
+--ink:#3A322E;--graphite:#6B5D54;--rule:#E3D2C7;--rule-strong:#D2BFB2;--on-dark:#E3D5CB;
+--clay:#CE8C6D;--clay-deep:#A45F40;--sage:#A89E81;--sage-deep:#5C573F;--app:#F0801E;
 --display:"Afacad Flux",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;
 --ios:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
 }
@@ -38,7 +42,8 @@ h1,h2,h3,h4,p,ol,ul{margin:0;padding:0}
 ol,ul{list-style:none}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--phone);outline-offset:3px}
+:focus-visible{outline:3px solid var(--clay-deep);outline-offset:3px}
+.early :focus-visible,footer :focus-visible{outline-color:var(--paper)}
 .wrap{max-width:1152px;margin:0 auto;padding:0 32px}
 .icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
@@ -54,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .quiet{color:var(--graphite)}
 /* the hand-drawn line under a phrase */
 .mark{position:relative;white-space:nowrap}
-.mark svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.3em;overflow:visible;fill:none;stroke:var(--phone);stroke-width:3;stroke-linecap:round}
+.mark svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.3em;overflow:visible;fill:none;stroke:var(--clay);stroke-width:3;stroke-linecap:round}
 .mark path{vector-effect:non-scaling-stroke}
 
 /* buttons */
@@ -71,31 +76,41 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero{overflow:hidden}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;padding-bottom:24px}
 .brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none}
-.brand i{width:12px;height:12px;border-radius:50%;background:var(--phone)}
+.brand i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#F6D9CB 0 9%,var(--clay) 46%,var(--clay-deep) 100%)}
 .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px}
 .nav-links a.plain{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .nav-links a.plain:hover{text-decoration:underline;text-underline-offset:4px}
-.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:center;padding-top:32px;padding-bottom:72px}
-.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.hero-head{display:grid;grid-template-columns:7fr 5fr;gap:24px 32px;align-items:end;padding-top:24px;padding-bottom:12px}
+.hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.hero-lede{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid var(--rule-strong);background:var(--paper-hi);color:var(--graphite)}
-.chip .icon{color:var(--phone)}
+.chip .icon{color:var(--clay-deep)}
 .cta{display:flex;flex-wrap:wrap;gap:16px}
 
-/* The phone shows the app's own screen. Every size inside is in em, so the
-   small phone further down is the same drawing at a smaller font-size. */
-.phone-col{display:flex;flex-direction:column;align-items:center;gap:16px}
-.phone-stage{position:relative;width:100%;max-width:400px;height:560px}
-.ring{position:absolute;border:3px solid transparent;border-radius:50%;animation:ring 2.4s ease-out infinite;transform-origin:left center}
-.ring.r1{left:calc(50% + 88px);top:206px;width:70px;height:140px;border-right-color:var(--ink)}
-.ring.r2{left:calc(50% + 92px);top:156px;width:120px;height:240px;border-right-color:var(--phone);animation-delay:.5s}
-.ring.r3{left:calc(50% + 96px);top:106px;width:170px;height:340px;border-right-color:var(--ink);animation-delay:1s}
-.phone{flex:none;font-size:10px;width:24.8em;height:49.6em;padding:1.3em;background:var(--phone);border-radius:4.6em;box-shadow:0 2em 0 var(--phone-deep)}
-.phone-stage .phone{position:absolute;left:calc(50% - 124px);top:24px;transform:rotate(-6deg)}
+/* The drawing: a voice, a small network and an e-ink reader. scene.webp is a
+   still picture of it. scene.js draws the live one with three.js on a canvas
+   over the top, then the picture fades out. Both show the same 2.75:1 frame. */
+.scene{position:relative;width:100%;height:clamp(190px,36.4vw,min(54vh,600px))}
+.scene img,.scene canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s ease-out}
+.scene img{object-fit:contain}
+.scene canvas{opacity:0;pointer-events:none}
+.scene.is-live canvas{opacity:1}
+.scene.is-live img{opacity:0}
+/* One caption under each part. The script slides them into place. */
+.scene-caps{position:relative;height:20px;margin-top:6px;color:var(--graphite)}
+.scene-caps li{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.scene-caps li:nth-child(1){left:16%}.scene-caps li:nth-child(2){left:52.2%}.scene-caps li:nth-child(3){left:88.7%}
+.hero-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding-top:28px;padding-bottom:64px}
+.pair{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+
+/* The phone shows the app's own screen. Every size inside is in em, so it can
+   be drawn at any size by changing its font-size. */
+.phone{flex:none;font-size:10px;width:24.8em;height:49.6em;padding:1.3em;background:var(--clay);border-radius:4.6em;box-shadow:0 2em 0 var(--clay-deep)}
 .ui{height:100%;border-radius:3.4em;background:#000;color:#fff;display:flex;flex-direction:column;overflow:hidden;font-family:var(--ios);text-align:left}
 .ui-island{align-self:center;flex:none;width:7em;height:1.9em;margin-top:1em;border-radius:1em;background:#1C1C1E}
 .ui-nav{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:4.2em}
 .ui-title{font-weight:600;font-size:1.3em}
-.ui-gear{position:absolute;right:1.5em;top:50%;width:1.9em;height:1.9em;margin-top:-.95em;fill:none;stroke:var(--phone);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ui-gear{position:absolute;right:1.5em;top:50%;width:1.9em;height:1.9em;margin-top:-.95em;fill:none;stroke:var(--app);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ui-status{flex:none;display:flex;align-items:center;gap:.7em;padding:.8em 1.5em;border-bottom:1px solid #2C2C2E;color:#98989F}
 .ui-status i{flex:none;width:.75em;height:.75em;border-radius:50%;background:#30D158}
 .ui-status span{font-size:1em;line-height:1.3}
@@ -103,12 +118,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ui-note p{font-size:1.4em;line-height:1.36}
 .ui-note .partial{color:#98989F}
 .ui-mic{flex:none;display:flex;flex-direction:column;align-items:center;gap:.9em;padding:1.4em 1.5em 2em;background:#1C1C1E}
-.ui-stop{display:grid;place-items:center;width:5.6em;height:5.6em;border-radius:50%;background:var(--phone)}
+.ui-stop{display:grid;place-items:center;width:5.6em;height:5.6em;border-radius:50%;background:var(--app)}
 .ui-stop i{width:1.9em;height:1.9em;border-radius:.35em;background:#24130A}
 .ui-cap{font-size:1em;color:#98989F}
-.bubble{position:absolute;padding:9px 19px;border:1.5px solid var(--ink);font-family:var(--display);font-weight:700;font-size:28px;line-height:1.2}
-.bubble.bolo{left:max(0px,calc(50% - 196px));top:2px;background:var(--paper-hi);color:var(--ink);border-radius:24px 24px 24px 6px;transform:rotate(-8deg)}
-.bubble.vaat{left:calc(50% + 52px);top:494px;background:var(--ink);color:var(--paper);border-radius:24px 24px 6px 24px;transform:rotate(5deg)}
+.bubble{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);font-family:var(--display);font-weight:700;font-size:22px;line-height:1.2}
+.bubble.bolo{background:var(--paper-hi);color:var(--ink);border-radius:18px 18px 18px 5px}
+.bubble.vaat{background:var(--ink);color:var(--paper);border-radius:18px 18px 5px 18px}
 .samples{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
 .sample{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule-strong);background:none;color:var(--ink);transition:background-color .12s ease-out,border-color .12s ease-out}
 .sample:hover{border-color:var(--ink)}
@@ -151,7 +166,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .point{display:flex;align-items:flex-start;gap:20px;padding:24px 0;border-top:1px solid var(--rule)}
 .point:first-child{border-top:none;padding-top:0}
 .point:last-child{padding-bottom:0}
-.tile{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--tile);color:var(--phone-deep)}
+.tile{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--tile);color:var(--sage-deep)}
 .tile .icon{width:26px;height:26px}
 .point div{display:flex;flex-direction:column;gap:4px}
 .point p{color:var(--graphite)}
@@ -162,7 +177,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card p{color:var(--graphite);max-width:46ch}
 .card a{text-underline-offset:3px}
 .callout{display:flex;align-items:flex-start;gap:14px;padding:18px 22px;border-radius:16px;background:var(--paper-hi);border:1px solid var(--rule)}
-.callout .icon{margin-top:2px;color:var(--phone-deep)}
+.callout .icon{margin-top:2px;color:var(--clay-deep)}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .links .note{margin-left:auto;color:var(--graphite)}
 
@@ -179,14 +194,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stage-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
 .stage .tag,.stage p{color:var(--graphite)}
 .stage p{grid-column:2}
-.stage-empty{border:2px dashed var(--phone)}
-.stage-empty .stage-n{background:none;border:2px dashed var(--phone);color:var(--ink)}
-/* The plan beside it: one numbered tile per step, darkest when done. */
+.stage-empty{border:2px dashed var(--clay-deep)}
+.stage-empty .stage-n{background:none;border:2px dashed var(--clay-deep);color:var(--ink)}
+/* The plan beside it: one numbered tile per step. Charcoal is done, clay is next. */
 .steps .point{padding:18px 0}
 .steps .point:first-child{padding-top:0}
 .steps .point:last-child{padding-bottom:0}
 .steps .tile{font-family:var(--display);font-weight:700;font-size:22px;line-height:1}
 .steps .is-done .tile{background:var(--ink);color:var(--paper)}
+.steps .is-next .tile{background:var(--clay);color:var(--ink)}
 .steps .is-later .tile{background:var(--strip);color:var(--graphite)}
 
 /* The fade into the dark band is drawn the way e-ink draws grey: with dots. */
@@ -208,7 +224,6 @@ footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
 .foot a{display:inline-flex;align-items:center;min-height:24px;text-underline-offset:3px}
 
 /* motion */
-@keyframes ring{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.15)}}
 @keyframes pop{0%,100%{scale:1}40%{scale:1.2}}
 @keyframes hop{0%,100%{opacity:.2}50%{opacity:1}}
 @keyframes refresh{0%{background:#111;color:#111}40%{background:var(--panel);color:var(--panel)}70%,100%{background:var(--panel);color:#111}}
@@ -219,7 +234,7 @@ footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
 .app-grid{grid-template-columns:1fr;gap:32px}
 }
 @media (max-width:900px){
-.hero-grid,.split{grid-template-columns:1fr}
+.hero-head,.split{grid-template-columns:1fr}
 .split{align-items:start}
 .early-actions{align-items:flex-start}
 }
@@ -228,7 +243,7 @@ footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
 .cards{grid-template-columns:1fr}
 .band,.early{padding:52px 0}
 .links .note{margin-left:0;width:100%}
-.hero-grid{padding-bottom:52px}
+.hero-foot{padding-bottom:48px}
 .relay-card{padding:32px 16px 20px}
 /* On a narrow screen the phone sits above the reader. */
 .relay{flex-direction:column;gap:18px}
@@ -241,7 +256,8 @@ footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.hop i,.ring,.fx-pop,.page.is-refreshing,.page.is-refreshing .on{animation:none}
+.hop i,.fx-pop,.page.is-refreshing,.page.is-refreshing .on{animation:none}
+.scene img,.scene canvas{transition:none}
 }
 </style>
 </head>
@@ -259,44 +275,34 @@ html{scroll-behavior:auto}
 </nav>
 </header>
 
-<div class="wrap hero-grid">
-<div class="hero-copy">
+<div class="wrap hero-head">
+<div class="hero-title">
 <span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"></path></svg><span class="label-sm">iPhone app, in testing</span></span>
 <h1 class="display-lg">Say it. Read it on paper.</h1>
 <p class="headline-md">No typing. No account. No cloud.</p>
+</div>
+<div class="hero-lede">
 <p class="body-lg quiet" style="max-width:60ch">bolovaat is an iPhone app that turns what you say into text on the phone, then puts the note on an e-ink reader across the room.</p>
 <div class="cta">
 <a class="pill pill-solid label-lg" href="#early-access">Get early access</a>
 <a class="pill pill-outline label-lg" href="#the-app">See how it works</a>
 </div>
-<p class="body-md quiet">bolo means speak. vaat means talk.</p>
+</div>
 </div>
 
-<div class="phone-col">
-<div class="phone-stage">
-<div class="ring r1" aria-hidden="true"></div>
-<div class="ring r2" aria-hidden="true"></div>
-<div class="ring r3" aria-hidden="true"></div>
-<div class="phone" role="img" aria-label="The bolovaat app while it listens: the note being said, and a stop button">
-<div class="ui" aria-hidden="true">
-<div class="ui-island"></div>
-<div class="ui-nav"><span class="ui-title">bolovaat</span><svg class="ui-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
-<div class="ui-status"><i></i><span>Reader connected, battery 80%</span></div>
-<div class="ui-note"><p><span class="js-note">Remind me to call Nani at half past seven.</span><span class="partial js-partial"></span></p></div>
-<div class="ui-mic"><span class="ui-stop"><i></i></span><span class="ui-cap">Listening. Tap to stop.</span></div>
+<div class="scene" id="scene">
+<img src="scene.webp" width="1760" height="640" alt="A voice drawn as beads on rods, wired through a small network of beads to an e-ink reader showing five lines of text." fetchpriority="high">
 </div>
-</div>
-<button type="button" class="bubble bolo" id="bub-bolo" data-fx="bolo" aria-label="Play the bolo sound">bolo.</button>
-<button type="button" class="bubble vaat" id="bub-vaat" data-fx="vaat" aria-label="Play the vaat sound">vaat.</button>
-</div>
-<div class="samples" role="group" aria-label="Example notes">
-<button type="button" class="sample label-sm" data-sample="0" aria-pressed="true">Reminder</button>
-<button type="button" class="sample label-sm" data-sample="1" aria-pressed="false">Shopping</button>
-<button type="button" class="sample label-sm" data-sample="2" aria-pressed="false">Work</button>
-</div>
-<p class="label-sm sample-note quiet">A drawing of the app's screen with example notes.</p>
-</div>
-</div>
+<ol class="scene-caps label-sm" aria-label="How a note travels">
+<li data-x="-6.05">Speak</li>
+<li data-x="0.25">Transcribe</li>
+<li data-x="6.6">Read on e-ink</li>
+</ol>
+
+<p class="wrap hero-foot body-md quiet">
+<span class="pair"><button type="button" class="bubble bolo" id="bub-bolo" data-fx="bolo" aria-label="Play the bolo sound">bolo.</button>means speak.</span>
+<span class="pair"><button type="button" class="bubble vaat" id="bub-vaat" data-fx="vaat" aria-label="Play the vaat sound">vaat.</button>means talk.</span>
+</p>
 </section>
 
 <main>
@@ -332,6 +338,12 @@ html{scroll-behavior:auto}
 </div>
 </div>
 </div>
+<div class="samples" role="group" aria-label="Example notes">
+<button type="button" class="sample label-sm" data-sample="0" aria-pressed="true">Reminder</button>
+<button type="button" class="sample label-sm" data-sample="1" aria-pressed="false">Shopping</button>
+<button type="button" class="sample label-sm" data-sample="2" aria-pressed="false">Work</button>
+</div>
+<p class="label-sm sample-note quiet">A drawing of the app's screen with example notes.</p>
 <figcaption class="flow"><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>Speak</span><span class="sep" aria-hidden="true">›</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M7 10h10M7 14h6"></path></svg>Transcribe</span><span class="sep" aria-hidden="true">›</span><span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect></svg>Read on e-ink</span></figcaption>
 </figure>
 
@@ -496,13 +508,38 @@ html{scroll-behavior:auto}
   }
 
   // The two speech bubbles each play a short sound. Nothing else on the page makes noise.
+  // They also ask the drawing (scene.js) to send a bead from the voice to the page.
   var fx = {
     bolo: function () { tone(196, 0, 0.16); tone(262, 0.17, 0.2); pop('bub-bolo'); },
     vaat: function () { tone(392, 0, 0.26); pop('bub-vaat'); }
   };
   document.querySelectorAll('[data-fx]').forEach(function (btn) {
-    btn.addEventListener('click', function () { fx[btn.getAttribute('data-fx')](); });
+    btn.addEventListener('click', function () {
+      fx[btn.getAttribute('data-fx')]();
+      window.dispatchEvent(new Event('bolovaat:say'));
+    });
   });
+
+  // The captions under the drawing sit below the voice, the network and the
+  // reader. The drawing always shows a frame 17.4 units wide and 2.75 times as
+  // wide as it is tall, centred on x = -0.14 (FRAME in scene.js), so a
+  // caption's place follows from the size of the box the drawing is in.
+  var sceneEl = document.getElementById('scene');
+  var caps = document.querySelectorAll('.scene-caps li');
+  function placeCaps() {
+    var w = sceneEl.clientWidth;
+    var h = sceneEl.clientHeight;
+    if (!w || !h) return;
+    var across = Math.max(17.4, (17.4 / 2.75) * (w / h));
+    caps.forEach(function (cap) {
+      var x = (0.5 + (parseFloat(cap.getAttribute('data-x')) + 0.14) / across) * w;
+      var half = cap.offsetWidth / 2;
+      cap.style.left = Math.max(half + 8, Math.min(w - half - 8, x)) + 'px';
+    });
+  }
+  placeCaps();
+  window.addEventListener('resize', placeCaps);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCaps);
 
   // The example notes play back the way the app behaves: words arrive one at a
   // time, the newest ones still grey, and the reader gets the note a few words
@@ -558,5 +595,6 @@ html{scroll-behavior:auto}
   setTimeout(function () { play(samples[0]); }, 700);
 })();
 </script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>

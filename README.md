@@ -107,12 +107,24 @@ Live at **https://bolovaat.com/**
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The home page. One self-contained file: its styles and script are inline. |
+| `index.html` | The home page. Its styles and its page script are inline. |
+| `scene.js` | The drawing at the top of the home page: a voice, a small network and an e-ink reader, drawn live with three.js. |
+| `scene.webp` | A still picture of that drawing. It shows first, and stays if the live drawing cannot run. |
+| `vendor/three/` | three.js r187, minified, with its MIT licence. The site loads it from here, not from a CDN. |
+| `og.png` | The picture shown when someone shares a link to the site. |
 | `privacy.html` | Privacy policy for the iPhone app and this site. |
 | `support.html` | Help and contact for the iPhone app. |
 | `pages.css` | Styles shared by the two text pages. |
 
 There is no build step.
+
+### The drawing and the colours
+
+The drawing at the top of the home page sets the site's colours: a pale blush page (`#F1E4DC`), charcoal ink, and beads in clay, sage and ivory. The colours are the variables at the top of `index.html` and `pages.css`. Orange (`--app`) is the iPhone app's own colour and only appears inside the phone's screen.
+
+`scene.js` builds the drawing from the lists at the top of the file: `VOICE` (the rods and beads on the left), `LAYERS` (the network) and `READER`. A bead runs along the wires from the voice to the reader, and the reader's page writes a line each time one arrives. With "reduce motion" turned on, the drawing stands still.
+
+`scene.webp` and `og.png` are pictures of the still drawing on the page colour. `scene.webp` is 1760 × 640 and shows exactly the `FRAME` set in `scene.js`. If the drawing or the page colour changes, take both pictures again.
 
 ### The iPhone app
 
@@ -127,7 +139,11 @@ If the app changes what it does with data, change `privacy.html` and its "Last u
 
 ### Preview locally
 
-Open `index.html` in a browser.
+Opening `index.html` straight from the folder shows the still picture, because browsers do not load JavaScript modules from a file. To see the live drawing, serve the folder and open http://localhost:8000/:
+
+```sh
+python3 -m http.server
+```
 
 ### Publish with GitHub Pages
 

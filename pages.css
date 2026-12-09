@@ -1,18 +1,20 @@
-/* Shared by the text pages (privacy.html, support.html). The home page keeps its own styles inline. */
+/* Shared by the text pages (privacy.html, support.html). The home page keeps its own styles inline.
+   The colours are the home page's: a pale blush page, charcoal ink, clay for the small accents. */
 :root{
---paper:#FBF8F3;--paper-hi:#FFFDFA;--ink:#161514;--graphite:#55514C;--rule:#E6E1D9;--on-dark:#D9D4CB;--phone:#F0801E;
+--paper:#F1E4DC;--paper-hi:#F8EFE9;--ink:#3A322E;--graphite:#6B5D54;--rule:#E3D2C7;--on-dark:#E3D5CB;--clay:#CE8C6D;--clay-deep:#A45F40;
 --display:"Afacad Flux",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,monospace;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:28px;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--phone);outline-offset:3px}
+:focus-visible{outline:3px solid var(--clay-deep);outline-offset:3px}
+footer :focus-visible{outline-color:var(--paper)}
 .wrap{max-width:1152px;margin:0 auto;padding:0 32px}
 
 .bar{border-bottom:1px solid var(--rule)}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:20px;padding-bottom:20px}
 .brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:-.2px}
-.brand i{width:12px;height:12px;border-radius:50%;background:var(--phone)}
+.brand i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#F6D9CB 0 9%,var(--clay) 46%,var(--clay-deep) 100%)}
 .nav-links{display:flex;flex-wrap:wrap;gap:4px 28px}
 .nav-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.1px}
 .nav-links a:hover,.nav-links a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
