@@ -1,4 +1,4 @@
-/* Shared by the text pages (privacy.html, support.html). The home page keeps its own styles inline.
+/* Shared by the text pages (model.html, privacy.html, support.html). The home page keeps its own styles inline.
    The colours are the home page's: a pale blush page, charcoal ink, clay for the small accents. */
 :root{
 --paper:#F1E4DC;--paper-hi:#F8EFE9;--ink:#3A322E;--graphite:#6B5D54;--rule:#E3D2C7;--on-dark:#E3D5CB;--clay:#CE8C6D;--clay-deep:#A45F40;
@@ -27,7 +27,7 @@ h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(40px,6vw,
 h2{margin:48px 0 0;padding-top:20px;border-top:2px solid var(--ink);font-family:var(--display);font-weight:700;font-size:30px;line-height:1.17;letter-spacing:-.4px}
 h3{margin:28px 0 0;font-weight:600;font-size:18px;line-height:26px}
 p{margin:12px 0 0;text-wrap:pretty}
-ul{margin:12px 0 0;padding-left:22px}
+ul,ol{margin:12px 0 0;padding-left:22px}
 li{margin-top:8px}
 li::marker{color:var(--graphite)}
 code{font-family:var(--mono);font-size:.92em}

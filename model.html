@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bolovaat-1, our own speech model</title>
+<meta name="description" content="bolovaat-1 is the speech model we are building for the bolovaat iPhone app: what it will do, the plan, and where it is today.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F1E4DC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bolovaat">
+<meta property="og:title" content="Privacy · bolovaat">
+<meta property="og:description" content="bolovaat does not collect your data. What you say is turned into text on your iPhone, and your notes stay on your own devices.">
+<meta property="og:url" content="https://bolovaat.com/privacy.html">
+<meta property="og:image" content="https://bolovaat.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400..800&amp;family=Instrument+Sans:wght@400..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+
+<header class="bar">
+<div class="wrap nav">
+<a class="brand" href="./"><i aria-hidden="true"></i><span>bolovaat</span></a>
+<nav class="nav-links" aria-label="Primary">
+<a href="./#the-app">The app</a>
+<a href="model.html" aria-current="page">The model</a>
+<a href="privacy.html">Privacy</a>
+<a href="support.html">Support</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap doc">
+<p class="eyebrow">The speech model</p>
+<h1>bolovaat-1, our own speech model.</h1>
+<p class="lede">Today the app turns speech into text with the recognition built into iOS. bolovaat-1 is the model we are building to take over that job. It starts from Whisper small.en, an open speech model from OpenAI, gets fine-tuned on our own recordings, and runs on the phone.</p>
+
+<h2>What it will do</h2>
+<p>A note goes through three steps on the phone. Today the recognition built into iOS does all three.</p>
+<ol>
+<li><strong>Hear speech.</strong> A small detector checks the sound every 32&nbsp;ms: speech, or not? This step is written.</li>
+<li><strong>Cut out what was said.</strong> It starts 300&nbsp;ms early so the first word is not clipped, and stops after half a second of quiet. This step is written.</li>
+<li><strong>Turn it into text.</strong> This is bolovaat-1, fine-tuned from Whisper small.en. It only reads the speech, never the silence. It is not trained yet.</li>
+</ol>
+
+<h2>The plan</h2>
+<ol>
+<li><strong>The measuring tools: done.</strong> Voice detection, word error rate scoring and a command line tool, with 54 tests.</li>
+<li><strong>The base model: done.</strong> Whisper small.en from OpenAI: English only, 244 million parameters, openly licensed.</li>
+<li><strong>Record a test set: next.</strong> Our own speech as short clips, each with a text file of exactly what was said.</li>
+<li><strong>Score the base as it is: later.</strong> Whisper small.en on that test set, before any tuning. Its word error rate is the starting number.</li>
+<li><strong>Fine-tune bolovaat-1: later.</strong> Word error rate before and after, on the same test set.</li>
+<li><strong>Shrink it, then make it live: later.</strong> Measure speed and memory on the device, then make text appear while you are still talking.</li>
+</ol>
+
+<h2>How a model is scored</h2>
+<p>By word error rate: of the words you said, how many came out wrong, missing or extra. Say 20 words and get 2 wrong, and the score is 10%. Every model gets the same recordings.</p>
+
+<h2>Where it is today</h2>
+<p>The scoring tools are written, and so are the first two steps above: hearing speech and cutting out what was said. The base model is chosen: Whisper small.en. No model has been scored and nothing is trained, so there are no numbers to show yet, and nothing to download.</p>
+<a class="mail" href="https://github.com/harshilshahxyz/bolovaat#the-speech-model">See the model code</a>
+<p class="fine">The trained model will live in <a href="https://github.com/harshilshahxyz/bolovaat/tree/main/models">the models folder</a>.</p>
+</main>
+
+<footer>
+<div class="wrap foot">
+<span>© 2026 bolovaat</span>
+<span class="foot-links"><a href="./">Home</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></span>
+</div>
+</footer>
+</body>
+</html>

@@ -1,7 +1,8 @@
 /*
   The drawing at the top of the home page, made with three.js: a voice on the
   left, a small network in the middle, and an e-ink reader on the right. A bead
-  runs along the wires from the voice to the page, and the page writes a line.
+  runs along the wires from the voice to the reader, and the next few words of
+  a note show up on its page.
 
   Positions are in scene units. The scene is about 17 units wide and 5 tall,
   with the voice's centre line at y = 0.
@@ -53,15 +54,23 @@ const LAYERS = [
 ];
 const OUT = { x: 4.66, y: 0.13, r: 0.14, tone: 'ivory' };
 
-// The reader, and the lines on its page as a share of the page's width.
-const READER = { x: 6.6, y: 0.15, z: 0.34, turn: -0.44, w: 2.2, h: 3.1 };
-const LINES = [0.68, 0.63, 0.74, 0.6, 0.32];
+// The reader is an Xteink X4 Pro on its side: 111 by 69 mm, with a 4.3 inch
+// page of 800 by 480 dots, a round home key beside the page and its keys on
+// the top edge.
+const READER = { x: 6.6, y: 0.15, z: 0.3, turn: -0.4, w: 3.1, h: 1.93 };
+// What gets said. A few words reach the page each time a bead arrives.
+const NOTES = [
+  'Remind me to call Nani at half past seven.',
+  'Pick up fresh coriander and two lemons on the way home.',
+  'Meeting moved to four thirty, send the deck before then.'
+];
+const WORDS_AT_A_TIME = 3;
 
 // One pass from voice to page, in seconds.
 const SPEAK = 1.15;   // the voice swells from left to right
 const FIRST_HOP = 1.0;
 const HOP = 0.42;     // one bead-to-bead step; there are six
-const WRITE = 0.5;    // the page draws a line
+const WRITE = 0.45;   // new words darken on the page
 const CYCLE = 4.6;
 
 const FOV = 12;       // a long lens, so the reader out at the edge is not skewed
@@ -193,46 +202,47 @@ function start(host) {
   // ---- the reader ----
   const reader = new THREE.Group();
   reader.position.set(READER.x, READER.y, READER.z);
-  reader.rotation.set(0.05, READER.turn, 0);
+  reader.rotation.set(0.04, READER.turn, 0);
   world.add(reader);
 
-  const shellGeo = new THREE.ExtrudeGeometry(roundedRect(READER.w, READER.h, 0.36), { depth: 0.34, bevelEnabled: true, bevelThickness: 0.09, bevelSize: 0.07, bevelSegments: 8, curveSegments: 20 });
+  // A thin black slab. It takes most of its light from the lamp, not the
+  // room, so the edge turned away from the window falls into shade.
+  const shellGeo = new THREE.ExtrudeGeometry(roundedRect(READER.w - 0.08, READER.h - 0.08, 0.14), { depth: 0.09, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 6, curveSegments: 16 });
   shellGeo.center();
-  // The shell takes most of its light from the lamp, not the room, so the side
-  // turned away from the window falls into shade.
-  const shell = new THREE.Mesh(shellGeo, new THREE.MeshPhysicalMaterial({ color: '#D8D0CA', roughness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 0.45 }));
-  reader.add(shell);
-  const face = 0.26 + 0.002; // the front of the shell: half its depth plus the bevel
+  reader.add(new THREE.Mesh(shellGeo, new THREE.MeshPhysicalMaterial({ color: '#2E2926', roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3, envMapIntensity: 0.7 })));
+  const face = 0.085 + 0.002; // the front of the slab: half its depth plus the bevel
 
-  const pageW = READER.w - 0.42;
-  const pageH = READER.h - 0.76;
-  const well = new THREE.Mesh(new THREE.ShapeGeometry(roundedRect(pageW + 0.05, pageH + 0.05, 0.09), 10), new THREE.MeshStandardMaterial({ color: '#B9AA9E', roughness: 0.8, envMapIntensity: 0.45 }));
-  well.position.set(0, 0.07, face);
-  reader.add(well);
-
+  // The page is 93.6 mm of the reader's 111, five wide to three tall, and sits
+  // to the left to leave room for the home key.
+  const pageW = READER.w * 0.843;
+  const pageH = pageW * 0.6;
   const paper = document.createElement('canvas');
-  paper.width = 300;
-  paper.height = Math.round(300 * pageH / pageW);
+  paper.width = 800;
+  paper.height = 480;
   const ink = paper.getContext('2d');
   const paperTex = new THREE.CanvasTexture(paper);
   paperTex.colorSpace = THREE.SRGBColorSpace;
-  paperTex.anisotropy = 4;
-  const pageGeo = new THREE.ShapeGeometry(roundedRect(pageW, pageH, 0.08), 10);
-  const at = pageGeo.attributes.position;
-  const uv = pageGeo.attributes.uv;
-  for (let i = 0; i < at.count; i += 1) uv.setXY(i, at.getX(i) / pageW + 0.5, at.getY(i) / pageH + 0.5);
-  const page = new THREE.Mesh(pageGeo, new THREE.MeshBasicMaterial({ map: paperTex, toneMapped: false }));
-  page.position.set(0, 0.07, face + 0.002);
+  paperTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const page = new THREE.Mesh(new THREE.PlaneGeometry(pageW, pageH), new THREE.MeshBasicMaterial({ map: paperTex, toneMapped: false }));
+  page.position.set(-0.093, 0, face + 0.002);
   reader.add(page);
 
-  const button = new THREE.Mesh(new THREE.CapsuleGeometry(0.034, 0.34, 6, 12), new THREE.MeshStandardMaterial({ color: '#C9AE93', roughness: 0.35, metalness: 0.5, envMapIntensity: 0.6 }));
-  button.position.set(READER.w / 2 + 0.07, 0.78, 0);
-  reader.add(button);
+  // The round home key beside the page, and the page and power keys on top.
+  const keys = new THREE.MeshStandardMaterial({ color: '#544B45', roughness: 0.5, envMapIntensity: 0.7 });
+  const home = new THREE.Mesh(new THREE.RingGeometry(0.064, 0.086, 40), keys);
+  home.position.set(READER.w / 2 - 0.168, 0, face + 0.001);
+  reader.add(home);
+  [[0.42, 0.26], [0.8, 0.26], [-1.05, 0.14]].forEach(([x, long]) => {
+    const key = new THREE.Mesh(new THREE.CapsuleGeometry(0.022, long, 4, 10), keys);
+    key.rotation.z = Math.PI / 2;
+    key.position.set(x, READER.h / 2 + 0.012, 0);
+    reader.add(key);
+  });
 
-  const readerShadow = new THREE.Mesh(shadowGeo, new THREE.MeshBasicMaterial({ map: softSlab(), color: '#86685A', transparent: true, opacity: 0.34, depthWrite: false, toneMapped: false }));
+  const readerShadow = new THREE.Mesh(shadowGeo, new THREE.MeshBasicMaterial({ map: softSlab(), color: '#86685A', transparent: true, opacity: 0.4, depthWrite: false, toneMapped: false }));
   readerShadow.renderOrder = -1;
-  readerShadow.position.set(READER.x + (READER.x - FRAME.x) * LEAN + 0.08, READER.y - 0.36, WALL);
-  readerShadow.scale.set(READER.w * 1.9, READER.h * 1.66, 1);
+  readerShadow.position.set(READER.x + (READER.x - FRAME.x) * LEAN + 0.06, READER.y - 0.24, WALL);
+  readerShadow.scale.set(READER.w * 1.95, READER.h * 2.2, 1);
   world.add(readerShadow);
 
   // The last wire runs from the small bead into the reader's left edge.
@@ -252,59 +262,100 @@ function start(host) {
   });
 
   // ---- the page ----
-  // shown: whole lines on the page. part: how much of the next one is drawn.
-  function drawPage(shown, part, flash) {
+  // The reader's Notes screen as the firmware draws it: the date and battery
+  // on top, the note, and the four tabs. The last `fresh` words of the note
+  // are drawn at `strength` (0 to 1) while they darken.
+  const sans = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+  const PAPER = '#E6E3DD';
+  const INK = '#1F1D1B';
+  function drawPage(text, fresh, strength, flash) {
     const w = paper.width;
-    const h = paper.height;
-    ink.fillStyle = flash === 'dark' ? '#3D3835' : flash === 'light' ? '#EEEAE6' : '#D8D0C9';
-    ink.fillRect(0, 0, w, h);
+    ink.globalAlpha = 1;
+    ink.fillStyle = flash === 'dark' ? '#2A2725' : PAPER;
+    ink.fillRect(0, 0, w, paper.height);
     if (!flash) {
-      ink.fillStyle = '#46403C';
-      const thick = h * 0.037;
-      LINES.forEach((len, i) => {
-        const share = i < shown ? 1 : i === shown ? part : 0;
-        if (share <= 0) return;
-        const x = w * 0.15;
-        const y = h * (0.25 + i * 0.112);
-        const run = Math.max(thick, w * len * share);
-        ink.beginPath();
-        ink.arc(x + thick / 2, y + thick / 2, thick / 2, Math.PI / 2, Math.PI * 1.5);
-        ink.arc(x + run - thick / 2, y + thick / 2, thick / 2, Math.PI * 1.5, Math.PI / 2);
-        ink.fill();
+      ink.fillStyle = INK;
+      ink.font = '500 22px ' + sans;
+      ink.textAlign = 'left';
+      ink.fillText('Mon, Dec 7', 28, 36);
+      ink.textAlign = 'right';
+      ink.fillText('4:15 PM     80%', w - 28, 36);
+      ink.fillRect(28, 50, w - 56, 2);
+
+      ink.fillRect(0, 410, w, 2);
+      ink.font = '500 26px ' + sans;
+      ink.textAlign = 'center';
+      ['Notes', 'Tasks', 'Timer', 'Menu'].forEach((tab, i) => {
+        const x = i * 200;
+        if (i === 0) {
+          roundedBox(ink, x + 8, 420, 184, 52, 10);
+          ink.fill();
+          ink.fillStyle = PAPER;
+        } else if (i > 1) {
+          ink.fillRect(x, 430, 2, 32);
+        }
+        ink.fillText(tab, x + 100, 455);
+        ink.fillStyle = INK;
       });
+
+      // the note, wrapped to the page, with the cursor after its last word
+      ink.font = '500 46px ' + sans;
+      ink.textAlign = 'left';
+      const words = text ? text.split(' ') : [];
+      const gap = ink.measureText(' ').width;
+      let x = 28;
+      let y = 112;
+      words.forEach((word, i) => {
+        const wide = ink.measureText(word).width;
+        if (x > 28 && x + wide > w - 28) {
+          x = 28;
+          y += 60;
+        }
+        ink.globalAlpha = i >= words.length - fresh ? strength : 1;
+        ink.fillText(word, x, y);
+        x += wide + gap;
+      });
+      ink.globalAlpha = 1;
+      ink.fillRect(words.length ? x - gap + 4 : 28, y - 40, 3, 50);
     }
     paperTex.needsUpdate = true;
   }
-  let lines = LINES.length; // the page starts full, like the still picture
-  let wipeAt = -9;          // when the page last cleared itself
-  let writeAt = -9;         // when the current line started
-  let pageBusy = false;
-  drawPage(lines, 0, null);
 
-  // An e-ink page clears to black, then to blank, before it draws again.
+  const count = (i) => NOTES[i].split(' ').length;
+  let note = 0;          // which note is on the page
+  let shown = count(0);  // how many of its words: the page starts full, like the still picture
+  let fresh = 0;         // how many of those came with the last bead
+  let wipeAt = -9;       // when the page last cleared itself
+  let writeAt = -9;      // when the newest words started to darken
+  let pageBusy = false;
+  const said = () => NOTES[note].split(' ').slice(0, shown).join(' ');
+  drawPage(said(), 0, 1, null);
+
+  // A bead has reached the reader: the next few words show up. A page with a
+  // whole note on it first clears to black, then to blank, as e-ink does.
   function arrive(t) {
-    if (lines >= LINES.length) {
-      lines = 0;
+    if (shown >= count(note)) {
+      note = (note + 1) % NOTES.length;
+      shown = 0;
       wipeAt = t;
-      writeAt = t + 0.42;
+      writeAt = t + 0.34;
     } else {
       writeAt = t;
     }
+    const left = count(note) - shown;
+    fresh = Math.min(WORDS_AT_A_TIME, left);
+    if (left - fresh === 1) fresh += 1; // never leave one word for a bead of its own
+    shown += fresh;
     pageBusy = true;
   }
   function tickPage(t) {
     if (!pageBusy) return;
     const wipe = t - wipeAt;
-    if (wipe < 0.18) { drawPage(0, 0, 'dark'); return; }
-    if (wipe < 0.42) { drawPage(0, 0, 'light'); return; }
-    const part = Math.min(1, (t - writeAt) / WRITE);
-    if (part >= 1) {
-      lines += 1;
-      pageBusy = false;
-      drawPage(lines, 0, null);
-    } else {
-      drawPage(lines, ease(Math.max(0, part)), null);
-    }
+    if (wipe < 0.16) { drawPage('', 0, 1, 'dark'); return; }
+    if (wipe < 0.34) { drawPage('', 0, 1, null); return; }
+    const part = Math.min(1, Math.max(0, (t - writeAt) / WRITE));
+    drawPage(said(), fresh, 0.12 + 0.88 * ease(part), null);
+    if (part >= 1) pageBusy = false;
   }
 
   // ---- the beads that travel ----
@@ -506,20 +557,30 @@ function softDisc() {
   return new THREE.CanvasTexture(c);
 }
 
-// The reader's shadow: a blurred slab, a little heavier at the bottom.
+// The reader's shadow: a blurred slab, a little heavier along the bottom.
 function softSlab() {
   const c = document.createElement('canvas');
-  c.width = 192;
-  c.height = 256;
+  c.width = c.height = 256;
   const g = c.getContext('2d');
   // Draw the slab off-canvas and keep only its blur.
   g.shadowColor = 'rgba(0,0,0,0.85)';
-  g.shadowBlur = 34;
-  g.shadowOffsetX = 400;
-  g.fillRect(48 - 400, 62, 96, 140);
-  g.shadowBlur = 20;
-  g.fillRect(52 - 400, 150, 88, 56);
+  g.shadowBlur = 30;
+  g.shadowOffsetX = 600;
+  g.fillRect(64 - 600, 76, 128, 104);
+  g.shadowBlur = 16;
+  g.fillRect(70 - 600, 150, 116, 30);
   return new THREE.CanvasTexture(c);
+}
+
+// A box with round corners, as a path on a 2D canvas.
+function roundedBox(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
 }
 
 // Joins tube shapes into one, so each colour of wire is a single draw.
