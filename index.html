@@ -238,8 +238,19 @@ footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
 .split{align-items:start}
 .early-actions{align-items:flex-start}
 }
+/* On a narrow screen the nav is two rows: the name with the early-access
+   button, then the four links. */
+@media (max-width:780px){
+.nav{position:relative;gap:0 24px;padding-top:16px;padding-bottom:8px}
+.nav-links{width:100%;flex-wrap:nowrap;gap:0 28px}
+.nav-links a.plain{white-space:nowrap}
+.nav-links .pill{position:absolute;top:16px;right:32px}
+}
 @media (max-width:600px){
 .wrap{padding-left:20px;padding-right:20px}
+.nav-links{justify-content:space-between;gap:0 8px}
+.nav-links a.plain{font-size:13px}
+.nav-links .pill{right:20px}
 .cards{grid-template-columns:1fr}
 .band,.early{padding:52px 0}
 .links .note{margin-left:0;width:100%}
@@ -253,6 +264,9 @@ footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
 .flow{gap:6px 10px;padding:10px 16px;font-size:13px}
 .flow .icon{display:none}
 .point{gap:16px}
+}
+@media (max-width:340px){
+.nav-links a.plain{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
