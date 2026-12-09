@@ -1,6 +1,6 @@
 # bolovaat
 
-bolovaat is an iPhone app: you talk, the words turn into text on the phone, and the note shows up on an e-ink reader. This repository holds two things:
+bolovaat is an iPhone app: you talk, the words turn into text on the phone, and the note shows up on an e-ink reader. It is free on the [App Store](https://apps.apple.com/us/app/bolovaat/id6844530296). This repository holds two things:
 
 - **[The speech model](#the-speech-model)** we are building for it, with the tools that measure it. This is the Python code in `src/`, `tests/` and `models/`.
 - **[The website](#the-website)**, live at https://bolovaat.com/. This is `index.html` and the other pages at the top of the folder.
@@ -159,4 +159,4 @@ The older `harshilshahxyz.github.io/bolovaat/` addresses redirect to the domain.
 
 ## Contact
 
-Early-access and support emails go to harshilshah.nc@gmail.com.
+Support emails go to harshilshah.nc@gmail.com.
