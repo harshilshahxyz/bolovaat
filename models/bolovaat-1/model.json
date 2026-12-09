@@ -1,0 +1,10 @@
+{
+  "base": null,
+  "base_licence": null,
+  "format": "transformers",
+  "hub": null,
+  "licence": null,
+  "trained_on": null,
+  "trained": null,
+  "notes": "Not trained yet. This folder is the place for the first fine-tuned model."
+}

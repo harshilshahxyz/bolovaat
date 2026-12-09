@@ -1,10 +1,109 @@
 # bolovaat
 
-The website for **bolovaat**, an iPhone app: you talk, the words turn into text on the phone, and the note shows up on an e-ink reader.
+bolovaat is an iPhone app: you talk, the words turn into text on the phone, and the note shows up on an e-ink reader. This repository holds two things:
+
+- **[The speech model](#the-speech-model)** we are building for it, with the tools that measure it. This is the Python code in `src/`, `tests/` and `models/`.
+- **[The website](#the-website)**, live at https://bolovaat.com/. This is `index.html` and the other pages at the top of the folder.
+
+The app's own code lives in [xteink-terminal/iphone-app](https://github.com/harshilshahxyz/xteink-terminal/tree/main/iphone-app).
+
+## The speech model
+
+Today the app turns speech into text with the recognition built into iOS. This is our own model for that step.
+
+Small speech-to-text that runs on the device, with voice activity detection in front of it so the model only works when someone is talking. Built in public.
+
+**Status: day one.** The plumbing and the measuring tools are here and tested. No model has been chosen or trained yet, and there are no accuracy numbers. The place for our own fine-tuned model is set up in `models/`, and it is empty.
+
+### How it fits together
+
+```
+audio, 16 kHz mono
+  -> detector      every 32 ms: how likely is this frame to be speech?
+  -> segmenter     joins frames into utterances, keeping 300 ms of lead-in
+                   so the first word is not clipped
+  -> model         speech-to-text, run only on the utterances
+  -> transcript    text with start and end times
+```
+
+Each stage only knows the shape of the next one. A detector is a function from one frame to a probability, and a model is a function from samples to text, so either can be replaced without touching the rest.
+
+### What is in the repo
+
+| File | What it does |
+|---|---|
+| `src/bolovaat/audio.py` | Reads and writes 16 kHz WAV files, cuts audio into frames |
+| `src/bolovaat/vad.py` | Two detectors (a loudness baseline and a Silero wrapper) and the segmenter |
+| `src/bolovaat/asr.py` | Wraps any Hugging Face speech-recognition model as a transcriber |
+| `src/bolovaat/models.py` | Finds and loads our own models by name |
+| `src/bolovaat/pipeline.py` | Audio in, timed text out |
+| `src/bolovaat/wer.py` | Word error rate, with substitution, deletion and insertion counts |
+| `src/bolovaat/evaluate.py` | Scores a model on a folder of recordings |
+| `src/bolovaat/cli.py` | The `bolovaat` command |
+| `models/` | Where our fine-tuned models live, one folder each. See [`models/README.md`](models/README.md) |
+| `tests/` | 54 tests covering everything above except the two model wrappers |
+
+### Set up
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest -q
+```
+
+Find the speech in a recording:
+
+```bash
+bolovaat segments recording.wav
+```
+
+Score a model. This needs the model libraries, which are a large download:
+
+```bash
+pip install -e ".[asr,vad]"
+bolovaat eval recordings/ --model openai/whisper-base.en --vad silero
+```
+
+`recordings/` holds pairs with the same name: `clip.wav` is the audio and `clip.txt` is what was said. Audio must be 16 kHz, mono, 16-bit WAV. To convert:
+
+```bash
+ffmpeg -i in.m4a -ac 1 -ar 16000 -c:a pcm_s16le out.wav
+```
+
+Recordings and model weights are ignored by git and stay on your machine.
+
+### Our own model
+
+Models we fine-tune live in `models/`, one folder each. The card (`model.json`) says what the model was tuned from and on what, and it is in git. The weights sit beside it and are not. [`models/README.md`](models/README.md) has the layout and the steps for putting a model in.
+
+```bash
+bolovaat models                                    # what we have, and where its weights are
+bolovaat eval recordings/ --model bolovaat-1       # our model's name works like any model id
+bolovaat compare recordings/ --model bolovaat-1    # against the model it was tuned from, same recordings
+```
+
+`bolovaat-1` is an empty place for now. `bolovaat models` lists it with no base and no weights, and the other two stop with a message saying what is missing.
+
+### Not done yet
+
+- The Silero and Hugging Face wrappers (`SileroVAD`, `load_transformers`) are written but have not been run. That includes loading a model from `models/`.
+- There is no live microphone capture. Everything works on files.
+- Scoring leaves numbers as written, so "twenty" and "20" count as different words.
+- No licence has been chosen.
+
+### Plan
+
+1. Record a first test set of our own speech and publish word error rates for small off-the-shelf models on it.
+2. Pick the target hardware and the base model.
+3. Fine-tune, put the result in `models/bolovaat-1/`, and publish before and after on the same test set with `bolovaat compare`.
+4. Shrink the model and measure speed and memory on the device.
+5. Make it streaming, so text appears while the person is still talking.
+
+## The website
 
 Live at **https://bolovaat.com/**
 
-## Pages
+### Pages
 
 | File | What it is |
 | --- | --- |
@@ -15,7 +114,7 @@ Live at **https://bolovaat.com/**
 
 There is no build step.
 
-## The iPhone app
+### The iPhone app
 
 The app's code lives in [xteink-terminal/iphone-app](https://github.com/harshilshahxyz/xteink-terminal/tree/main/iphone-app), next to the e-ink reader firmware it talks to.
 
@@ -26,17 +125,17 @@ The App Store asks for two public links, and these are the ones to give it:
 
 If the app changes what it does with data, change `privacy.html` and its "Last updated" date in the same commit.
 
-## Preview locally
+### Preview locally
 
 Open `index.html` in a browser.
 
-## Publish with GitHub Pages
+### Publish with GitHub Pages
 
 1. Make the repository public (or use a plan that allows Pages on private repositories).
 2. Go to Settings → Pages.
 3. Under "Build and deployment", choose "Deploy from a branch", then `main` and `/ (root)`.
 
-## The custom domain
+### The custom domain
 
 The site is served at `bolovaat.com`. The `CNAME` file in this folder tells GitHub Pages which domain to answer on, and the domain's DNS (at GoDaddy) points at GitHub Pages: four `A` records for the bare domain and a `CNAME` for `www`.
 
