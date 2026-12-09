@@ -166,18 +166,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .links .note{margin-left:auto;color:var(--graphite)}
 
-/* The speech model. The one step it is being built for is drawn as a slot:
-   what fills it today, and the empty place for ours. */
+/* The speech model. The path a note will take through it is drawn as three
+   stages on the phone. The dashed one is the model, which does not exist yet. */
 .chain{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
 .chain .hop{flex-direction:column;padding:2px 0}
 .chain .chip{padding:10px 18px 10px 14px;color:var(--ink)}
-.socket{display:flex;flex-direction:column;gap:10px;width:100%;max-width:420px;padding:16px;border-radius:24px;background:var(--strip);text-align:left}
+.socket{display:flex;flex-direction:column;gap:10px;width:100%;max-width:440px;padding:16px;border-radius:24px;background:var(--strip);text-align:left}
 .socket-name{padding:0 4px;color:var(--graphite)}
-.plate{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-radius:16px}
-.plate-now{background:var(--ink);color:var(--paper)}
-.plate-now .label-sm,.plate-now .body-md{color:var(--on-dark)}
-.plate-next{background:var(--paper-hi);border:2px dashed var(--phone)}
-.plate-next .label-sm,.plate-next .body-md{color:var(--graphite)}
+.stages{display:flex;flex-direction:column;gap:10px}
+.stage{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;padding:14px 16px;border-radius:16px;background:var(--paper-hi);border:1px solid var(--rule)}
+.stage-n{grid-row:1/span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--display);font-weight:700;font-size:16px;line-height:1}
+.stage-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px}
+.stage .tag,.stage p{color:var(--graphite)}
+.stage p{grid-column:2}
+.stage-empty{border:2px dashed var(--phone)}
+.stage-empty .stage-n{background:none;border:2px dashed var(--phone);color:var(--ink)}
+/* The plan beside it: one numbered tile per step, darkest when done. */
+.steps .point{padding:18px 0}
+.steps .point:first-child{padding-top:0}
+.steps .point:last-child{padding-bottom:0}
+.steps .tile{font-family:var(--display);font-weight:700;font-size:22px;line-height:1}
+.steps .is-done .tile{background:var(--ink);color:var(--paper)}
+.steps .is-later .tile{background:var(--strip);color:var(--graphite)}
 
 /* The fade into the dark band is drawn the way e-ink draws grey: with dots. */
 .dither i{display:block;height:12px}
@@ -374,9 +384,9 @@ html{scroll-behavior:auto}
 <div class="split">
 <div class="head">
 <span class="label-sm quiet">The speech model</span>
-<h2 class="display-md">Our own speech model, built in the open.</h2>
+<h2 class="display-md">bolovaat-1, our own speech model.</h2>
 </div>
-<p class="body-lg quiet">Today the app turns speech into text with the recognition built into iOS. We are building our own model for that one step, and doing it in public.</p>
+<p class="body-lg quiet">Today the app turns speech into text with the recognition built into iOS. bolovaat-1 is the model we are building to take over that job: a small existing speech model, fine-tuned on our own recordings, running on the phone.</p>
 </div>
 
 <div class="app-grid">
@@ -385,26 +395,38 @@ html{scroll-behavior:auto}
 <span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"></path><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg><span class="label-lg">Speak</span></span>
 <div class="hop" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="socket">
-<span class="label-sm socket-name">Speech to text, on the phone</span>
-<div class="plate plate-now"><span class="label-sm">Today</span><span class="title-lg">Built into iOS</span><span class="body-md">What the app uses now.</span></div>
-<div class="plate plate-next"><span class="label-sm">Next</span><span class="title-lg">bolovaat-1</span><span class="body-md">Our own fine-tuned model. Not trained yet.</span></div>
+<span class="label-sm socket-name">On the phone, with bolovaat-1</span>
+<ol class="stages">
+<li class="stage"><span class="stage-n" aria-hidden="true">1</span><div class="stage-head"><h3 class="title-lg">Hear speech</h3><span class="label-sm tag">Written</span></div><p class="body-md">A small detector checks the sound every 32&nbsp;ms: speech, or not?</p></li>
+<li class="stage"><span class="stage-n" aria-hidden="true">2</span><div class="stage-head"><h3 class="title-lg">Cut out what was said</h3><span class="label-sm tag">Written</span></div><p class="body-md">It starts 300&nbsp;ms early so the first word is not clipped, and stops after half a second of quiet.</p></li>
+<li class="stage stage-empty"><span class="stage-n" aria-hidden="true">3</span><div class="stage-head"><h3 class="title-lg">Turn it into text</h3><span class="label-sm tag">Not trained yet</span></div><p class="body-md">This is bolovaat-1. It only ever reads the speech, never the silence.</p></li>
+</ol>
 </div>
 <div class="hop" aria-hidden="true"><i></i><i></i><i></i></div>
 <span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"></rect></svg><span class="label-lg">Read on e-ink</span></span>
 </div>
-<figcaption class="label-sm sample-note quiet">A drawing of the plan. bolovaat-1 does not exist yet.</figcaption>
+<figcaption class="label-sm sample-note quiet">A drawing of the plan. Today the recognition built into iOS does all three steps.</figcaption>
 </figure>
 
-<ul class="points">
-<li class="point"><span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"></path></svg></span><div><h3 class="title-lg">Measured, not guessed</h3><p class="body-md">Every model is scored on the same recordings, by how many words it gets wrong. We will publish the numbers before and after fine-tuning.</p></div></li>
-<li class="point"><span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></span><div><h3 class="title-lg">Still on the phone</h3><p class="body-md">The goal stays the same: speech becomes text on the device, and nothing is sent to us.</p></div></li>
-<li class="point"><span class="tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"></path></svg></span><div><h3 class="title-lg">Built in the open</h3><p class="body-md">The code, the tests and the plan are on GitHub, along with the empty place the model will live.</p></div></li>
-</ul>
+<ol class="points steps">
+<li class="point is-done"><span class="tile" aria-hidden="true">1</span><div><span class="label-sm quiet">Done</span><h3 class="title-lg">The measuring tools</h3><p class="body-md">Voice detection, word error rate scoring and a command line tool, with 54 tests.</p></div></li>
+<li class="point is-next"><span class="tile" aria-hidden="true">2</span><div><span class="label-sm quiet">Next</span><h3 class="title-lg">Record a test set</h3><p class="body-md">Our own speech as short clips, each with a text file of exactly what was said.</p></div></li>
+<li class="point is-later"><span class="tile" aria-hidden="true">3</span><div><span class="label-sm quiet">Later</span><h3 class="title-lg">Score what already exists</h3><p class="body-md">Small off-the-shelf models on that test set, with their word error rates published.</p></div></li>
+<li class="point is-later"><span class="tile" aria-hidden="true">4</span><div><span class="label-sm quiet">Later</span><h3 class="title-lg">Pick the base model</h3><p class="body-md">The existing model we fine-tune from, and the hardware it has to fit.</p></div></li>
+<li class="point is-later"><span class="tile" aria-hidden="true">5</span><div><span class="label-sm quiet">Later</span><h3 class="title-lg">Fine-tune bolovaat-1</h3><p class="body-md">Word error rate before and after, on the same test set.</p></div></li>
+<li class="point is-later"><span class="tile" aria-hidden="true">6</span><div><span class="label-sm quiet">Later</span><h3 class="title-lg">Shrink it, then make it live</h3><p class="body-md">Measure speed and memory on the device, then make text appear while you are still talking.</p></div></li>
+</ol>
 </div>
 
-<div class="callout">
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
-<p class="body-md"><strong>Where it is:</strong> day one. The tools that score a model are written and tested. No base model has been chosen and nothing has been trained, so there are no numbers yet.</p>
+<div class="cards">
+<article class="card">
+<h3 class="headline-md">How a model is scored</h3>
+<p class="body-md">By word error rate: of the words you said, how many came out wrong, missing or extra. Say 20 words and get 2 wrong, and the score is 10%. Every model gets the same recordings.</p>
+</article>
+<article class="card">
+<h3 class="headline-md">Where it is today</h3>
+<p class="body-md">The scoring tools are written, and so are the first two stages in the drawing: hearing speech and cutting out what was said. No model has been scored, no base model is chosen and nothing is trained, so there are no numbers to show yet.</p>
+</article>
 </div>
 
 <div class="links">
