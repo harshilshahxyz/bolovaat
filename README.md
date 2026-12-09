@@ -13,7 +13,7 @@ Today the app turns speech into text with the recognition built into iOS. This i
 
 Small speech-to-text that runs on the device, with voice activity detection in front of it so the model only works when someone is talking. Built in public.
 
-**Status: day one.** The plumbing and the measuring tools are here and tested. No model has been chosen or trained yet, and there are no accuracy numbers. The place for our own fine-tuned model is set up in `models/`, and it is empty.
+**Status: day one.** The plumbing and the measuring tools are here and tested. The base model is chosen: Whisper small.en (`openai/whisper-small.en`). Nothing has been trained yet, and there are no accuracy numbers. The place for the fine-tuned model is set up in `models/`.
 
 ### How it fits together
 
@@ -82,7 +82,7 @@ bolovaat eval recordings/ --model bolovaat-1       # our model's name works like
 bolovaat compare recordings/ --model bolovaat-1    # against the model it was tuned from, same recordings
 ```
 
-`bolovaat-1` is an empty place for now. `bolovaat models` lists it with no base and no weights, and the other two stop with a message saying what is missing.
+`bolovaat-1` has a base model, Whisper small.en, and no weights yet. `bolovaat models` lists it that way, and the other two stop with a message saying the weights are missing.
 
 ### Not done yet
 
@@ -94,7 +94,7 @@ bolovaat compare recordings/ --model bolovaat-1    # against the model it was tu
 ### Plan
 
 1. Record a first test set of our own speech and publish word error rates for small off-the-shelf models on it.
-2. Pick the target hardware and the base model.
+2. Pick the target hardware. The base model is chosen: Whisper small.en (`openai/whisper-small.en`), English only, 244M parameters.
 3. Fine-tune, put the result in `models/bolovaat-1/`, and publish before and after on the same test set with `bolovaat compare`.
 4. Shrink the model and measure speed and memory on the device.
 5. Make it streaming, so text appears while the person is still talking.

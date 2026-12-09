@@ -386,7 +386,7 @@ html{scroll-behavior:auto}
 <span class="label-sm quiet">The speech model</span>
 <h2 class="display-md">bolovaat-1, our own speech model.</h2>
 </div>
-<p class="body-lg quiet">Today the app turns speech into text with the recognition built into iOS. bolovaat-1 is the model we are building to take over that job: a small existing speech model, fine-tuned on our own recordings, running on the phone.</p>
+<p class="body-lg quiet">Today the app turns speech into text with the recognition built into iOS. bolovaat-1 is the model we are building to take over that job. It starts from Whisper small.en, an open speech model from OpenAI, gets fine-tuned on our own recordings, and runs on the phone.</p>
 </div>
 
 <div class="app-grid">
@@ -399,7 +399,7 @@ html{scroll-behavior:auto}
 <ol class="stages">
 <li class="stage"><span class="stage-n" aria-hidden="true">1</span><div class="stage-head"><h3 class="title-lg">Hear speech</h3><span class="label-sm tag">Written</span></div><p class="body-md">A small detector checks the sound every 32&nbsp;ms: speech, or not?</p></li>
 <li class="stage"><span class="stage-n" aria-hidden="true">2</span><div class="stage-head"><h3 class="title-lg">Cut out what was said</h3><span class="label-sm tag">Written</span></div><p class="body-md">It starts 300&nbsp;ms early so the first word is not clipped, and stops after half a second of quiet.</p></li>
-<li class="stage stage-empty"><span class="stage-n" aria-hidden="true">3</span><div class="stage-head"><h3 class="title-lg">Turn it into text</h3><span class="label-sm tag">Not trained yet</span></div><p class="body-md">This is bolovaat-1. It only ever reads the speech, never the silence.</p></li>
+<li class="stage stage-empty"><span class="stage-n" aria-hidden="true">3</span><div class="stage-head"><h3 class="title-lg">Turn it into text</h3><span class="label-sm tag">Not trained yet</span></div><p class="body-md">This is bolovaat-1, fine-tuned from Whisper small.en. It only reads the speech, never the silence.</p></li>
 </ol>
 </div>
 <div class="hop" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -410,9 +410,9 @@ html{scroll-behavior:auto}
 
 <ol class="points steps">
 <li class="point is-done"><span class="tile" aria-hidden="true">1</span><div><span class="label-sm quiet">Done</span><h3 class="title-lg">The measuring tools</h3><p class="body-md">Voice detection, word error rate scoring and a command line tool, with 54 tests.</p></div></li>
-<li class="point is-next"><span class="tile" aria-hidden="true">2</span><div><span class="label-sm quiet">Next</span><h3 class="title-lg">Record a test set</h3><p class="body-md">Our own speech as short clips, each with a text file of exactly what was said.</p></div></li>
-<li class="point is-later"><span class="tile" aria-hidden="true">3</span><div><span class="label-sm quiet">Later</span><h3 class="title-lg">Score what already exists</h3><p class="body-md">Small off-the-shelf models on that test set, with their word error rates published.</p></div></li>
-<li class="point is-later"><span class="tile" aria-hidden="true">4</span><div><span class="label-sm quiet">Later</span><h3 class="title-lg">Pick the base model</h3><p class="body-md">The existing model we fine-tune from, and the hardware it has to fit.</p></div></li>
+<li class="point is-done"><span class="tile" aria-hidden="true">2</span><div><span class="label-sm quiet">Done</span><h3 class="title-lg">The base model</h3><p class="body-md">Whisper small.en from OpenAI: English only, 244 million parameters, openly licensed.</p></div></li>
+<li class="point is-next"><span class="tile" aria-hidden="true">3</span><div><span class="label-sm quiet">Next</span><h3 class="title-lg">Record a test set</h3><p class="body-md">Our own speech as short clips, each with a text file of exactly what was said.</p></div></li>
+<li class="point is-later"><span class="tile" aria-hidden="true">4</span><div><span class="label-sm quiet">Later</span><h3 class="title-lg">Score the base as it is</h3><p class="body-md">Whisper small.en on that test set, before any tuning. Its word error rate is the starting number.</p></div></li>
 <li class="point is-later"><span class="tile" aria-hidden="true">5</span><div><span class="label-sm quiet">Later</span><h3 class="title-lg">Fine-tune bolovaat-1</h3><p class="body-md">Word error rate before and after, on the same test set.</p></div></li>
 <li class="point is-later"><span class="tile" aria-hidden="true">6</span><div><span class="label-sm quiet">Later</span><h3 class="title-lg">Shrink it, then make it live</h3><p class="body-md">Measure speed and memory on the device, then make text appear while you are still talking.</p></div></li>
 </ol>
@@ -425,7 +425,7 @@ html{scroll-behavior:auto}
 </article>
 <article class="card">
 <h3 class="headline-md">Where it is today</h3>
-<p class="body-md">The scoring tools are written, and so are the first two stages in the drawing: hearing speech and cutting out what was said. No model has been scored, no base model is chosen and nothing is trained, so there are no numbers to show yet.</p>
+<p class="body-md">The scoring tools are written, and so are the first two stages in the drawing: hearing speech and cutting out what was said. The base model is chosen: Whisper small.en. No model has been scored and nothing is trained, so there are no numbers to show yet.</p>
 </article>
 </div>
 

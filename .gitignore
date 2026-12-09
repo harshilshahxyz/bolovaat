@@ -10,6 +10,9 @@ dist/
 .DS_Store
 Icon?
 
+# Files the Claude desktop app saves into this folder
+Claude outputs/
+
 # Audio and model files stay out of git
 recordings/
 data/

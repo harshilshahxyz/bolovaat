@@ -1,10 +1,10 @@
 {
-  "base": null,
-  "base_licence": null,
+  "base": "openai/whisper-small.en",
+  "base_licence": "Apache 2.0 on the Hugging Face Hub, where it is downloaded from. MIT in OpenAI's own Whisper repository.",
   "format": "transformers",
   "hub": null,
   "licence": null,
   "trained_on": null,
   "trained": null,
-  "notes": "Not trained yet. This folder is the place for the first fine-tuned model."
+  "notes": "Not trained yet. Base model chosen on 2026-12-09: Whisper small.en, English only, 244M parameters."
 }

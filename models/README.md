@@ -10,7 +10,7 @@ models/
     weights/      not in git   the model files themselves
 ```
 
-**Status: `bolovaat-1` is an empty place.** It has a card and nothing else. No base model has been chosen and nothing has been trained.
+**Status: `bolovaat-1` has a base model and no weights.** Its card names Whisper small.en (`openai/whisper-small.en`) as the model it will be fine-tuned from. Nothing has been trained.
 
 ## Why it is split this way
 
@@ -74,7 +74,6 @@ A model can name one of ours as its `base`. `bolovaat compare` then scores the t
 
 ## Not decided yet
 
-- **The base model.** This is step 2 of the plan in the main README. `base` stays empty until then.
 - **Where other people download the weights.** The `hub` field assumes the Hugging Face Hub.
 - **The licence.**
 - **The form that runs on the device.** The shrunk or converted model from step 4 will be its own `format` with its own reader in `src/bolovaat/models.py`, once the hardware is chosen.
