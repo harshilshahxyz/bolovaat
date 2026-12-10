@@ -210,12 +210,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 .point p{color:var(--graphite)}
 
 /* what you need */
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.card{display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid var(--ink)}
-.card p{color:var(--graphite);max-width:46ch}
+/* Two cards, each with the device drawn on a stage at the top and its specs
+   underneath. The phone and the reader are the same drawings as in How it
+   works, at another size. */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{display:flex;flex-direction:column;border-radius:28px;background:var(--paper-hi);border:1px solid var(--rule);overflow:hidden}
+.stage{position:relative;height:340px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 105%,var(--strip) 0 45%,transparent 46%),var(--paper)}
+.stage .phone{position:relative;z-index:1;font-size:6.6px;margin-top:40px;transform:rotate(-4deg)}
+.stage .phone .ui-note p{font-size:1.5em}
+.stage .reader{position:relative;z-index:1;font-size:12px;margin-top:70px;transform:rotate(-2deg)}
+.stage .tag{position:absolute;top:18px;left:20px;z-index:2}
+.tasks{flex:1;min-height:0;padding:.35em .65em;font-size:1.15em;line-height:1.45}
+.tasks li{display:flex;align-items:center;gap:.5em}
+.tasks i{flex:none;width:.8em;height:.8em;border:1.5px solid currentColor;border-radius:.15em}
+.tasks .done{color:#777}
+.tasks .done span{text-decoration:line-through}
+.tasks .done i{background:currentColor;box-shadow:inset 0 0 0 .15em var(--panel)}
+.card-body{display:flex;flex-direction:column;gap:10px;padding:24px 28px 28px}
+.card-body > p{color:var(--graphite);max-width:46ch}
 .card a{text-underline-offset:3px}
-.callout{display:flex;align-items:flex-start;gap:14px;padding:18px 22px;border-radius:16px;background:var(--paper-hi);border:1px solid var(--rule)}
-.callout .icon{margin-top:2px;color:var(--clay-deep)}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:0;margin-top:8px;border-top:1px solid var(--rule)}
+.specs dt,.specs dd{margin:0;padding:10px 0;border-bottom:1px solid var(--rule)}
+.specs dt{padding-right:20px !important;font:400 12px/20px var(--mono);color:var(--graphite);letter-spacing:.2px}
+.specs dd{font-size:14px;line-height:20px}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .links .note{margin-left:auto;color:var(--graphite)}
 
@@ -279,6 +296,10 @@ footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
 .nav-links a.plain{font-size:13px}
 .nav-links .pill{right:20px}
 .cards{grid-template-columns:1fr}
+.stage{height:300px}
+.stage .reader{font-size:10.5px;margin-top:60px}
+.stage .phone{margin-top:90px}
+.card-body{padding:20px 20px 24px}
 .band,.early{padding:52px 0}
 .links .note{margin-left:0;width:100%}
 .hero-foot{padding-bottom:48px}
@@ -419,18 +440,58 @@ html{scroll-behavior:auto}
 
 <div class="cards">
 <article class="card">
+<div class="stage">
+<span class="chip tag"><span class="label-sm">Required</span></span>
+<div class="phone" role="img" aria-label="The bolovaat app on an iPhone, with a reader connected and a note">
+<div class="ui" aria-hidden="true">
+<div class="ui-island"></div>
+<div class="ui-head"><div><span class="ui-title"><i class="bead"></i>bolovaat</span><span class="ui-sub">Your voice, on your reader.</span></div></div>
+<div class="ui-status"><i class="bead sage"></i><div><b>Reader connected</b><span>x4pro.local, battery 80%</span></div></div>
+<div class="ui-note"><p>Meeting moved to four thirty, send the deck before then.</p></div>
+<div class="ui-mic"><span class="ui-round"></span><span class="ui-stop"><i></i></span><span class="ui-round"></span></div>
+<span class="ui-cap">Tap to talk.</span>
+<div class="ui-tabs"><span class="on">Notes</span><span>Tasks</span></div>
+</div>
+</div>
+</div>
+<div class="card-body">
 <h3 class="headline-md">An iPhone</h3>
-<p class="body-md">iOS 26 or later. Dictation uses the speech recognition built into iOS and runs on the phone.</p>
+<p class="body-md">The app is the whole thing: dictate a note, fix it by hand, keep it. Speech becomes text on the phone itself.</p>
+<dl class="specs">
+<dt>iOS</dt><dd>26 or later</dd>
+<dt>Speech</dt><dd>Apple SpeechAnalyzer, on the device</dd>
+<dt>Account</dt><dd>None</dd>
+<dt>Price</dt><dd>Free on the App Store</dd>
+</dl>
+</div>
 </article>
 <article class="card">
-<h3 class="headline-md">An e-ink reader, if you want one</h3>
-<p class="body-md">An Xteink X4 Pro running the open <a href="https://harshilshahxyz.github.io/xteink-terminal/">X4 Pro Terminal</a> firmware, on the same Wi-Fi as your iPhone.</p>
-</article>
+<div class="stage">
+<span class="chip tag"><span class="label-sm">Optional</span></span>
+<div class="reader" role="img" aria-label="The e-ink reader showing its Tasks screen">
+<div class="page" aria-hidden="true">
+<div class="page-bar"><span>Thu, Dec 10</span><span>2:00 PM &nbsp; 80%</span></div>
+<ul class="tasks">
+<li class="done"><i></i><span>Call Nani at 7:30</span></li>
+<li class="done"><i></i><span>Coriander and two lemons</span></li>
+<li><i></i><span>Send the deck</span></li>
+<li><i></i><span>Book the train</span></li>
+</ul>
+<div class="page-tabs"><span>Notes</span><span class="on">Tasks</span><span>Timer</span><span>Menu</span></div>
 </div>
-
-<div class="callout">
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.5"></path></svg>
-<p class="body-md"><strong>Where it is:</strong> version 1.0 is on the App Store, and it is free.</p>
+</div>
+</div>
+<div class="card-body">
+<h3 class="headline-md">An e-ink reader</h3>
+<p class="body-md">Add one and every note, and the task list, shows up on paper-like glass across the room. Ticks sync both ways.</p>
+<dl class="specs">
+<dt>Reader</dt><dd>Xteink X4 Pro</dd>
+<dt>Screen</dt><dd>4.3 in e-ink, 800 &times; 480</dd>
+<dt>Firmware</dt><dd>The open <a href="https://harshilshahxyz.github.io/xteink-terminal/">X4 Pro Terminal</a></dd>
+<dt>Link</dt><dd>Same Wi-Fi as your iPhone</dd>
+</dl>
+</div>
+</article>
 </div>
 
 <div class="links">
