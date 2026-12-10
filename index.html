@@ -136,12 +136,25 @@ img{display:block;max-width:100%;height:auto}
 .steps li{display:flex;flex-direction:column;gap:8px;padding-top:22px;border-top:2px solid var(--rule-strong);transition:border-color .25s ease-out}
 .steps li.is-on{border-top-color:var(--clay-deep)}
 .steps .h3{font-size:24px}
+/* What does each step: its number, then the parts by name, in their own case. */
+.step-tag{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.step-tag b{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:999px;background:var(--ink);color:var(--paper);font:500 11.5px/1 var(--mono);letter-spacing:.4px}
+.steps li.is-on .step-tag b{background:var(--clay-deep)}
+.step-tag code{padding:3px 10px;border-radius:999px;border:1px solid var(--rule-strong);background:var(--paper-hi);font:400 12.5px/1.4 var(--mono);color:var(--ink)}
+.step-tag .soon{border-style:dashed;border-color:var(--clay);background:none;color:var(--clay-deep);text-decoration:none}
+.step-tag a{text-decoration:none}
+.step-tag a:hover .soon{background:var(--paper-hi)}
+.step-tag .soon i{font-style:normal;color:var(--graphite)}
 
 /* features */
 .feature-wide{display:flex;flex-wrap:wrap;border-radius:28px;background:var(--paper-hi);border:1px solid var(--rule);overflow:hidden}
-.feature-wide .copy{flex:1 1 300px;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.actions li{padding:6px 12px;border-radius:999px;border:1px solid var(--rule-strong);background:var(--card);font:400 12px/1.4 var(--mono);color:var(--graphite)}
+.feature-wide .copy{flex:1 1 400px;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+/* The three things you can do to a task, drawn like the app's own controls. */
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.actions li{display:inline-flex;align-items:center;gap:9px;padding:6px 14px 6px 7px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 rgba(107,69,51,.06),0 6px 16px -8px rgba(107,69,51,.28);font-weight:600;font-size:13.5px;color:var(--ink)}
+.actions .ico{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--strip);color:var(--clay-deep)}
+.actions .ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.actions .ico.done{background:var(--clay-deep);color:var(--card)}
 .feature-wide .h3{font-size:30px;line-height:1.1}
 .feature-wide .stage{flex:1 1 420px;position:relative;min-height:420px;background:var(--strip)}
 .feature-wide .reader{position:absolute;left:6%;bottom:34px;width:64%;padding:2.4% 7% 2.4% 2.4%;border-radius:16px}
@@ -299,9 +312,9 @@ html{scroll-behavior:auto}
 </div>
 
 <ol class="wrap steps" aria-label="How a note travels">
-<li><span class="kicker">01 · AVAudioEngine</span><h3 class="h3">Speak</h3><p class="quiet small">Tap once and talk. A clip-on mic plugged into the phone is picked up on its own.</p></li>
-<li><span class="kicker">02 · Apple SpeechAnalyzer</span><h3 class="h3">Transcribe on the phone</h3><p class="quiet small">The phrase being worked out shows in grey and turns solid when it settles. Audio is never saved or sent.</p></li>
-<li><span class="kicker">03 · POST /text → x4pro.local</span><h3 class="h3">Read it on e-ink</h3><p class="quiet small">Every few words, or when a phrase ends, the note goes to the reader over your Wi-Fi. Fast enough to follow, slow enough not to flicker.</p></li>
+<li><span class="step-tag"><b>01</b><code>AVAudioEngine</code></span><h3 class="h3">Speak</h3><p class="quiet small">Tap once and talk. A clip-on mic plugged into the phone is picked up on its own.</p></li>
+<li><span class="step-tag"><b>02</b><code>Apple SpeechAnalyzer</code><a href="model.html" aria-label="bolovaat-1, our own speech model, coming soon"><code class="soon">bolovaat-1 <i>· soon</i></code></a></span><h3 class="h3">Transcribe on the phone</h3><p class="quiet small">The phrase being worked out shows in grey and turns solid when it settles. Audio is never saved or sent.</p></li>
+<li><span class="step-tag"><b>03</b><code>POST /text</code><code>x4pro.local</code></span><h3 class="h3">Read it on e-ink</h3><p class="quiet small">Every few words, or when a phrase ends, the note goes to the reader over your Wi-Fi. Fast enough to follow, slow enough not to flicker.</p></li>
 </ol>
 </section>
 
@@ -318,9 +331,9 @@ html{scroll-behavior:auto}
 <h3 class="h3">A to-do list that ticks both ways.</h3>
 <p class="quiet small" style="max-width:32em">Add tasks on the phone and tick them off on the reader, or the other way round. Without a reader the list stays on the phone.</p>
 <ul class="actions" aria-label="What you can do with tasks">
-<li>Tap to tick</li>
-<li>Swipe to delete</li>
-<li>Clear finished</li>
+<li><span class="ico done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5 10 16.5l8-9"></path></svg></span>Tap to tick</li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H6M10 7l-5 5 5 5"></path></svg></span>Swipe to delete</li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6.5 7l1 12h9l1-12"></path></svg></span>Clear finished</li>
 </ul>
 </div>
 <div class="stage">
