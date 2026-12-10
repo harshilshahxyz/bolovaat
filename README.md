@@ -109,6 +109,7 @@ Live at **https://bolovaat.com/**
 | --- | --- |
 | `index.html` | The home page. Its styles and its page script are inline. |
 | `scene.js` | The drawing at the top of the home page: a voice, a small network and an e-ink reader, drawn live with three.js. |
+| `images/` | Real screenshots shown on the home page: the app's Notes, Tasks and reader screens (`app-*.jpg`, from the App Store set) and the reader's own screens (`reader-*.png`, 800 × 480). |
 | `scene.webp` | A still picture of that drawing. It shows first, and stays if the live drawing cannot run. |
 | `vendor/three/` | three.js r187, minified, with its MIT licence. The site loads it from here, not from a CDN. |
 | `og.png` | The picture shown when someone shares a link to the site. |
@@ -125,7 +126,7 @@ The drawing at the top of the home page sets the site's colours: a pale blush pa
 
 `scene.js` builds the drawing from the lists at the top of the file: `VOICE` (the rods and beads on the left), `LAYERS` (the network) and `READER`. The reader is drawn as an Xteink X4 Pro showing the firmware's Notes screen. A bead runs along the wires from the voice to the reader, and the next few words of a note (`NOTES`) show up on its page each time one arrives. With "reduce motion" turned on, the drawing stands still.
 
-The labels over the drawing (the axes on the voice, the request above the reader, the size of the page) are plain HTML in `index.html`, in the `.notes` box. Each one is placed in the drawing's own units with `--x` and `--y`, so if a part of the drawing moves in `scene.js`, move its label to match. They show when the drawing is at least 900px wide. `scene.js` tells the page where the note is as it travels (the `bolovaat:stage` event), which lights the caption under that part and fills in the request.
+The drawing sits in the How it works section. The labels over it (the axes on the voice, the request above the reader, the size of the page) are plain HTML in `index.html`, in the `.notes` box. Each one is placed in the drawing's own units with `--x` and `--y`, so if a part of the drawing moves in `scene.js`, move its label to match. They show when the drawing is at least 900px wide. `scene.js` tells the page where the note is as it travels (the `bolovaat:stage` event), which lights the step under the drawing and fills in the request.
 
 What the labels and captions say comes from the app's code: the microphone is read with `AVAudioEngine`, speech becomes text with Apple's `SpeechAnalyzer`, and the note goes to the reader as `POST /text` in plain text. If the app changes how it does one of these, change the label.
 
