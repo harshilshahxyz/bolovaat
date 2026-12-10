@@ -110,6 +110,7 @@ Live at **https://bolovaat.com/**
 | `index.html` | The home page. Its styles and its page script are inline. |
 | `scene.js` | The drawing at the top of the home page: a voice, a small network and an e-ink reader, drawn live with three.js. |
 | `images/` | Real screenshots shown on the home page: the app's Notes, Tasks and reader screens (`app-*.jpg`, from the App Store set) and the reader's own screens (`reader-*.png`, 800 × 480). |
+| `tools/reader-screens.cpp` | Renders the `reader-*.png` screens from the real reader firmware, with the same note, tasks, date, time and battery as the app screenshots. |
 | `scene.webp` | A still picture of that drawing. It shows first, and stays if the live drawing cannot run. |
 | `vendor/three/` | three.js r187, minified, with its MIT licence. The site loads it from here, not from a CDN. |
 | `og.png` | The picture shown when someone shares a link to the site. |
@@ -129,6 +130,12 @@ The drawing at the top of the home page sets the site's colours: a pale blush pa
 The drawing sits in the How it works section. The labels over it (the axes on the voice, the request above the reader, the size of the page) are plain HTML in `index.html`, in the `.notes` box. Each one is placed in the drawing's own units with `--x` and `--y`, so if a part of the drawing moves in `scene.js`, move its label to match. They show when the drawing is at least 900px wide. `scene.js` tells the page where the note is as it travels (the `bolovaat:stage` event), which lights the step under the drawing and fills in the request.
 
 What the labels and captions say comes from the app's code: the microphone is read with `AVAudioEngine`, speech becomes text with Apple's `SpeechAnalyzer`, and the note goes to the reader as `POST /text` in plain text. If the app changes how it does one of these, change the label.
+
+### The screenshots
+
+Every picture of the app and the reader shows the same afternoon: Mon, Dec 7, about 3:26 PM, the reader at 98%, the morning note and the four tasks from the App Store screenshots. If one picture changes, change its partner so they still agree.
+
+The reader screens come from the real firmware. To render them again, copy `tools/reader-screens.cpp` into `native-firmware/x4pro-terminal/test/host/` in the [xteink-terminal](https://github.com/harshilshahxyz/xteink-terminal) repo, build it the way `docs/media/make-stills.sh` builds `stills.cpp`, and convert `out/site/*.pgm` to PNG. It sets the clock through the firmware's `/time` route, which calls `settimeofday`: run it as a normal user (where that call fails harmlessly) or in a throwaway container, not as root on your own machine.
 
 `scene.webp` and `og.png` are pictures of the still drawing on the page colour. `scene.webp` is 1760 × 640 and shows exactly the `FRAME` set in `scene.js`. If the drawing or the page colour changes, take both pictures again.
 
