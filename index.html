@@ -139,7 +139,9 @@ img{display:block;max-width:100%;height:auto}
 
 /* features */
 .feature-wide{display:flex;flex-wrap:wrap;border-radius:28px;background:var(--paper-hi);border:1px solid var(--rule);overflow:hidden}
-.feature-wide .copy{flex:1 1 300px;padding:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.feature-wide .copy{flex:1 1 300px;padding:40px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.actions li{padding:6px 12px;border-radius:999px;border:1px solid var(--rule-strong);background:var(--card);font:400 12px/1.4 var(--mono);color:var(--graphite)}
 .feature-wide .h3{font-size:30px;line-height:1.1}
 .feature-wide .stage{flex:1 1 420px;position:relative;min-height:420px;background:var(--strip)}
 .feature-wide .reader{position:absolute;left:6%;bottom:34px;width:64%;padding:2.4% 7% 2.4% 2.4%;border-radius:16px}
@@ -315,6 +317,11 @@ html{scroll-behavior:auto}
 <span class="kicker">Tasks</span>
 <h3 class="h3">A to-do list that ticks both ways.</h3>
 <p class="quiet small" style="max-width:32em">Add tasks on the phone and tick them off on the reader, or the other way round. Without a reader the list stays on the phone.</p>
+<ul class="actions" aria-label="What you can do with tasks">
+<li>Tap to tick</li>
+<li>Swipe to delete</li>
+<li>Clear finished</li>
+</ul>
 </div>
 <div class="stage">
 <div class="reader"><img src="images/reader-tasks.png" width="800" height="480" alt="The reader's Tasks screen with the same four tasks, two ticked" loading="lazy"></div>
