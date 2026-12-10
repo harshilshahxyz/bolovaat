@@ -331,21 +331,28 @@ function start(host) {
   const said = () => NOTES[note].split(' ').slice(0, shown).join(' ');
   drawPage(said(), 0, 1, null);
 
+  // What the page will hold once the next bead lands: which note, how many of
+  // its words, and how many of those are new. A full page starts the next note.
+  function coming() {
+    const full = shown >= count(note);
+    const n = full ? (note + 1) % NOTES.length : note;
+    const have = full ? 0 : shown;
+    const left = count(n) - have;
+    let more = Math.min(WORDS_AT_A_TIME, left);
+    if (left - more === 1) more += 1; // never leave one word for a bead of its own
+    return { note: n, shown: have + more, fresh: more, wipe: full };
+  }
+  const upTo = (c) => NOTES[c.note].split(' ').slice(0, c.shown).join(' ');
+
   // A bead has reached the reader: the next few words show up. A page with a
   // whole note on it first clears to black, then to blank, as e-ink does.
   function arrive(t) {
-    if (shown >= count(note)) {
-      note = (note + 1) % NOTES.length;
-      shown = 0;
-      wipeAt = t;
-      writeAt = t + 0.34;
-    } else {
-      writeAt = t;
-    }
-    const left = count(note) - shown;
-    fresh = Math.min(WORDS_AT_A_TIME, left);
-    if (left - fresh === 1) fresh += 1; // never leave one word for a bead of its own
-    shown += fresh;
+    const c = coming();
+    if (c.wipe) wipeAt = t;
+    writeAt = c.wipe ? t + 0.34 : t;
+    note = c.note;
+    shown = c.shown;
+    fresh = c.fresh;
     pageBusy = true;
   }
   function tickPage(t) {
@@ -388,6 +395,9 @@ function start(host) {
     if (hop === 4) out.hit = t;
     else if (hop === 5) arrive(t);
     else routes.forEach((route) => { layers[hop][route[hop]].hit = t; });
+    if (hop === 0) tell('transcribe');
+    if (hop === 4) tell('send', upTo(coming()));
+    if (hop === 5) tell('read', said());
   }
 
   // ---- one frame ----
@@ -404,7 +414,7 @@ function start(host) {
     if (k !== pass) {
       pass = k;
       done = -1;
-      if (k >= 0) { plan(k + asked * 31); voiceEnd.hit = -9; }
+      if (k >= 0) { plan(k + asked * 31); voiceEnd.hit = -9; tell('speak'); }
     }
 
     // the voice: a slow breath all the time, and a swell that crosses it as a pass begins
@@ -511,6 +521,14 @@ function start(host) {
 }
 
 /* ---- helpers ---- */
+
+// Tells the page where the note is, so the labels in index.html can follow it:
+// 'speak' as a pass begins, 'transcribe' when it reaches the network, 'send'
+// as it leaves for the reader (with the note so far, which is what the app
+// sends) and 'read' once the reader has it.
+function tell(stage, text) {
+  window.dispatchEvent(new CustomEvent('bolovaat:stage', { detail: { stage, text: text || '' } }));
+}
 
 // The room the beads reflect: a dim room in front, a pale wall behind, a
 // two-pane window up and to the left, a little light from the right and a

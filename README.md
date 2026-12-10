@@ -125,6 +125,10 @@ The drawing at the top of the home page sets the site's colours: a pale blush pa
 
 `scene.js` builds the drawing from the lists at the top of the file: `VOICE` (the rods and beads on the left), `LAYERS` (the network) and `READER`. The reader is drawn as an Xteink X4 Pro showing the firmware's Notes screen. A bead runs along the wires from the voice to the reader, and the next few words of a note (`NOTES`) show up on its page each time one arrives. With "reduce motion" turned on, the drawing stands still.
 
+The labels over the drawing (the axes on the voice, the request above the reader, the size of the page) are plain HTML in `index.html`, in the `.notes` box. Each one is placed in the drawing's own units with `--x` and `--y`, so if a part of the drawing moves in `scene.js`, move its label to match. They show when the drawing is at least 900px wide. `scene.js` tells the page where the note is as it travels (the `bolovaat:stage` event), which lights the caption under that part and fills in the request.
+
+What the labels and captions say comes from the app's code: the microphone is read with `AVAudioEngine`, speech becomes text with Apple's `SpeechAnalyzer`, and the note goes to the reader as `POST /text` in plain text. If the app changes how it does one of these, change the label.
+
 `scene.webp` and `og.png` are pictures of the still drawing on the page colour. `scene.webp` is 1760 × 640 and shows exactly the `FRAME` set in `scene.js`. If the drawing or the page colour changes, take both pictures again.
 
 ### The iPhone app

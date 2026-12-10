@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bolovaat: say it, read it on paper</title>
+<title>bolovaat: speak a note, read it on e-ink</title>
 <meta name="description" content="bolovaat is an iPhone app that turns what you say into text on the phone and shows the note on an e-ink reader. No account, no cloud. Free on the App Store.">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
@@ -12,8 +12,8 @@
 <meta name="apple-itunes-app" content="app-id=6844530296">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bolovaat">
-<meta property="og:title" content="bolovaat: say it, read it on paper">
-<meta property="og:description" content="Say it. Read it on paper. An iPhone app that turns what you say into text on the phone and shows the note on an e-ink reader. Free on the App Store.">
+<meta property="og:title" content="bolovaat: speak a note, read it on e-ink">
+<meta property="og:description" content="Speak a note. Read it on e-ink. An iPhone app that turns what you say into text on the phone and shows the note on an e-ink reader. Free on the App Store.">
 <meta property="og:url" content="https://bolovaat.com/">
 <meta property="og:image" content="https://bolovaat.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -34,6 +34,7 @@
 --clay:#CE8C6D;--clay-deep:#A45F40;--sage:#A89E81;--sage-deep:#5C573F;
 --display:"Afacad Flux",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;
 --ios:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -80,9 +81,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px}
 .nav-links a.plain{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .nav-links a.plain:hover{text-decoration:underline;text-underline-offset:4px}
-.hero-head{display:grid;grid-template-columns:7fr 5fr;gap:24px 32px;align-items:end;padding-top:24px;padding-bottom:12px}
-.hero-title{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.hero-lede{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+/* One centred column: the headline, the short line, what the app is, the buttons. */
+.hero-head{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:20px;padding-bottom:24px}
+.hero-head .headline-md{margin-top:10px}
+.hero-lede{max-width:60ch;margin-top:14px}
+.hero-head .cta{justify-content:center;margin-top:24px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid var(--rule-strong);background:var(--paper-hi);color:var(--graphite)}
 .chip .icon{color:var(--clay-deep)}
 .cta{display:flex;flex-wrap:wrap;gap:16px}
@@ -90,18 +93,43 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* The drawing: a voice, a small network and an e-ink reader. scene.webp is a
    still picture of it. scene.js draws the live one with three.js on a canvas
    over the top, then the picture fades out. Both show the same 2.75:1 frame. */
-.scene{position:relative;width:100%;height:clamp(190px,36.4vw,min(54vh,600px))}
+.scene{position:relative;width:100%;height:clamp(190px,36.4vw,min(50vh,600px))}
 .scene img,.scene canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .6s ease-out}
 .scene img{object-fit:contain}
 .scene canvas{opacity:0;pointer-events:none}
 .scene.is-live canvas{opacity:1}
 .scene.is-live img{opacity:0}
-/* One caption under each part. The script slides them into place. */
-.scene-caps{position:relative;height:64px;margin-top:6px;color:var(--graphite)}
-.scene-caps li{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
-/* Under the network: the words never leave the phone. */
-.scene-caps .local{position:absolute;top:28px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--ink)}
+/* The labels on the drawing, like the ones on a figure: axes on the voice, the
+   request that carries the note, the size of the page. They sit in a box the
+   same shape as the drawing's frame (FRAME in scene.js), so a place in the
+   drawing is a place in the box. A label gets its place from --x and --y, in
+   the drawing's own units; the lines use the same units with y turned over. */
+.scene{container-type:size}
+.notes{display:none;position:absolute;left:50%;top:50%;z-index:1;width:min(100cqw,275cqh);height:min(100cqh,36.3636cqw);transform:translate(-50%,-50%);pointer-events:none;color:var(--graphite);font-family:var(--mono);font-size:11px;line-height:15px}
+@supports (width:1cqw){.notes{display:block}}
+.notes svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1;opacity:.55}
+.notes path{vector-effect:non-scaling-stroke}
+.notes circle{fill:currentColor;stroke:none}
+.notes span{position:absolute;left:calc((var(--x) + 8.84)*100%/17.4);top:calc((3.3236 - var(--y))*100%/6.3273);white-space:nowrap}
+.notes .mid{transform:translateX(-50%)}
+.notes .end{transform:translateX(-100%)}
+.notes b{font-weight:400;color:var(--ink);transition:color .2s ease-out}
+.notes .is-on b{color:var(--clay-deep)}
+/* When the drawing is under 900px wide the labels crowd it: they go, and the
+   captions stay. The drawing is 2.75 times as wide as it is tall. */
+@container (max-width:900px) or (max-height:327px){.notes{display:none}}
+
+/* One caption under each part: its number and name, then what does the work.
+   The script slides them into place, and lights each one as the note passes. */
+.scene-caps{position:relative;height:84px;margin-top:6px;color:var(--graphite)}
+.scene-caps li{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;gap:2px;transform:translateX(-50%);white-space:nowrap}
+.cap-t{display:inline-flex;align-items:baseline;gap:8px;color:var(--ink)}
+.cap-t i{font:400 11px/1 var(--mono);color:var(--graphite);transition:color .2s ease-out}
+.cap-s{font:400 11.5px/16px var(--mono)}
+.scene-caps li.is-on .cap-t i{color:var(--clay-deep)}
 .scene-caps li:nth-child(1){left:16%}.scene-caps li:nth-child(2){left:52.2%}.scene-caps li:nth-child(3){left:88.7%}
+/* Under the network: the words never leave the phone. */
+.scene-caps .local{margin-top:6px;color:var(--ink)}
 .hero-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;padding-top:20px;padding-bottom:64px}
 .pair{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
 
@@ -202,6 +230,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .early-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px}
 .early-copy{display:flex;flex-direction:column;gap:8px;max-width:60ch}
 .early-copy p{color:var(--on-dark)}
+.early-copy .chip{align-self:flex-start;margin-bottom:8px;border-color:rgba(227,213,203,.32);background:rgba(248,239,233,.07);color:var(--on-dark)}
+.early-copy .chip .icon{color:var(--clay)}
 .early-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .early-actions .mail-link{display:inline-flex;align-items:center;min-height:44px;color:var(--on-dark);text-underline-offset:3px}
 footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
@@ -220,7 +250,7 @@ footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
 .app-grid{grid-template-columns:1fr;gap:32px}
 }
 @media (max-width:900px){
-.hero-head,.split{grid-template-columns:1fr}
+.split{grid-template-columns:1fr}
 .split{align-items:start}
 .early-actions{align-items:flex-start}
 }
@@ -231,6 +261,17 @@ footer{background:var(--ink);color:var(--on-dark);padding:0 0 36px}
 .nav-links{width:100%;flex-wrap:nowrap;gap:0 28px}
 .nav-links a.plain{white-space:nowrap}
 .nav-links .pill{position:absolute;top:16px;right:32px}
+}
+/* On a narrow screen the captions are a list under the drawing: the name of
+   each part on the left, what does the work on the right. */
+@media (max-width:700px){
+.scene-caps{height:auto;margin:10px 20px 0;border-bottom:1px solid var(--rule)}
+.scene-caps li{position:static;transform:none;display:grid;grid-template-columns:118px 1fr;align-items:baseline;gap:6px 8px;padding:10px 0;border-top:1px solid var(--rule);white-space:normal}
+.scene-caps .local{grid-column:2;justify-self:start;margin-top:0;white-space:nowrap}
+}
+@media (max-width:360px){
+.scene-caps li{grid-template-columns:1fr}
+.scene-caps .local{grid-column:1}
 }
 @media (max-width:600px){
 .wrap{padding-left:20px;padding-right:20px}
@@ -275,27 +316,35 @@ html{scroll-behavior:auto}
 </header>
 
 <div class="wrap hero-head">
-<div class="hero-title">
-<span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"></path></svg><span class="label-sm">iPhone app, free on the App Store</span></span>
-<h1 class="display-lg">Say it. Read it on paper.</h1>
+<h1 class="display-lg">Speak a note. Read it on e-ink.</h1>
 <p class="headline-md">No typing. No account. No cloud.</p>
-</div>
-<div class="hero-lede">
-<p class="body-lg quiet" style="max-width:60ch">bolovaat is an iPhone app that turns what you say into text on the phone, then puts the note on an e-ink reader across the room.</p>
+<p class="body-lg quiet hero-lede">bolovaat is a free iPhone app that turns what you say into text on the phone, then puts the note on an e-ink reader across the room.</p>
 <div class="cta">
 <a class="pill pill-solid label-lg" href="https://apps.apple.com/us/app/bolovaat/id6844530296">Download on the App Store</a>
 <a class="pill pill-outline label-lg" href="#the-app">See how it works</a>
 </div>
 </div>
-</div>
 
 <div class="scene" id="scene">
 <img src="scene.webp" width="1760" height="640" alt="A voice drawn as beads on rods, wired through a small network of beads to an e-ink reader showing the note that was said." fetchpriority="high">
+<div class="notes" aria-hidden="true">
+<svg viewBox="-8.84 -3.3236 17.4 6.3273" preserveAspectRatio="none">
+<path d="M-8.5 -2.15V1.9H-3.55M-8.56 -2.05l.06 -.1 .06 .1M-3.65 1.84l.1 .06 -.1 .06M-8.05 1.9v.08M-7.6 1.9v.08M-7.15 1.9v.08M-6.7 1.9v.08M-6.25 1.9v.08M-5.8 1.9v.08M-5.35 1.9v.08M-4.9 1.9v.08M-4.45 1.9v.08M-4 1.9v.08"></path>
+<path d="M-3.55 -.84V-.24M4.95 -.26V-1.98H5.2M5.2 1.2v.14M8.02 1.2v.14M5.2 1.27H8.02M-2.45 -2.82v-.1H2.95v.1"></path>
+<circle cx="-3.55" cy="-.115" r=".045"></circle><circle cx="4.95" cy="-.135" r=".045"></circle>
+</svg>
+<span style="--x:-8.38;--y:2.3">amplitude</span>
+<span class="end" style="--x:-3.55;--y:-2.04">time</span>
+<span class="end" style="--x:-3.45;--y:1.1">audio buffers</span>
+<span class="mid" style="--x:.25;--y:3.24">on-device model &middot; partial &rarr; final text</span>
+<span id="req" style="--x:5.3;--y:2.17"><b>POST /text</b> &middot; text/plain<br><span id="req-body" style="position:static">&ldquo;&hellip;at half past seven.&rdquo;</span></span>
+<span class="mid" style="--x:6.61;--y:-1.38">800 &times; 480 px, 1-bit &middot; 4.3 in</span>
 </div>
-<ol class="scene-caps label-sm" aria-label="How a note travels">
-<li data-x="-6.05">Speak</li>
-<li data-x="0.25">Transcribe<span class="chip local"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span class="label-sm">Processed locally on iPhone</span></span></li>
-<li data-x="6.6">Read on e-ink</li>
+</div>
+<ol class="scene-caps" aria-label="How a note travels">
+<li data-x="-6.05"><span class="cap-t label-lg"><i>01</i>Speak</span><span class="cap-s">AVAudioEngine &rarr; PCM audio</span></li>
+<li data-x="0.25"><span class="cap-t label-lg"><i>02</i>Transcribe</span><span class="cap-s">Apple SpeechAnalyzer</span><span class="chip local"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span class="label-sm">Processed locally on iPhone</span></span></li>
+<li data-x="6.6"><span class="cap-t label-lg"><i>03</i>Read on e-ink</span><span class="cap-s">Wi-Fi &rarr; x4pro.local</span></li>
 </ol>
 
 <p class="wrap hero-foot body-md quiet">
@@ -398,8 +447,9 @@ html{scroll-behavior:auto}
 <section class="early" id="get-the-app">
 <div class="wrap early-row">
 <div class="early-copy">
+<span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"></path></svg><span class="label-sm">iPhone app, free on the App Store</span></span>
 <h2 class="display-md">Get bolovaat.</h2>
-<p class="body-lg">It is free on the App Store, for iPhone on iOS 26 or later. There is no account to make.</p>
+<p class="body-lg">For iPhone on iOS 26 or later. There is no account to make.</p>
 </div>
 <div class="early-actions">
 <a class="pill pill-paper label-lg" href="https://apps.apple.com/us/app/bolovaat/id6844530296"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"></path></svg>Download on the App Store</a>
@@ -471,7 +521,13 @@ html{scroll-behavior:auto}
   // caption's place follows from the size of the box the drawing is in.
   var sceneEl = document.getElementById('scene');
   var caps = document.querySelectorAll('.scene-caps li');
+  var stacked = window.matchMedia('(max-width: 700px)');
   function placeCaps() {
+    // On a narrow screen the captions are a list, and the styles place them.
+    if (stacked.matches) {
+      caps.forEach(function (cap) { cap.style.left = ''; });
+      return;
+    }
     var w = sceneEl.clientWidth;
     var h = sceneEl.clientHeight;
     if (!w || !h) return;
@@ -485,6 +541,32 @@ html{scroll-behavior:auto}
   placeCaps();
   window.addEventListener('resize', placeCaps);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeCaps);
+
+  // The drawing says where the note is as it travels (scene.js sends
+  // 'bolovaat:stage'). The caption under that part lights up, and the request
+  // drawn above the reader shows the end of the note it is about to carry.
+  // The app sends the whole note each time, so that is what the drawing sends.
+  var capFor = { speak: 0, transcribe: 1, send: 1, read: 2 };
+  var req = document.getElementById('req');
+  var reqBody = document.getElementById('req-body');
+  var rest;
+  function tail(text, max) {
+    if (text.length <= max) return text;
+    var from = text.length - max;
+    if (text.charAt(from - 1) !== ' ') from = text.indexOf(' ', from) + 1; // start on a whole word
+    return '\u2026' + text.slice(from);
+  }
+  function light(n) {
+    caps.forEach(function (cap, i) { cap.classList.toggle('is-on', i === n); });
+  }
+  window.addEventListener('bolovaat:stage', function (e) {
+    var stage = e.detail.stage;
+    clearTimeout(rest);
+    light(capFor[stage]);
+    req.classList.toggle('is-on', stage === 'send');
+    if (stage === 'send') reqBody.textContent = '\u201C' + tail(e.detail.text, 22) + '\u201D';
+    if (stage === 'read') rest = setTimeout(function () { light(-1); }, 1400);
+  });
 
   // The example notes play back the way the app behaves: words arrive one at a
   // time, the newest ones still grey, and the reader gets the note a few words
