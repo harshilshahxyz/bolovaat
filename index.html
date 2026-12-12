@@ -264,7 +264,7 @@ html{scroll-behavior:auto}
 <main>
 <section class="wrap hero" id="top">
 <div class="hero-copy">
-<a class="badge" href="https://apps.apple.com/us/app/bolovaat/id6844530296"><i aria-hidden="true"></i>Version 1.1 · free on the App Store</a>
+<a class="badge" href="https://apps.apple.com/us/app/bolovaat/id6844530296"><i aria-hidden="true"></i>Version 1.2 · free on the App Store</a>
 <h1 class="h1">Speak a note. Read it on e&#8209;ink.</h1>
 <p class="lede">Tap the mic and talk. bolovaat turns your words into text on the iPhone, then sends the note to an e-ink reader on your desk, a few words at a time, as you speak.</p>
 <div class="cta">
@@ -312,7 +312,7 @@ html{scroll-behavior:auto}
 </div>
 
 <ol class="wrap steps" aria-label="How a note travels">
-<li><span class="step-tag"><b>01</b><code>AVAudioEngine</code></span><h3 class="h3">Speak</h3><p class="quiet small">Tap once and talk. A clip-on mic plugged into the phone is picked up on its own.</p></li>
+<li><span class="step-tag"><b>01</b><code>AVAudioEngine</code></span><h3 class="h3">Speak</h3><p class="quiet small">Tap once and talk. The mic button moves with your voice, so you can see it hears you. A clip-on mic plugged into the phone is picked up on its own.</p></li>
 <li><span class="step-tag"><b>02</b><code>Apple SpeechAnalyzer</code><a href="model.html" aria-label="bolovaat-1, our own speech model, coming soon"><code class="soon">bolovaat-1 <i>· soon</i></code></a></span><h3 class="h3">Transcribe on the phone</h3><p class="quiet small">The phrase being worked out shows in grey and turns solid when it settles. Audio is never saved or sent.</p></li>
 <li><span class="step-tag"><b>03</b><code>POST /text</code><code>x4pro.local</code></span><h3 class="h3">Read it on e-ink</h3><p class="quiet small">Every few words, or when a phrase ends, the note goes to the reader over your Wi-Fi. Fast enough to follow, slow enough not to flicker.</p></li>
 </ol>
@@ -332,8 +332,9 @@ html{scroll-behavior:auto}
 <p class="quiet small" style="max-width:32em">Add tasks on the phone and tick them off on the reader, or the other way round. Without a reader the list stays on the phone.</p>
 <ul class="actions" aria-label="What you can do with tasks">
 <li><span class="ico done" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5 10 16.5l8-9"></path></svg></span>Tap to tick</li>
-<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H6M10 7l-5 5 5 5"></path></svg></span>Swipe to delete</li>
-<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6.5 7l1 12h9l1-12"></path></svg></span>Clear finished</li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M14 7l5 5-5 5"></path></svg></span>Swipe right to edit</li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H6M10 7l-5 5 5 5"></path></svg></span>Swipe left to delete</li>
+<li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6.5 7l1 12h9l1-12"></path></svg></span>Clear completed</li>
 </ul>
 </div>
 <div class="stage">
@@ -434,7 +435,7 @@ html{scroll-behavior:auto}
 <p class="quiet small" style="margin-top:6px">Something else? <a href="support.html">Ask on the support page.</a></p>
 </div>
 <dl>
-<div><dt>Do I need the e-ink reader?</dt><dd>No. On its own the app is a place to dictate, edit and keep notes and tasks.</dd></div>
+<div><dt>Do I need the e-ink reader?</dt><dd>No. On its own the app is a place to dictate, edit and keep notes and tasks. A word count sits under the note, and Copy or Share takes it anywhere else.</dd></div>
 <div><dt>Where do I get an X4 Pro?</dt><dd>It is made by Xteink. Then put the free X4 Pro Terminal firmware on it from the <a href="https://harshilshahxyz.github.io/xteink-terminal/">installer page</a>.</dd></div>
 <div><dt>Does it need the internet?</dt><dd>Only once: iOS downloads the speech model the first time you dictate. After that it works on your Wi-Fi alone.</dd></div>
 <div><dt>Which languages?</dt><dd>It listens in your iPhone's language and region, where Apple's on-device model supports it.</dd></div>
