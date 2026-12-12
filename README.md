@@ -109,7 +109,7 @@ Live at **https://bolovaat.com/**
 | --- | --- |
 | `index.html` | The home page. Its styles and its page script are inline. |
 | `scene.js` | The drawing at the top of the home page: a voice, a small network and an e-ink reader, drawn live with three.js. |
-| `images/` | Real screenshots shown on the home page: the app's Notes, Tasks and reader screens (`app-*.jpg`, from the App Store set) and the reader's own screens (`reader-*.png`, 800 × 480). |
+| `images/` | Real screenshots shown on the home page: the app's Notes, Tasks and reader screens (`app-*.jpg`, from the App Store set; they show version 1.1 and want retaking with the 1.2 set) and the reader's own screens (`reader-*.png`, 800 × 480). |
 | `tools/reader-screens.cpp` | Renders the `reader-*.png` screens from the real reader firmware, with the same note, tasks, date, time and battery as the app screenshots. |
 | `scene.webp` | A still picture of that drawing. It shows first, and stays if the live drawing cannot run. |
 | `vendor/three/` | three.js r187, minified, with its MIT licence. The site loads it from here, not from a CDN. |
